@@ -1,7 +1,7 @@
 // Entry point: starts the store, router, worker and UI.
 import { createStore } from './core/store.js';
 import { createRouter, STEPS, indexFromSlug } from './core/router.js';
-import { createWorkerClient } from './core/worker-client.js';
+import { workerHost } from './core/worker-host.js';
 import { LIBS } from './core/cdn.js';
 import { loadPapaParse, loadSheetJS } from './io/loader.js';
 import { loadECharts } from './charts/registry.js';
@@ -17,24 +17,11 @@ const router = createRouter(store);
 // Theme
 initTheme(document.getElementById('theme-select'));
 
-// Analysis worker. Cancelling a parse terminates the worker; restart() starts
-// a fresh one so later requests keep working.
-const workerUrl = new URL('../workers/analysis.worker.js', import.meta.url);
-const spawnWorker = () => createWorkerClient(new Worker(workerUrl, { type: 'module' }));
-let worker = spawnWorker();
-const workerHost = {
-  request: (type, payload, options) => worker.request(type, payload, options),
-  restart() {
-    worker.terminate();
-    worker = spawnWorker();
-  },
-};
-
 // Wizard
 mountWizard({
   store,
   router,
-  worker: workerHost,
+  worker: workerHost, // kept for wizard.js versions that still expect it
   stepperEl: document.getElementById('stepper'),
   panelEl: document.getElementById('step-root'),
 });

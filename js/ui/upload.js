@@ -5,6 +5,7 @@
 import { el } from './dom.js';
 import { ACCEPT, LARGE_FILE_BYTES, LoadError, PREVIEW_ROWS, HEADER_SCAN_ROWS, SUPPORTED_TEXT, createRaw, detectFormat, extensionOf, isBlank } from '../io/loader.js';
 import { formatBytes, formatCount } from '../locale/numbers.js';
+import { workerHost } from '../core/worker-host.js';
 
 const SAMPLES = {
   csv: { url: './sample-data/satis_ornek.csv', name: 'satis_ornek.csv', type: 'text/csv' },
@@ -40,7 +41,8 @@ function rowSnippet(row) {
   return text.length > 48 ? `${text.slice(0, 47)}…` : text;
 }
 
-export function createUploadView({ store, router, worker }) {
+export function createUploadView({ store, router, worker: given }) {
+  const worker = given ?? workerHost;
   const state = {
     phase: 'idle', // idle | reading | parsing | sheet | ready
     file: null,
