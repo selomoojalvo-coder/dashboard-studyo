@@ -317,10 +317,10 @@ test('describe: category, time, shares, waterfall, scatter and KPI summaries', (
 
 // ---------- Widget contract ----------
 
-test('every gallery widget prepares, summarises and exports in Node (no DOM)', async () => {
+test('every example widget prepares, summarises and exports in Node (no DOM)', async () => {
   const { CHART_TYPES, chartType } = await import('../js/charts/registry.js');
-  const { GALLERY_SECTIONS } = await import('../js/ui/gallery.js');
-  const { galleryTable } = await import('../js/ui/gallery-data.js');
+  const { WIDGET_EXAMPLES: GALLERY_SECTIONS } = await import('./helpers/widget-examples.js');
+  const { galleryTable } = await import('./helpers/synthetic-sales.js');
   const tbl = galleryTable();
   const used = new Set();
   for (const w of GALLERY_SECTIONS.flatMap((s) => s.widgets)) {
@@ -337,13 +337,13 @@ test('every gallery widget prepares, summarises and exports in Node (no DOM)', a
       assert.ok(d.rows.every((r) => r.length === d.header.length), `${w.id}: row width`);
     }
   }
-  assert.deepEqual([...used].sort(), CHART_TYPES.map((t) => t.id).sort(), 'the gallery shows every chart type');
+  assert.deepEqual([...used].sort(), CHART_TYPES.map((t) => t.id).sort(), 'the examples cover every chart type');
 });
 
 test('pie in the gallery: 21 cities -> 6 + Diğer; combo needs two measures', async () => {
   const pie = await import('../js/charts/pie.js');
   const combo = await import('../js/charts/combo.js');
-  const { galleryTable } = await import('../js/ui/gallery-data.js');
+  const { galleryTable } = await import('./helpers/synthetic-sales.js');
   const tbl = galleryTable();
   const m = pie.prepare(tbl, { type: 'pie', fields: { x: 'İl', y: 'Ciro (TL)' } });
   assert.equal(m.slices.length, 7);

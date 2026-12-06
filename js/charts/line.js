@@ -3,9 +3,9 @@
 //   widget.type 'line' | 'area'
 //   widget.options.movingAverage: window size (e.g. 3) adds a dashed average line
 //   widget.options.smooth, widget.options.stack (area only: true stacks the areas)
-import { movingAverage } from './aggregate.js?v=6.0';
-import { baseOption, axisStyle, gridFor, axisTooltip, colorOf, fmtFull, fmtShort, pivotModel, pivotData, pivotSummary } from './common.js?v=6.0';
-import { formatCount } from '../locale/numbers.js?v=6.0';
+import { movingAverage } from './aggregate.js?v=7.0';
+import { baseOption, axisStyle, gridFor, axisTooltip, colorOf, fmtFull, fmtShort, pivotModel, pivotData, pivotSummary } from './common.js?v=7.0';
+import { formatCount } from '../locale/numbers.js?v=7.0';
 
 export const kind = 'echarts';
 

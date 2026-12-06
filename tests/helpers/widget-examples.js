@@ -1,15 +1,9 @@
-// Temporary chart gallery (?gallery=1): every chart type with synthetic data,
-// with the palette picker and the dashboard configuration it writes.
-// Step 7 replaces it with the real dashboard; the widgets here double as examples
-// of the widget contract.
-
-import { createWidget } from '../charts/widget.js?v=6.0';
-import { mountPalettePicker, bindPaletteToStore } from './palette-picker.js?v=6.0';
-import { galleryTable } from './gallery-data.js?v=6.0';
-import { el } from './dom.js?v=6.0';
+// One example widget configuration per chart type and option (the step 6
+// gallery, kept as test input for the widget contract). Fictional data:
+// ./synthetic-sales.js.
 
 const T = 'Tarih';
-export const GALLERY_SECTIONS = [
+export const WIDGET_EXAMPLES = [
   {
     title: 'KPI kartları',
     widgets: [
@@ -65,49 +59,10 @@ export const GALLERY_SECTIONS = [
         id: 'table', type: 'table', title: 'İl özeti', fields: { x: 'İl', y: ['Ciro (TL)', 'Hedef (TL)', 'Gerçekleşme %', 'Adet'] }, aggregation: ['sum', 'sum', 'avg', 'sum'], size: 'L',
         options: { pageSize: 10, conditional: [{ column: 'Ciro (TL)', type: 'bar' }, { column: 'Gerçekleşme %', type: 'threshold', below: 95, atLeast: 105 }] },
       },
+      { id: 'insights', type: 'insights', title: 'İçgörüler', fields: { x: T, y: 'Ciro (TL)', series: 'Bölge', target: 'Hedef (TL)' }, aggregation: 'sum', size: 'M' },
+      { id: 'gauge-ratio', type: 'gauge', title: 'Gerçekleşme %', fields: { y: 'Ciro (TL)', target: 'Hedef (TL)' }, aggregation: 'sum', size: 'T', options: { ratio: true } },
+      { id: 'bar-yoy', type: 'bar', title: 'Yıllara göre aylık ciro', fields: { x: T, y: 'Ciro (TL)' }, aggregation: 'sum', compare: 'year', size: 'M' },
       { id: 'empty', type: 'bar', title: 'Boş veri örneği', fields: { x: 'Bölge', y: 'Ciro (TL)' }, aggregation: 'sum', size: 'S', filterEmpty: true },
     ],
   },
 ];
-
-export function mountGallery({ root, store }) {
-  const table = galleryTable();
-  const emptyTable = { columns: table.columns, rows: [] };
-  bindPaletteToStore(store);
-
-  const pickerHost = el('div');
-  const configPre = el('pre', { class: 'config-json' });
-  const sections = GALLERY_SECTIONS.map((s) => {
-    const grid = el('div', { class: 'wgrid' });
-    return { s, grid, node: el('section', { class: 'gsection', 'aria-label': s.title }, [el('h2', { text: s.title }), grid]) };
-  });
-
-  root.replaceChildren(el('div', { class: 'gallery' }, [
-    el('div', { class: 'step-panel gintro' }, [
-      el('h2', { text: 'Grafik galerisi' }),
-      el('p', { text: `Geçici test görünümü: tüm grafik türleri ${table.rows.length.toLocaleString('tr-TR')} satırlık sentetik (kurgusal) satış verisiyle. Tema üstteki menüden, palet aşağıdan değişir; tüm grafikler anında yeniden boyanır.` }),
-      el('p', { class: 'gnote' }, [el('a', { href: './', text: '← Sihirbaza dön' })]),
-    ]),
-    el('section', { class: 'card gpalette', 'aria-labelledby': 'g-palette-title' }, [
-      el('h3', { id: 'g-palette-title', text: 'Renk paleti' }),
-      el('p', { class: 'hint', text: 'Okabe-Ito renk körlüğüne uygundur. "Kendi rengim" seçilen ana renkten 8 renk türetir ve zemine karşı kontrastı ölçer.' }),
-      pickerHost,
-      el('details', { class: 'wdata' }, [el('summary', { text: 'Dashboard yapılandırması (JSON)' }), configPre]),
-    ]),
-    ...sections.map((x) => x.node),
-  ]));
-
-  mountPalettePicker(pickerHost, store);
-  const widgets = [];
-  for (const { s, grid } of sections) {
-    for (const w of s.widgets) widgets.push(createWidget(grid, w, w.filterEmpty ? emptyTable : table));
-  }
-  // The configuration a dashboard would save: palette, theme, widgets (no data rows).
-  const widgetJson = GALLERY_SECTIONS.flatMap((s) => s.widgets.map(({ filterEmpty, ...w }) => w));
-  const showConfig = () => {
-    configPre.textContent = JSON.stringify({ ...store.get('dashboard'), widgets: widgetJson }, null, 2);
-  };
-  store.subscribe('dashboard', showConfig);
-  showConfig();
-  return { widgets, table };
-}

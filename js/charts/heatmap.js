@@ -1,8 +1,8 @@
 // Heatmap: fields.x (columns, time or category) × fields.series (rows) with a
 // measure. Sequential scale; a diverging scale when values cross zero or when
 // widget.options.scale === 'diverging'.
-import { describePivot } from './describe.js?v=6.0';
-import { baseOption, axisStyle, categoryLabels, fmtFull, fmtShort, pivotModel, pivotData, tipRow, escapeHtml } from './common.js?v=6.0';
+import { describePivot } from './describe.js?v=7.0';
+import { baseOption, axisStyle, categoryLabels, fmtFull, fmtShort, pivotModel, pivotData, tipRow, escapeHtml } from './common.js?v=7.0';
 
 export const kind = 'echarts';
 

@@ -10,22 +10,23 @@
 //   data(model, widget) -> { header, rows }   for CSV and "Tablo olarak göster"
 // model.empty === true shows the empty state instead of the chart.
 
-import { LIBS } from '../core/cdn.js?v=6.0';
-import { resolvePalette } from './palettes.js?v=6.0';
-import { themeColors } from './common.js?v=6.0';
+import { LIBS } from '../core/cdn.js?v=7.0';
+import { resolvePalette } from './palettes.js?v=7.0';
+import { themeColors } from './common.js?v=7.0';
 
-import * as bar from './bar.js?v=6.0';
-import * as line from './line.js?v=6.0';
-import * as combo from './combo.js?v=6.0';
-import * as pie from './pie.js?v=6.0';
-import * as funnel from './funnel.js?v=6.0';
-import * as gauge from './gauge.js?v=6.0';
-import * as treemap from './treemap.js?v=6.0';
-import * as heatmap from './heatmap.js?v=6.0';
-import * as scatter from './scatter.js?v=6.0';
-import * as waterfall from './waterfall.js?v=6.0';
-import * as kpi from './kpi.js?v=6.0';
-import * as table from './table.js?v=6.0';
+import * as bar from './bar.js?v=7.0';
+import * as line from './line.js?v=7.0';
+import * as combo from './combo.js?v=7.0';
+import * as pie from './pie.js?v=7.0';
+import * as funnel from './funnel.js?v=7.0';
+import * as gauge from './gauge.js?v=7.0';
+import * as treemap from './treemap.js?v=7.0';
+import * as heatmap from './heatmap.js?v=7.0';
+import * as scatter from './scatter.js?v=7.0';
+import * as waterfall from './waterfall.js?v=7.0';
+import * as kpi from './kpi.js?v=7.0';
+import * as table from './table.js?v=7.0';
+import * as insights from './insights.js?v=7.0';
 
 let echartsPromise = null;
 export function loadECharts() {
@@ -50,6 +51,7 @@ export const CHART_TYPES = Object.freeze([
   { id: 'waterfall', label: 'Şelale', module: waterfall, options: [] },
   { id: 'kpi', label: 'KPI kartı', module: kpi, options: [] },
   { id: 'table', label: 'Tablo', module: table, options: ['pageSize', 'conditional'] },
+  { id: 'insights', label: 'İçgörü paneli', module: insights, options: [] },
 ]);
 
 export function chartType(id) {

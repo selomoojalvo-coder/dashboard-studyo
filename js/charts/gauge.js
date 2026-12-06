@@ -1,10 +1,10 @@
 // Gauge: one value on a scale.
 //   widget.options.min / max; target from widget.target or fields.target
 //   (aggregated like the value). Without max: target, else a round number above the value.
-import { total } from './aggregate.js?v=6.0';
-import { describeGauge } from './describe.js?v=6.0';
-import { baseOption, fmtFull, fmtShort, formatFor, colorOf } from './common.js?v=6.0';
-import { formatValue } from '../locale/numbers.js?v=6.0';
+import { total } from './aggregate.js?v=7.0';
+import { describeGauge } from './describe.js?v=7.0';
+import { baseOption, fmtFull, fmtShort, formatFor, colorOf } from './common.js?v=7.0';
+import { formatValue } from '../locale/numbers.js?v=7.0';
 
 export const kind = 'echarts';
 
@@ -24,6 +24,14 @@ export function prepare(tbl, widget) {
   const value = total(tbl, y, agg);
   let target = Number.isFinite(widget.target) ? widget.target : null;
   if (target === null && f.target) target = total(tbl, f.target, agg);
+  // options.ratio: the value as a percentage of the target (Σ value / Σ target × 100),
+  // drawn against a 100% mark.
+  if (widget.options?.ratio) {
+    const ratio = Number.isFinite(value) && Number.isFinite(target) && target !== 0 ? (value / target) * 100 : null;
+    const pf = { format: 'percent' };
+    const max = widget.options?.max ?? Math.max(120, niceMax((ratio ?? 0) * 1.05));
+    return { value: ratio, target: 100, min: widget.options?.min ?? 0, max, fmt: pf, label: widget.title ?? y, ratio: { value, target, fmt: formatFor(tbl, widget, y, { aggregation: agg }) }, empty: !Number.isFinite(ratio) };
+  }
   const fmt = formatFor(tbl, widget, y, { aggregation: agg });
   const min = widget.options?.min ?? 0;
   const max = widget.options?.max ?? (Number.isFinite(target) ? niceMax(Math.max(target, value ?? 0) * 1.05) : fmt.format === 'percent' && value <= 100 ? 100 : niceMax(value));
@@ -31,6 +39,13 @@ export function prepare(tbl, widget) {
 }
 
 export function data(model) {
+  if (model.ratio) {
+    return {
+      header: ['Gerçekleşen', 'Hedef', 'Gerçekleşme (%)'],
+      rows: [[model.ratio.value, model.ratio.target, model.value]],
+      formats: [model.ratio.fmt, model.ratio.fmt, { format: 'percent' }],
+    };
+  }
   return {
     header: ['Gösterge', 'Değer', 'Min', 'Maks', 'Hedef'],
     rows: [[model.label, model.value, model.min, model.max, model.target]],
@@ -39,6 +54,9 @@ export function data(model) {
 }
 
 export function summary(model) {
+  if (model.ratio) {
+    return `Gerçekleşme ${formatValue(model.value, { format: 'percent' })}: ${fmtFull(model.ratio.value, model.ratio.fmt)} / hedef ${fmtFull(model.ratio.target, model.ratio.fmt)}.`;
+  }
   const text = describeGauge(model.value, model);
   return Number.isFinite(model.target) && model.target ? `${text} Hedef ${fmtFull(model.target, model.fmt)}; gerçekleşme ${formatValue((model.value / model.target) * 100, { format: 'percent' })}.` : text;
 }
@@ -71,9 +89,9 @@ export function option(model, ctx) {
       axisTick: { show: false },
       splitLine: { length: 8, distance: 4, lineStyle: { color: t.axis, width: 1.5 } },
       axisLabel: { color: t.t2, distance: 18, fontSize: 10, formatter: (v) => fmtShort(v, model.fmt) },
-      title: { show: Number.isFinite(model.target), offsetCenter: [0, '24%'], color: t.t2, fontSize: 12 },
+      title: { show: Number.isFinite(model.target) || Boolean(model.ratio), offsetCenter: [0, '24%'], color: t.t2, fontSize: 12 },
       detail: { valueAnimation: true, offsetCenter: [0, '-4%'], color: t.t1, fontSize: ctx.narrow ? 20 : 24, fontWeight: 650, formatter: (v) => fmtShort(v, model.fmt) },
-      data: [{ value: model.value, name: Number.isFinite(model.target) ? `Hedef: ${fmtShort(model.target, model.fmt)}` : '' }],
+      data: [{ value: model.value, name: model.ratio ? `${fmtShort(model.ratio.value, model.ratio.fmt)} / ${fmtShort(model.ratio.target, model.ratio.fmt)}` : Number.isFinite(model.target) ? `Hedef: ${fmtShort(model.target, model.fmt)}` : '' }],
     }],
   };
 }

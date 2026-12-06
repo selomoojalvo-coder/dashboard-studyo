@@ -1,5 +1,5 @@
-// Synthetic sales data for the chart gallery (?gallery=1). Fictional values,
-// fixed seed: the gallery looks the same on every load. No DOM.
+// Synthetic sales table for widget tests (formerly the step 6 gallery data).
+// Fictional values, fixed seed. No DOM.
 
 function rng(seed) {
   let s = seed >>> 0;

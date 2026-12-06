@@ -585,3 +585,144 @@ details > summary:focus-visible { outline: var(--focus) solid var(--accent); out
 .gpalette .hint { margin-bottom: var(--s3); }
 .gsection h2 { font-size: var(--fs-md); font-weight: var(--fw-strong); margin: var(--s2) 0 0; color: var(--t1); }
 .config-json { max-height: 320px; overflow: auto; background: var(--th); border-radius: var(--r-sm); padding: var(--s3); font-size: 12px; line-height: 1.4; }
+
+/* ---------- Step 7: templates ---------- */
+.step-template, .step-dashboard { padding-bottom: var(--s4); }
+.tpl-intro { color: var(--t2); }
+.slot-panel { margin-bottom: var(--s4); }
+.slot-panel summary { cursor: pointer; font-weight: 600; min-height: var(--touch); display: flex; align-items: center; color: var(--t1); }
+.slot-panel summary:focus-visible { outline: var(--focus) solid var(--accent); }
+.slot-list { list-style: none; margin: var(--s2) 0 0; padding: 0; display: grid; gap: 4px; }
+.slot-list li { display: grid; grid-template-columns: minmax(110px, 160px) minmax(100px, 200px) 1fr; gap: var(--s2); font-size: var(--fs-sm); padding: 4px 0; border-bottom: 1px solid var(--grid); }
+.slot-list li.muted { color: var(--t3); }
+.slot-name { color: var(--t2); }
+.slot-col { font-weight: 600; color: var(--t1); }
+.slot-list li.muted .slot-col { color: var(--t3); font-weight: 400; }
+.slot-why { color: var(--t2); }
+@media (max-width: 700px) {
+  .slot-list li { grid-template-columns: 1fr 1fr; }
+  .slot-why { grid-column: 1 / -1; }
+}
+
+.tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--s3); }
+.tpl-card { display: flex; flex-direction: column; gap: var(--s2); }
+.tpl-card.is-rec { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.tpl-card.is-off { background: var(--bg); }
+.tpl-card.is-off h3, .tpl-card.is-off .hint { color: var(--t2); }
+.tpl-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.tpl-head h3 { text-align: left; margin: 0; flex: 1 1 auto; }
+.badge-rec { background: var(--accentInk); color: #fff; border-color: var(--accentInk); }
+.badge-cur { background: var(--surface); color: var(--t1); border-color: var(--axis); }
+.badge-off { background: var(--surface); color: var(--t2); border-color: var(--line); }
+.tpl-fit { font-size: var(--fs-sm); color: var(--t2); margin: 0; }
+.tpl-reason { margin: 0; color: var(--t1); font-size: var(--fs-sm); border-left: 3px solid var(--axis); padding-left: var(--s2); }
+.tpl-notes { margin: 0; padding-left: 18px; font-size: var(--fs-sm); color: var(--t2); }
+.tpl-notes-box { margin: 0 0 var(--s2); font-size: var(--fs-sm); color: var(--t2); }
+.tpl-notes-box summary { cursor: pointer; min-height: var(--touch); display: flex; align-items: center; }
+.tpl-actions { margin-top: auto; display: flex; justify-content: flex-end; }
+.tpl-preview { margin-top: 0; gap: 8px; min-height: 260px; pointer-events: none; }
+.tpl-preview > .widget { grid-column: span 6; }
+.tpl-preview > .wt-kpi { grid-column: span 6; }
+
+/* Small preview cards */
+.wmini { padding: 8px 10px; }
+.wmini .wmenu-btn, .wmini .wdata, .wmini .hint { display: none; }
+.wmini h3 { font-size: 12px; margin-bottom: 4px; }
+.wmini .chart { height: 130px; }
+.wmini .kpi-value { font-size: 16px; }
+.wmini .kpi-spark { height: 22px; }
+.wmini .wempty { min-height: 0; padding: var(--s2); }
+
+/* ---------- Step 7: dashboard ---------- */
+.dash { display: grid; gap: var(--s2); }
+.dash-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+.dash-title h3 { margin: 0; font-size: var(--fs-md); color: var(--t1); text-align: left; }
+.dash-title .hint { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--t2); }
+.dash-status { margin: 0; font-size: var(--fs-sm); color: var(--t2); }
+.dash-grid { margin-top: 0; }
+.dash-look summary { cursor: pointer; min-height: var(--touch); display: flex; align-items: center; font-weight: 600; color: var(--t1); }
+.dash-empty { display: grid; gap: var(--s2); justify-items: start; }
+
+/* Filter bar (.fbar): sticky, label above control, chips below. */
+.fbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 8px 12px;
+  margin: 0 calc(-1 * var(--s1));
+}
+.fbar-row { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); align-items: flex-end; }
+.fgroup { display: grid; gap: 3px; min-width: 150px; }
+.fgroup > label, .flabel {
+  font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--t2);
+}
+.fgroup select, .fgroup input[type="date"], .fdrop summary {
+  min-height: var(--touch); font-size: 16px;
+  background: var(--raise); color: var(--t1);
+  border: 1px solid var(--axis); border-radius: var(--r-sm);
+  padding: 0 10px;
+}
+.fgroup select { width: 100%; max-width: 320px; }
+.fdates { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fdates input { max-width: 170px; }
+.fdrop { position: relative; }
+.fdrop summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); cursor: pointer; min-width: 150px; max-width: 240px; }
+.fdrop summary::-webkit-details-marker { display: none; }
+.fdrop summary:focus-visible, .chip-btn:focus-visible { outline: var(--focus) solid var(--accent); outline-offset: 2px; }
+.fsum-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fgroup.is-active .fdrop summary { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.fcaret { color: var(--t2); font-size: 12px; }
+.fpanel {
+  position: absolute; z-index: 30; top: calc(100% + 4px); left: 0;
+  width: min(300px, 86vw);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
+  padding: 10px; display: grid; gap: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .14);
+}
+.fpanel input[type="search"] { min-height: var(--touch); font-size: 16px; padding: 0 10px; border: 1px solid var(--axis); border-radius: var(--r-sm); background: var(--raise); color: var(--t1); }
+.fpanel-btns { display: flex; gap: 8px; }
+.fpanel-btns .btn { flex: 1; }
+.fopts { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow: auto; overscroll-behavior: contain; }
+.fopts li { border-bottom: 1px solid var(--grid); }
+.fopts .check { display: flex; align-items: center; gap: 8px; min-height: var(--touch); width: 100%; }
+.fopt-label { flex: 1; }
+.fopt-count { color: var(--t3); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.fremove { justify-self: start; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.chips.is-empty { font-size: var(--fs-sm); }
+.chip-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 0 6px 0 12px;
+  border-radius: var(--r-pill);
+  background: var(--hov); color: var(--t1); border: 1px solid var(--axis);
+  font: inherit; font-size: var(--fs-sm); cursor: pointer;
+}
+.chip-cross .chip-btn { background: var(--insBg); border-color: var(--insBd); color: var(--t1); }
+.chip-kind { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--t2); }
+.chip-x { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: var(--t2); }
+.chip-btn:hover .chip-x { background: var(--hov); color: var(--t1); }
+@media (pointer: coarse) {
+  .chip-btn { min-height: var(--touch); }
+}
+@media (max-width: 700px) {
+  .fbar { padding: 8px; margin: 0; }
+  .fgroup { flex: 1 1 140px; min-width: 0; }
+  .fgroup-date { flex-basis: 100%; }
+  .fgroup select { max-width: none; }
+  .fdrop summary { max-width: none; min-width: 0; }
+}
+
+/* Cross filter */
+.widget.selectable .chart { cursor: pointer; }
+.ins-calc { display: block; font-size: 11px; color: var(--t2); margin-top: 1px; }
+.wt-insights .ins { border: 0; padding: 0; background: none; }
+.wt-insights { background: var(--insBg); border-color: var(--insBd); }
+.rowsel {
+  background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--accentInk);
+  text-align: left; cursor: pointer; min-height: 32px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
+}
+.rowsel:focus-visible { outline: var(--focus) solid var(--accent); }
+.wt tr.sel td { background: var(--hov); font-weight: 600; }
+.wt tr.dim td { opacity: .55; }
+@media (pointer: coarse) { .rowsel { min-height: var(--touch); } }

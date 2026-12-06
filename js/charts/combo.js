@@ -2,9 +2,9 @@
 // (e.g. ciro + gerçekleşme %).
 //   widget.fields.y: [barMeasure, lineMeasure]
 //   widget.aggregation / widget.format: one value or [bar, line]
-import { pivot } from './aggregate.js?v=6.0';
-import { describePivot } from './describe.js?v=6.0';
-import { baseOption, axisStyle, gridFor, axisTooltip, colorOf, fmtFull, fmtShort, formatFor } from './common.js?v=6.0';
+import { pivot } from './aggregate.js?v=7.0';
+import { describePivot } from './describe.js?v=7.0';
+import { baseOption, axisStyle, gridFor, axisTooltip, colorOf, fmtFull, fmtShort, formatFor } from './common.js?v=7.0';
 
 export const kind = 'echarts';
 

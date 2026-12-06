@@ -1,13 +1,14 @@
 // Entry point: starts the store, router, worker and UI.
-import { createStore } from './core/store.js?v=6.0';
-import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=6.0';
-import { workerHost } from './core/worker-host.js?v=6.0';
-import { LIBS } from './core/cdn.js?v=6.0';
-import { loadPapaParse, loadSheetJS } from './io/loader.js?v=6.0';
-import { loadECharts } from './charts/registry.js?v=6.0';
-import { loadSortable } from './ui/dnd.js?v=6.0';
-import { initTheme } from './ui/theme.js?v=6.0';
-import { mountWizard } from './ui/wizard.js?v=6.0';
+import { createStore } from './core/store.js?v=7.0';
+import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=7.0';
+import { workerHost } from './core/worker-host.js?v=7.0';
+import { LIBS } from './core/cdn.js?v=7.0';
+import { loadPapaParse, loadSheetJS } from './io/loader.js?v=7.0';
+import { loadECharts } from './charts/registry.js?v=7.0';
+import { loadSortable } from './ui/dnd.js?v=7.0';
+import { initTheme } from './ui/theme.js?v=7.0';
+import { mountWizard } from './ui/wizard.js?v=7.0';
+import { bindPaletteToStore } from './ui/palette-picker.js?v=7.0';
 
 const TAG = '[Dashboard Stüdyosu]';
 
@@ -17,39 +18,31 @@ const router = createRouter(store);
 // Theme
 initTheme(document.getElementById('theme-select'));
 
-// ?gallery=1 opens the temporary chart gallery instead of the wizard (step 6).
-const galleryMode = new URLSearchParams(location.search).get('gallery') === '1';
+// Palette and theme <-> store.dashboard (once for the whole app).
+bindPaletteToStore(store);
 
-if (galleryMode) {
-  document.querySelector('.stepper-wrap').hidden = true;
-  document.title = 'Grafik galerisi · Dashboard Stüdyosu';
-  import('./ui/gallery.js?v=6.0')
-    .then(({ mountGallery }) => mountGallery({ root: document.getElementById('step-root'), store }))
-    .catch((err) => console.error(`${TAG} Galeri açılamadı:`, err));
-} else {
-  // Wizard
-  mountWizard({
-    store,
-    router,
-    worker: workerHost, // kept for wizard.js versions that still expect it
-    stepperEl: document.getElementById('stepper'),
-    panelEl: document.getElementById('step-root'),
-  });
+// Wizard
+mountWizard({
+  store,
+  router,
+  worker: workerHost, // kept for wizard.js versions that still expect it
+  stepperEl: document.getElementById('stepper'),
+  panelEl: document.getElementById('step-root'),
+});
 
-  // URL hash <-> active step (e.g. #/analiz). Unreachable steps fall back.
-  const syncToHash = () => {
-    const hash = `#/${STEPS[router.current()].slug}`;
-    if (location.hash !== hash) history.replaceState(null, '', hash);
-  };
-  const syncFromHash = () => {
-    const index = indexFromSlug(location.hash.replace(/^#\/?/, ''));
-    if (index >= 0 && !router.go(index)) router.go(router.maxReachable());
-    syncToHash();
-  };
-  store.subscribe('ui', syncToHash);
-  window.addEventListener('hashchange', syncFromHash);
-  syncFromHash();
-}
+// URL hash <-> active step (e.g. #/analiz). Unreachable steps fall back.
+const syncToHash = () => {
+  const hash = `#/${STEPS[router.current()].slug}`;
+  if (location.hash !== hash) history.replaceState(null, '', hash);
+};
+const syncFromHash = () => {
+  const index = indexFromSlug(location.hash.replace(/^#\/?/, ''));
+  if (index >= 0 && !router.go(index)) router.go(router.maxReachable());
+  syncToHash();
+};
+store.subscribe('ui', syncToHash);
+window.addEventListener('hashchange', syncFromHash);
+syncFromHash();
 
 // Worker ping/pong
 workerHost

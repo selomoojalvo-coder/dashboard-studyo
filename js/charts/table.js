@@ -5,10 +5,10 @@
 //   widget.options.conditional: [
 //     { column: 'Ciro (TL)', type: 'bar' },
 //     { column: 'Gerçekleşme %', type: 'threshold', below: 80, atLeast: 100 } ]
-import { tableRows, searchRows, sortRows, paginate } from './aggregate.js?v=6.0';
-import { fmtFull, formatFor } from './common.js?v=6.0';
-import { formatCount, formatValue } from '../locale/numbers.js?v=6.0';
-import { el } from '../ui/dom.js?v=6.0';
+import { tableRows, searchRows, sortRows, paginate } from './aggregate.js?v=7.0';
+import { fmtFull, formatFor } from './common.js?v=7.0';
+import { formatCount, formatValue } from '../locale/numbers.js?v=7.0';
+import { el } from '../ui/dom.js?v=7.0';
 
 export const kind = 'html';
 
@@ -107,7 +107,16 @@ export function render(host, model, ctx, widget) {
       return el('th', { scope: 'col', class: model.formats[i] ? 'num' : '', 'aria-sort': active ? (s.dir === 'asc' ? 'ascending' : 'descending') : 'none' }, [btn]);
     })));
     tbody.replaceChildren(...(pg.rows.length
-      ? pg.rows.map((r) => el('tr', {}, r.cells.map((v, i) => cell(v, i, model, ctx))))
+      ? pg.rows.map((r) => {
+        const selected = ctx.selection !== null && ctx.selection !== undefined && r.label === ctx.selection;
+        const cells = r.cells.map((v, i) => cell(v, i, model, ctx));
+        // Grouped table on a dashboard: the row label filters the other widgets.
+        if (ctx.select && widget.fields?.x && r.label !== 'Diğer') {
+          const btn = el('button', { type: 'button', class: 'rowsel', 'aria-pressed': String(selected), title: selected ? 'Süzmeyi kaldır' : 'Diğer widget’ları bu satıra göre süz', text: cells[0].textContent, onclick: () => ctx.select(r.label) });
+          cells[0].replaceChildren(btn);
+        }
+        return el('tr', { class: selected ? 'sel' : ctx.selection != null ? 'dim' : '' }, cells);
+      })
       : [el('tr', {}, [el('td', { colspan: String(model.header.length), class: 'tempty', text: 'Aramaya uyan satır yok.' })])]));
     tfoot.replaceChildren(...(model.totals && !s.query ? [el('tr', { class: 'tot' }, model.totals.map((v, i) => el(i ? 'td' : 'th', { scope: i ? null : 'row', class: model.formats[i] ? 'num' : '', text: cellText(v, model.formats[i]) })))] : []));
     info.textContent = pg.total ? `${formatCount(pg.from)}–${formatCount(pg.to)} / ${formatCount(pg.total)} satır` : '0 satır';

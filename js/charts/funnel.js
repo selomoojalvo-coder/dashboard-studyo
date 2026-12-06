@@ -1,8 +1,8 @@
 // Funnel: stages of a process (e.g. Fırsat Aşaması) by count or value.
 //   widget.options.order: stage names in process order; otherwise largest first
-import { pivot } from './aggregate.js?v=6.0';
-import { baseOption, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=6.0';
-import { formatValue, formatCount } from '../locale/numbers.js?v=6.0';
+import { pivot } from './aggregate.js?v=7.0';
+import { baseOption, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=7.0';
+import { formatValue, formatCount } from '../locale/numbers.js?v=7.0';
 
 export const kind = 'echarts';
 

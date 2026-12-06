@@ -143,7 +143,7 @@ _(Tamamlandı: 2026-12-06)_
 - [x] Her grafikte: Türkçe ipucu (dokununca da açılır), boş veri durumu, `ResizeObserver` ile yeniden boyutlanma, metin özeti (ekran okuyucu + "Tablo olarak göster"), ⋯ menüsünde "Verisini CSV indir" ve "PNG indir"
 - [x] Paletler (`charts/palettes.js`): Tema paleti + 6 hazır palet (Okabe-Ito dahil), ana renkten türetilen palet ve kontrast denetimi, ardışık ve ıraksak skala
 - [x] Temalar: 4 açık + Koyu + OLED siyahı; palet/tema değişimi tüm grafiklere anında yansır ve `store.dashboard`'a yazılır
-- [x] `?gallery=1` geçici galerisi: tüm türler sentetik veriyle (`js/ui/gallery.js`, `gallery-data.js`)
+- [x] `?gallery=1` geçici galerisi: tüm türler sentetik veriyle (Adım 7'de kaldırıldı, örnekler testlere taşındı)
 
 **Bitti sayılma kriterleri:**
 - Bir galeri sayfasında tüm grafik türleri 6 temada doğru görünür.
@@ -168,18 +168,34 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 7 — Şablon motoru, şablon seçimi ve global filtreler
-- [ ] `templates/definitions.js`: en az 4 şablon (ör. satış/pipeline, zaman serisi, kategori karşılaştırma, genel özet). Her biri gerekli alan rollerini tanımlar.
-- [ ] `templates/mapper.js`: profile göre şablon uygunluk skoru ve otomatik alan eşleşmesi
-- [ ] Şablon seçim ekranı: kullanıcının kendi verisiyle canlı küçük önizlemeler; uygun olmayan şablonlar gerekçesiyle soluk gösterilir
-- [ ] Dashboard JSON yapılandırması (`schemaVersion` ile)
-- [ ] Global filtre çubuğu: tarih aralığı ve kategori çoklu seçimi, aktif filtre çipleri; tüm widget'ları etkiler
-- [ ] Saf toplama fonksiyonları (grupla, topla, dönemlere böl, önceki dönemle karşılaştır)
+## [x] Adım 7 — Şablon motoru, şablon seçimi ve global filtreler
+- [x] `templates/definitions.js`: 5 şablon (Yönetici Özeti, Satış Performansı, Trend Odaklı, Kategori Karşılaştırma, Operasyonel Detay). Her şablon düz veri: gerekli / isteğe bağlı slotlar, filtre slotları, 12 kolonlu ızgarada widget listesi (`$slot`, `$a|$b`, `$a?`, `unless`, `preview`)
+- [x] `templates/mapper.js`: kolon özetleri, slotların otomatik dolması (gerekçesiyle), uygunluk skoru ve "Önerilen", gösterilemeyen widget'ların nedeni, şablondan somut widget'lar, dashboard JSON'u
+- [x] Şablon seçim ekranı (`ui/templates.js`): kullanıcının kendi verisiyle canlı küçük önizlemeler (ekrana girince çizilir); uygun olmayan şablonlar gri ve gerekçeli; otomatik alan eşleşmeleri paneli
+- [x] Dashboard JSON yapılandırması: `{ schemaVersion: 1, template, slots, slotValues, widgets, filters, palette, theme, customized, dataKey }`; veri satırı içermez
+- [x] Global filtre çubuğu (`ui/filter-bar.js`, saf mantık `templates/filters.js`): tarih ön ayarları (Bu ay, Son 3 ay, Bu yıl, Tümü, Özel aralık) ve en fazla 3 boyut filtresi (aramalı, Tümü/Hiçbiri, onay kutuları), aktif filtre çipleri; tüm widget'ları birlikte günceller
+- [x] Çapraz filtre: bar, çizgi (kategori ekseni), combo, pasta/halka, huni, treemap ve gruplu tablo satırı; tıklanan widget süzülmez, seçilen kategori vurgulanır
+- [x] Şablon değiştirme: tarih ve boyut filtreleri korunur; kaybolacak şey varsa (çapraz filtre, Adım 8'deki widget düzenlemeleri) önce uyarı
+- [x] Saf toplama fonksiyonları (Adım 6'da yazıldı; bu adımda yıllara göre ay karşılaştırması `compare: 'year'` eklendi)
 
 **Bitti sayılma kriterleri:**
 - Her sentetik örnek dosya için en az bir şablon uygun bulunur ve önizlemesi açılır.
 - Eşleştirme, uygunluk skoru, toplama ve filtreleme testleri geçer.
 - Filtre değişince tüm widget'lar 200 ms içinde güncellenir (10.000 satırda).
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Slot kuralları: zaman = en dolu tarih kolonu; ana ölçü = en büyük toplamlı ölçü (yüzde, hedef ve fiyat/oran gibi toplanamaz adlı kolonlar hariç); hedef = adında hedef/target/bütçe/kota/plan geçen ölçü; aşama = adında aşama/stage/durum/statü geçen 2–15 değerli boyut; bölge = bölge/il/şehir; temsilci = temsilci/satıcı/rep; birincil kırılım = 3–12 değerli boyut (7'ye en yakın değer sayısı, sonra en dolu; aşama ve temsilci hariç). Adlar tr-TR küçük harfe çevrilip Türkçe harfler sadeleştirilerek karşılaştırılır; 3 harfli anahtarlar ("il") yalnızca tam kelime olarak eşleşir.
+- Huni sırası bilinen aşama adlarından (Aday/Potansiyel → Teklif → Müzakere → Kazanıldı); Kaybedildi/İptal huniye girmez. Bilinmeyen aşamalar sıklık sırasıyla.
+- Örnek veride 5 şablonun hepsi uygun (%100); en çok gerekli slotu karşılayan Satış Performansı "Önerilen". Tarihsiz veride Trend Odaklı "Tarih kolonu yok. Trend Odaklı şablonu kullanılamaz.", hedefsiz veride Satış Performansı kullanılamaz.
+- Tarih ön ayarları bugüne göre değil verinin son tarihine göre hesaplanır (Selomo kararı): örnek veri Kasım 2026'da bittiği için "Bu ay" = Kasım 2026, etikette dönem adı yazar. Tarih filtresi seçiliyken tarihsiz satırlar dışarıda kalır.
+- Gerçekleşme % göstergesi Σ gerçekleşen / Σ hedef × 100'dür (satır yüzdelerinin ortalaması değil). Operasyonel Detay'daki oran KPI'ı medyandır: örnek verideki bir aykırı satır (%106.221) ortalamayı %136'ya çekiyordu.
+- İçgörü paneli (`charts/insights.js`) yalnızca hesaplanmış gerçekleri yazar: toplam, hedef gerçekleşmesi, en büyük kategori payı, son dönem değişimi (eksik son dönem uyarısıyla), en yüksek dönem. Her maddenin altında hesabı görünür. Tam analiz Adım 9'da.
+- Ölçüm: 5.000 satırda süzme 1–3 ms, tüm widget'ların hazırlanması 7–55 ms (Chromium, masaüstü). 10.000 satır testi 200 ms sınırını `tests/templates.test.js` içinde denetler.
+- `?gallery=1` galerisi kaldırıldı. Örnek widget'lar ve sentetik tablo testlere taşındı (`tests/helpers/widget-examples.js`, `synthetic-sales.js`).
+- Tarayıcıda denendi (Playwright, CDN istekleri yerel kopyalara yönlendirildi): örnek CSV ile 5 şablon masaüstünde (1360 px), iPad (820 px) ve iPhone (390 px) genişliğinde açıldı, boş widget ve konsol hatası yok; filtre, çip kaldırma, çapraz filtre ve şablon değiştirme uyarısı çalışıyor.
+- Sürüm eki `?v=7.0`.
 
 ---
 

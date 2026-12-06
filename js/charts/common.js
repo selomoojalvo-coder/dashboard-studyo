@@ -1,9 +1,9 @@
 // Shared helpers for chart type modules: formats, theme colours and ECharts
 // option pieces. DOM layer (reads CSS variables); no ECharts import.
 
-import { formatValue } from '../locale/numbers.js?v=6.0';
-import { requireColumn, pivot } from './aggregate.js?v=6.0';
-import { describePivot } from './describe.js?v=6.0';
+import { formatValue } from '../locale/numbers.js?v=7.0';
+import { requireColumn, pivot, isTimeColumn, OTHER_LABEL } from './aggregate.js?v=7.0';
+import { describePivot } from './describe.js?v=7.0';
 
 // ---------- Formats ----------
 
@@ -128,4 +128,42 @@ export function axisTooltip(fmtOf) {
       return head + list.filter((p) => !p.seriesName?.startsWith('​')).map((p) => tipRow(p.marker, p.seriesName, fmtOf(p))).join('');
     },
   };
+}
+
+// ---------- Cross filter ----------
+
+// Chart types where a tap on a category can filter the other widgets.
+const SELECTABLE = new Set(['bar', 'line', 'area', 'combo', 'pie', 'donut', 'funnel', 'treemap']);
+
+// The category key a chart click stands for, or null when the click cannot
+// filter (time axis, "Diğer", a chart type without categories).
+//   params: the ECharts click event (name, treePathInfo)
+export function selectionKey(tbl, widget, params) {
+  const x = widget?.fields?.x;
+  if (!x || !SELECTABLE.has(widget.type) || widget.compare) return null;
+  const col = tbl.columns.find((c) => c.name === x);
+  if (!col || isTimeColumn(col)) return null;
+  const name = widget.type === 'treemap' ? params?.treePathInfo?.[1]?.name ?? params?.name : params?.name;
+  if (name === undefined || name === null || name === '' || name === OTHER_LABEL) return null;
+  return String(name);
+}
+
+export const isSelectable = (tbl, widget) => selectionKey(tbl, widget, { name: '_', treePathInfo: [null, { name: '_' }] }) !== null;
+
+// Dims every data item except the selected category (the widget that set the
+// cross filter keeps its other categories so the pick can be changed).
+export function applySelection(option, key, dim = 0.28) {
+  if (key === null || key === undefined || !option?.series) return option;
+  const fade = (d) => (d !== null && typeof d === 'object' && !Array.isArray(d) ? { ...d, itemStyle: { ...(d.itemStyle ?? {}), opacity: dim } } : { value: d, itemStyle: { opacity: dim } });
+  const axes = [option.xAxis, option.yAxis].flat().filter(Boolean);
+  const cat = axes.find((a) => a.type === 'category' && Array.isArray(a.data));
+  const idx = cat ? cat.data.findIndex((d) => String(d !== null && typeof d === 'object' ? d.value : d) === key) : -1;
+  const series = [option.series].flat().map((s) => {
+    if (!Array.isArray(s.data)) return s;
+    const named = s.data.some((d) => d !== null && typeof d === 'object' && !Array.isArray(d) && 'name' in d);
+    if (named) return { ...s, data: s.data.map((d) => (d?.name === key ? d : fade(d))) };
+    if (idx >= 0) return { ...s, data: s.data.map((d, i) => (i === idx ? d : fade(d))) };
+    return s;
+  });
+  return { ...option, series };
 }

@@ -10,12 +10,13 @@
 // (CSV, PNG, "Tablo olarak göster"), a text summary for screen readers, an
 // empty state, resizing with its container, tap-to-open tooltips.
 
-import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=6.0';
-import { aggregationLabel } from './aggregate.js?v=6.0';
-import { toCSV } from '../io/exporter.js?v=6.0';
-import { lowerTR } from '../locale/text.js?v=6.0';
-import { formatValue } from '../locale/numbers.js?v=6.0';
-import { el } from '../ui/dom.js?v=6.0';
+import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=7.0';
+import { aggregationLabel } from './aggregate.js?v=7.0';
+import { selectionKey, isSelectable, applySelection } from './common.js?v=7.0';
+import { toCSV } from '../io/exporter.js?v=7.0';
+import { lowerTR } from '../locale/text.js?v=7.0';
+import { formatValue } from '../locale/numbers.js?v=7.0';
+import { el } from '../ui/dom.js?v=7.0';
 
 let menuSeq = 0;
 
@@ -67,10 +68,14 @@ function dataTable(d, caption) {
 const formatFull = (v, f) => formatValue(v, { ...f, short: false });
 
 // container: element the card is appended to. table: { columns, rows }.
-// Returns { el, refresh(), update(widget, table), destroy() }.
-export function createWidget(container, widget, table) {
+// opts: { onSelect({ column, value, source }) — a tap on a category (cross filter),
+//         selection — the category this widget picked (others are dimmed),
+//         mini — small preview card without menu or data table }
+// Returns { el, refresh(), update(widget, table, opts), destroy() }.
+export function createWidget(container, widget, table, opts = {}) {
   let w = widget;
   let tbl = table;
+  let o = opts;
   let type = chartType(w.type);
   let model = null;
   let chart = null;
@@ -150,7 +155,15 @@ export function createWidget(container, widget, table) {
   const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => chart?.resize()) : null;
 
   function setSize() {
-    card.className = `card widget w-${w.size ?? 'M'} wt-${w.type}`;
+    const sel = o.onSelect && isSelectable(tbl, w);
+    card.className = `card widget w-${w.size ?? 'M'} wt-${w.type}${o.mini ? ' wmini' : ''}${sel ? ' selectable' : ''}${o.selection != null ? ' has-selection' : ''}`;
+  }
+
+  // A tap on a category filters the other widgets (cross filter).
+  function onChartClick(params) {
+    if (!o.onSelect) return;
+    const key = selectionKey(tbl, w, params);
+    if (key !== null) o.onSelect({ column: w.fields.x, value: key, source: w.id });
   }
 
   function showEmpty(text) {
@@ -195,6 +208,9 @@ export function createWidget(container, widget, table) {
       return;
     }
     const ctx = chartContext();
+    if (o.onSelect && isSelectable(tbl, w)) ctx.select = (value) => o.onSelect({ column: w.fields.x, value, source: w.id });
+    ctx.selection = o.selection ?? null;
+    if (o.mini) ctx.mini = true;
     if (type.module.kind === 'html') {
       disposeChart();
       type.module.render(body, model, ctx, w);
@@ -209,9 +225,16 @@ export function createWidget(container, widget, table) {
     const echarts = await loadECharts();
     if (!chart || chart.isDisposed?.()) {
       chart = echarts.init(host, null, { renderer: 'canvas' });
+      chart.on('click', onChartClick);
       ro?.observe(host);
     }
-    chart.setOption(type.module.option(model, ctx, w), { notMerge: true });
+    let option = type.module.option(model, ctx, w);
+    // Preview cards: no animation, no legend, no slice labels (too small to read).
+    if (o.mini) {
+      option = { ...option, animation: false, legend: { show: false }, graphic: [], series: [option.series].flat().map((x) => (x.type === 'pie' ? { ...x, label: { show: false }, labelLine: { show: false } } : x)) };
+    }
+    if (ctx.selection !== null) option = applySelection(option, ctx.selection);
+    chart.setOption(option, { notMerge: true });
   }
 
   const ctrl = {
@@ -226,10 +249,11 @@ export function createWidget(container, widget, table) {
       console.error('[widget]', w.id, err);
       showEmpty(`Grafik yüklenemedi: ${err.message}`);
     }),
-    update(nextWidget = w, nextTable = tbl) {
+    update(nextWidget = w, nextTable = tbl, nextOpts = o) {
       if (nextWidget.type !== w.type) disposeChart();
       w = nextWidget;
       tbl = nextTable;
+      o = nextOpts;
       type = chartType(w.type);
       return ctrl.refresh();
     },

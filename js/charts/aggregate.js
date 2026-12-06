@@ -6,8 +6,8 @@
 // A table is { columns: [{ name, type, role, currency }], rows: [[...], ...] },
 // the shape of store.clean (numbers are numbers, dates ISO strings, missing null).
 
-import { compareTR, foldTR } from '../locale/text.js?v=6.0';
-import { MONTH_NAMES_TR } from '../locale/dates.js?v=6.0';
+import { compareTR, foldTR } from '../locale/text.js?v=7.0';
+import { MONTH_NAMES_TR } from '../locale/dates.js?v=7.0';
 
 export const OTHER_LABEL = 'Diğer';
 
@@ -229,6 +229,8 @@ export function pivot(table, widget) {
   const sIdx = f.series && measures.length <= 1 ? requireColumn(table, f.series) : -1;
   const xCol = xIdx >= 0 ? table.columns[xIdx] : null;
   const timeX = isTimeColumn(xCol);
+  // compare: 'year' puts the months of the year on x and one series per year.
+  const compareYear = timeX && widget.compare === 'year' && measures.length <= 1;
 
   let grain = null;
   if (timeX) {
@@ -245,16 +247,35 @@ export function pivot(table, widget) {
 
   // Series keys: one per measure, or one per value of the series column.
   const seriesKeys = new Map(); // key -> { key, name, measure }
-  if (sIdx < 0) measures.forEach((m, k) => seriesKeys.set(String(k), { key: String(k), name: m, measure: k }));
+  if (sIdx < 0 && !compareYear) measures.forEach((m, k) => seriesKeys.set(String(k), { key: String(k), name: m, measure: k }));
   // When counting rows without a measure, count the x column itself.
   const countOnly = !measures.length;
-  if (countOnly) seriesKeys.set('0', { key: '0', name: 'Adet', measure: 0 });
+  if (countOnly && !compareYear) seriesKeys.set('0', { key: '0', name: 'Adet', measure: 0 });
 
   const groups = new Map();
   let rowsUsed = 0;
   for (const r of table.rows) {
     let key;
     let time = null;
+    if (compareYear) {
+      const t = timeOf(r[xIdx]);
+      if (t === null) continue;
+      const d = new Date(t);
+      time = d.getUTCMonth();
+      key = String(time);
+      const yk = String(d.getUTCFullYear());
+      let g = groups.get(key);
+      if (!g) {
+        g = { key, label: SHORT_MONTHS[time], time, values: new Map(), count: 0 };
+        groups.set(key, g);
+      }
+      g.count++;
+      rowsUsed++;
+      if (!seriesKeys.has(yk)) seriesKeys.set(yk, { key: yk, name: yk, measure: 0 });
+      if (!g.values.has(yk)) g.values.set(yk, []);
+      g.values.get(yk).push(countOnly ? 1 : r[yIdx[0]]);
+      continue;
+    }
     if (xIdx < 0) key = '';
     else if (timeX) {
       const t = timeOf(r[xIdx]);
@@ -303,13 +324,14 @@ export function pivot(table, widget) {
   };
 
   let list = [...groups.values()];
-  const sort = widget.sort ?? (timeX ? 'time' : 'value-desc');
+  const sort = compareYear ? 'time' : widget.sort ?? (timeX ? 'time' : 'value-desc');
   sortKeys(list, timeX && sort === 'none' ? 'time' : sort, valueOf);
   if (!timeX && widget.topN) list = collapseOther(list, widget.topN);
 
   // Series order: by total (largest first) for category series, as declared for measures.
   let seriesList = [...seriesKeys.values()];
-  if (sIdx >= 0) {
+  if (compareYear) seriesList.sort((a, b) => Number(a.key) - Number(b.key));
+  else if (sIdx >= 0) {
     const totals = new Map(seriesList.map((s) => [s.key, aggregate(list.flatMap((g) => g.values.get(s.key) ?? []), aggOf(0)) ?? -Infinity]));
     seriesList.sort((a, b) => totals.get(b.key) - totals.get(a.key) || compareTR(a.name, b.name));
     if (widget.seriesTopN && seriesList.length > widget.seriesTopN) {
@@ -325,7 +347,9 @@ export function pivot(table, widget) {
   }
 
   return {
-    x: { name: f.x ?? null, kind: xIdx < 0 ? 'none' : timeX ? 'time' : 'category', grain },
+    x: compareYear
+      ? { name: 'Ay', kind: 'category', grain: 'month', compare: 'year', field: f.x }
+      : { name: f.x ?? null, kind: xIdx < 0 ? 'none' : timeX ? 'time' : 'category', grain },
     categories: list.map((g) => ({ key: g.key, label: g.label, time: g.time ?? undefined, other: g.other || undefined, members: g.members, count: g.count })),
     series: seriesList.map((s) => ({
       key: s.key,

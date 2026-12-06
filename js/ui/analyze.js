@@ -3,12 +3,12 @@
 // badges, confidence, statistics and a mini chart. Type, role and an unclear
 // day/month order can be changed; the column is then recomputed in the worker.
 // User choices live in store.profile (column.override); raw data never changes.
-import { el } from './dom.js?v=6.0';
-import { workerHost } from '../core/worker-host.js?v=6.0';
-import { TYPES, ROLES, typeLabel, roleLabel, typeFamily, LOW_CONFIDENCE } from '../profile/type-detect.js?v=6.0';
-import { summarizeRoles, qualityScore } from '../profile/quality.js?v=6.0';
-import { formatCount, formatNumber, formatPercent, formatCurrency } from '../locale/numbers.js?v=6.0';
-import { formatDate, FREQUENCY_LABELS } from '../locale/dates.js?v=6.0';
+import { el } from './dom.js?v=7.0';
+import { workerHost } from '../core/worker-host.js?v=7.0';
+import { TYPES, ROLES, typeLabel, roleLabel, typeFamily, LOW_CONFIDENCE } from '../profile/type-detect.js?v=7.0';
+import { summarizeRoles, qualityScore } from '../profile/quality.js?v=7.0';
+import { formatCount, formatNumber, formatPercent, formatCurrency } from '../locale/numbers.js?v=7.0';
+import { formatDate, FREQUENCY_LABELS } from '../locale/dates.js?v=7.0';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const keys = new WeakMap(); // raw object -> table key sent to the worker

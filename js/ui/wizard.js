@@ -1,10 +1,11 @@
 // Wizard shell: stepper, step panel and back/next navigation.
-// Upload, analysis and cleaning are built; later steps are placeholders
-// ("Yakında") until their roadmap step is built.
-import { el } from './dom.js?v=6.0';
-import { createUploadView } from './upload.js?v=6.0';
-import { createAnalyzeView } from './analyze.js?v=6.0';
-import { createCleanView } from './clean.js?v=6.0';
+// Every step has its screen since step 7 (customisation comes in step 8).
+import { el } from './dom.js?v=7.0';
+import { createUploadView } from './upload.js?v=7.0';
+import { createAnalyzeView } from './analyze.js?v=7.0';
+import { createCleanView } from './clean.js?v=7.0';
+import { createTemplateView } from './templates.js?v=7.0';
+import { createDashboardView } from './dashboard.js?v=7.0';
 
 const STEP_INFO = {
   upload: {
@@ -21,22 +22,24 @@ const STEP_INFO = {
   },
   template: {
     title: 'Şablon seç',
-    text: 'Verine uygun dashboard şablonlarını kendi verinle canlı önizleme olarak göreceksin.',
+    text: 'Şablonlar senin verinle canlı önizleme olarak çizildi. Verine en uygun olan “Önerilen” rozetini taşır; verinin karşılamadığı şablonlar gri ve gerekçesiyle gösterilir.',
   },
   dashboard: {
     title: 'Dashboard ve özelleştirme',
-    text: 'KPI kartları, filtreler, grafikler, detay tablosu ve Türkçe yorumlu özetlerle dashboard\'unu düzenleyeceksin.',
+    text: 'Üstteki filtreler tüm widget’ları birlikte günceller. Bir grafikte kategoriye veya tablo satırına dokununca diğer widget’lar ona göre süzülür; etkin filtreler rozet olarak görünür ve tek dokunuşla kalkar.',
   },
 };
 
 // Steps whose screen is built; the others show the skeleton checkbox.
-const BUILT = new Set(['upload', 'analyze', 'clean']);
+const BUILT = new Set(['upload', 'analyze', 'clean', 'template', 'dashboard']);
 
 export function mountWizard({ store, router, worker, stepperEl, panelEl }) {
   const views = {
     upload: createUploadView({ store, router, worker }),
     analyze: createAnalyzeView({ store, router }),
     clean: createCleanView({ store, router }),
+    template: createTemplateView({ store, router }),
+    dashboard: createDashboardView({ store, router }),
   };
 
   let lastStep = null;
@@ -69,6 +72,8 @@ export function mountWizard({ store, router, worker, stepperEl, panelEl }) {
 
   function buildPanel(i) {
     const step = router.steps[i];
+    // The previous screen releases its charts before the panel is replaced.
+    if (lastStep !== null && lastStep !== i) views[router.steps[lastStep].id]?.hide?.();
     const info = STEP_INFO[step.id];
     const built = BUILT.has(step.id);
 
@@ -95,7 +100,7 @@ export function mountWizard({ store, router, worker, stepperEl, panelEl }) {
     }
 
     navEl = el('nav', { class: 'wizard-nav', 'aria-label': 'Sihirbaz gezinmesi' });
-    panelEl.replaceChildren(el('section', { class: 'step-panel', 'aria-labelledby': 'step-title' }, [heading, ...body, navEl]));
+    panelEl.replaceChildren(el('section', { class: `step-panel step-${step.id}`, 'aria-labelledby': 'step-title' }, [heading, ...body, navEl]));
     return heading;
   }
 
@@ -122,7 +127,7 @@ export function mountWizard({ store, router, worker, stepperEl, panelEl }) {
       onclick: () => router.prev(),
       text: '← Geri',
     });
-    const waitText = step.id === 'upload' ? 'Devam etmek için bir dosya yükle.' : step.id === 'analyze' ? 'Analiz bitince ilerleyebilirsin.' : step.id === 'clean' ? 'İlerlemek için temizliği uygula (veri temizse adımı atla).' : 'İlerlemek için bu adımı tamamla.';
+    const waitText = step.id === 'upload' ? 'Devam etmek için bir dosya yükle.' : step.id === 'analyze' ? 'Analiz bitince ilerleyebilirsin.' : step.id === 'clean' ? 'İlerlemek için temizliği uygula (veri temizse adımı atla).' : step.id === 'template' ? 'İlerlemek için bir şablon seç.' : 'İlerlemek için bu adımı tamamla.';
     const why = el('span', { class: 'why', id: 'next-why', text: isLast ? 'Son adımdasın.' : done ? '' : waitText });
     if (!done && !isLast) nextBtn.setAttribute('aria-describedby', 'next-why');
     navEl.replaceChildren(prevBtn, why, nextBtn);
