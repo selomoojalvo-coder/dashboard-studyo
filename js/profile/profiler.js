@@ -2,10 +2,10 @@
 // chosen type on every row, statistics and duplicate rows. Pure module; runs
 // in the worker (see createProfileHandlers) and in Node tests.
 
-import { detectColumnType, suggestRole, coerceValue, typeFamily, isType, isRole, LOW_CONFIDENCE } from './type-detect.js?v=7.0';
-import { numericSummary, histogram, topValues, lengthSummary, dateSummary } from './stats.js?v=7.0';
-import { formatCount } from '../locale/numbers.js?v=7.0';
-import { isBlankValue } from '../locale/text.js?v=7.0';
+import { detectColumnType, suggestRole, coerceValue, typeFamily, isType, isRole, LOW_CONFIDENCE } from './type-detect.js?v=7.1';
+import { numericSummary, histogram, topValues, lengthSummary, dateSummary } from './stats.js?v=7.1';
+import { formatCount } from '../locale/numbers.js?v=7.1';
+import { isBlankValue } from '../locale/text.js?v=7.1';
 
 export const PROFILE_SCHEMA = 1;
 export const SAMPLE_HEAD = 1000;

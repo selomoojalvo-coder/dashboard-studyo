@@ -2,13 +2,13 @@
 // dimension filters with search, "Tümü / Hiçbiri" and check boxes, and the
 // active filter chips (one tap removes a chip). State lives in
 // store.dashboard.filters; this module only draws it and reports changes.
-import { el } from './dom.js?v=7.0';
+import { el } from './dom.js?v=7.1';
 import {
   DATE_PRESETS, MAX_DIM_FILTERS, presetRange, setDatePreset, setDimValues, addDim, removeDim,
   activeChips, removeChip, clearAll, dimOptions,
-} from '../templates/filters.js?v=7.0';
-import { formatCount } from '../locale/numbers.js?v=7.0';
-import { foldTR } from '../locale/text.js?v=7.0';
+} from '../templates/filters.js?v=7.1';
+import { formatCount } from '../locale/numbers.js?v=7.1';
+import { foldTR } from '../locale/text.js?v=7.1';
 
 let seq = 0;
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);

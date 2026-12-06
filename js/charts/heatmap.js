@@ -1,10 +1,21 @@
 // Heatmap: fields.x (columns, time or category) × fields.series (rows) with a
 // measure. Sequential scale; a diverging scale when values cross zero or when
 // widget.options.scale === 'diverging'.
-import { describePivot } from './describe.js?v=7.0';
-import { baseOption, axisStyle, categoryLabels, fmtFull, fmtShort, pivotModel, pivotData, tipRow, escapeHtml } from './common.js?v=7.0';
+import { describePivot } from './describe.js?v=7.1';
+import { baseOption, axisStyle, categoryLabels, fmtFull, fmtShort, pivotModel, pivotData, tipRow, escapeHtml } from './common.js?v=7.1';
 
 export const kind = 'echarts';
+export const widthSensitive = true; // cell labels depend on the chart width
+
+// Cell values are written inside the cells only when every label fits: a
+// short value ("39,8 mn ₺") needs about 52 px at 10 px type. Otherwise the
+// value is in the tooltip (tap or hover) and in "Tablo olarak göster".
+export const LABEL_MIN_CELL = 52;
+export function cellLabelsFit({ columns, rows, width, narrow = false }) {
+  if (narrow || !width || rows * columns > 120) return false;
+  const plot = width - 130; // y axis labels and margins
+  return plot / columns >= LABEL_MIN_CELL;
+}
 
 export function prepare(tbl, widget) {
   const model = pivotModel(tbl, widget, { seriesTopN: widget.seriesTopN ?? 15 });
@@ -38,7 +49,7 @@ export function option(model, ctx) {
   p.series.forEach((s, yi) => s.values.forEach((v, xi) => cells.push([xi, yi, Number.isFinite(v) ? v : '-'])));
   const bound = Math.max(Math.abs(model.min), Math.abs(model.max));
   const colors = model.diverging ? ctx.palette.diverging : ctx.palette.ramp;
-  const showLabels = cells.length <= 80 && !ctx.narrow;
+  const showLabels = cellLabelsFit({ columns: p.categories.length, rows: p.series.length, width: ctx.width, narrow: ctx.narrow });
   const base = baseOption(ctx);
   return {
     ...base,

@@ -2,15 +2,15 @@
 // data under a sticky global filter bar. Date and dimension filters and the
 // cross filter (a tap on a category in a chart or a table row) update every
 // widget together. Customisation (adding / editing widgets) comes in step 8.
-import { el } from './dom.js?v=7.0';
-import { createWidget } from '../charts/widget.js?v=7.0';
-import { createFilterBar } from './filter-bar.js?v=7.0';
-import { mountPalettePicker } from './palette-picker.js?v=7.0';
-import { templateById } from '../templates/definitions.js?v=7.0';
-import { evaluateTemplate, dataKeyOf } from '../templates/mapper.js?v=7.0';
-import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=7.0';
-import { analyzeTemplates } from './templates.js?v=7.0';
-import { formatCount } from '../locale/numbers.js?v=7.0';
+import { el } from './dom.js?v=7.1';
+import { createWidget } from '../charts/widget.js?v=7.1';
+import { createFilterBar } from './filter-bar.js?v=7.1';
+import { mountPalettePicker } from './palette-picker.js?v=7.1';
+import { templateById } from '../templates/definitions.js?v=7.1';
+import { evaluateTemplate, dataKeyOf } from '../templates/mapper.js?v=7.1';
+import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=7.1';
+import { analyzeTemplates } from './templates.js?v=7.1';
+import { formatCount } from '../locale/numbers.js?v=7.1';
 
 const TAG = '[Dashboard Stüdyosu]';
 

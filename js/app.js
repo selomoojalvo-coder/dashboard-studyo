@@ -1,14 +1,14 @@
 // Entry point: starts the store, router, worker and UI.
-import { createStore } from './core/store.js?v=7.0';
-import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=7.0';
-import { workerHost } from './core/worker-host.js?v=7.0';
-import { LIBS } from './core/cdn.js?v=7.0';
-import { loadPapaParse, loadSheetJS } from './io/loader.js?v=7.0';
-import { loadECharts } from './charts/registry.js?v=7.0';
-import { loadSortable } from './ui/dnd.js?v=7.0';
-import { initTheme } from './ui/theme.js?v=7.0';
-import { mountWizard } from './ui/wizard.js?v=7.0';
-import { bindPaletteToStore } from './ui/palette-picker.js?v=7.0';
+import { createStore } from './core/store.js?v=7.1';
+import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=7.1';
+import { workerHost } from './core/worker-host.js?v=7.1';
+import { LIBS } from './core/cdn.js?v=7.1';
+import { loadPapaParse, loadSheetJS } from './io/loader.js?v=7.1';
+import { loadECharts } from './charts/registry.js?v=7.1';
+import { loadSortable } from './ui/dnd.js?v=7.1';
+import { initTheme } from './ui/theme.js?v=7.1';
+import { mountWizard } from './ui/wizard.js?v=7.1';
+import { bindPaletteToStore } from './ui/palette-picker.js?v=7.1';
 
 const TAG = '[Dashboard Stüdyosu]';
 

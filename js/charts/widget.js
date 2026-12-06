@@ -10,13 +10,13 @@
 // (CSV, PNG, "Tablo olarak göster"), a text summary for screen readers, an
 // empty state, resizing with its container, tap-to-open tooltips.
 
-import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=7.0';
-import { aggregationLabel } from './aggregate.js?v=7.0';
-import { selectionKey, isSelectable, applySelection } from './common.js?v=7.0';
-import { toCSV } from '../io/exporter.js?v=7.0';
-import { lowerTR } from '../locale/text.js?v=7.0';
-import { formatValue } from '../locale/numbers.js?v=7.0';
-import { el } from '../ui/dom.js?v=7.0';
+import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=7.1';
+import { aggregationLabel } from './aggregate.js?v=7.1';
+import { selectionKey, isSelectable, applySelection } from './common.js?v=7.1';
+import { toCSV } from '../io/exporter.js?v=7.1';
+import { lowerTR } from '../locale/text.js?v=7.1';
+import { formatValue } from '../locale/numbers.js?v=7.1';
+import { el } from '../ui/dom.js?v=7.1';
 
 let menuSeq = 0;
 
@@ -152,7 +152,18 @@ export function createWidget(container, widget, table, opts = {}) {
   });
 
   // ----- Resize -----
-  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => chart?.resize()) : null;
+  // Charts whose layout depends on the width (heatmap cell labels) are drawn
+  // again when the width changes by more than 40 px.
+  let drawnWidth = 0;
+  let redrawTimer = null;
+  const ro = typeof ResizeObserver === 'function' ? new ResizeObserver((entries) => {
+    chart?.resize();
+    const width = entries[0]?.contentRect.width ?? 0;
+    if (type.module.widthSensitive && Math.abs(width - drawnWidth) > 40) {
+      clearTimeout(redrawTimer);
+      redrawTimer = setTimeout(() => ctrl.refresh(), 150);
+    }
+  }) : null;
 
   function setSize() {
     const sel = o.onSelect && isSelectable(tbl, w);
@@ -228,6 +239,8 @@ export function createWidget(container, widget, table, opts = {}) {
       chart.on('click', onChartClick);
       ro?.observe(host);
     }
+    ctx.width = host.clientWidth;
+    drawnWidth = ctx.width;
     let option = type.module.option(model, ctx, w);
     // Preview cards: no animation, no legend, no slice labels (too small to read).
     if (o.mini) {

@@ -370,3 +370,14 @@ test('cross-filter helpers: which clicks filter, and dimming the others', () => 
   assert.deepEqual(pie.series[0].data[1].itemStyle, { opacity: 0.28 });
   assert.deepEqual(pie.series[0].data[0], { name: 'Ege', value: 1 });
 });
+
+test('heatmap: cell values are written only when they fit in the cells', async () => {
+  const { cellLabelsFit } = await import('../js/charts/heatmap.js');
+  // The reported case: 18 months × 3 regions in a ~560 px card -> labels overlapped.
+  assert.equal(cellLabelsFit({ columns: 18, rows: 3, width: 560 }), false);
+  assert.equal(cellLabelsFit({ columns: 18, rows: 3, width: 1300 }), true);
+  assert.equal(cellLabelsFit({ columns: 6, rows: 6, width: 560 }), true);
+  assert.equal(cellLabelsFit({ columns: 6, rows: 6, width: 560, narrow: true }), false, 'phones: tooltip only');
+  assert.equal(cellLabelsFit({ columns: 12, rows: 15, width: 2000 }), false, 'too many cells');
+  assert.equal(cellLabelsFit({ columns: 4, rows: 2, width: 0 }), false, 'unknown width');
+});
