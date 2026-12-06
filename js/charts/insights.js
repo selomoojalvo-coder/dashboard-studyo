@@ -8,14 +8,14 @@
 // ctx (from the dashboard): analyze(widget) -> Promise<result>,
 //   changeWidget(next), focusRows({ id, label, rows }), focusId.
 // Without ctx.analyze (editor preview) the analysis runs here on the table.
-import { LIBS } from '../core/cdn.js?v=10.0';
-import { configFromWidget, analysisChoices, runAnalysis } from '../analysis/engine.js?v=10.0';
-import { resultText, resultRows, SEVERITY_LABELS } from '../analysis/narrative.js?v=10.0';
-import { GRAIN_WORDS } from '../analysis/series.js?v=10.0';
-import { toCSV } from '../io/exporter.js?v=10.0';
-import { formatCount, formatValue } from '../locale/numbers.js?v=10.0';
-import { el } from '../ui/dom.js?v=10.0';
-import { baseOption, axisStyle, colorOf } from './common.js?v=10.0';
+import { LIBS } from '../core/cdn.js?v=10.1';
+import { configFromWidget, analysisChoices, runAnalysis } from '../analysis/engine.js?v=10.1';
+import { resultText, resultRows, SEVERITY_LABELS } from '../analysis/narrative.js?v=10.1';
+import { GRAIN_WORDS } from '../analysis/series.js?v=10.1';
+import { valuesToCSV } from '../io/exporter.js?v=10.1';
+import { formatCount, formatValue } from '../locale/numbers.js?v=10.1';
+import { el } from '../ui/dom.js?v=10.1';
+import { baseOption, axisStyle, colorOf } from './common.js?v=10.1';
 
 export const kind = 'html';
 
@@ -40,11 +40,6 @@ let echartsPromise = null;
 const loadECharts = () => (echartsPromise ??= import(LIBS.echarts.url));
 
 let uid = 0;
-
-function csvValue(v) {
-  if (typeof v === 'number') return Number.isFinite(v) ? String(Number.parseFloat(v.toFixed(6))).replace('.', ',') : '';
-  return v ?? '';
-}
 
 function download(name, blob) {
   const url = URL.createObjectURL(blob);
@@ -288,8 +283,8 @@ export function render(host, model, ctx, widget) {
   });
   csvBtn.addEventListener('click', () => {
     if (!s.result) return;
-    const rows = resultRows(s.result).map((r) => r.map(csvValue));
-    download('icgoruler.csv', new Blob([toCSV(rows)], { type: 'text/csv;charset=utf-8' }));
+    const rows = resultRows(s.result);
+    download('icgoruler.csv', new Blob([valuesToCSV(rows)], { type: 'text/csv;charset=utf-8' }));
   });
 
   host.replaceChildren(el('div', { class: 'ins-wrap' }, [controls, tablist, status, panel, actions]));

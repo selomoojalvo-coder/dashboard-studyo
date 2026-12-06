@@ -1,7 +1,7 @@
 // Side panel (desktop) / bottom sheet (phone) on a modal <dialog>: focus stays
 // inside, Escape closes, focus returns to the opener. Used by the widget
 // editor and the calculated columns panel (step 8).
-import { el } from './dom.js?v=10.0';
+import { el } from './dom.js?v=10.1';
 
 let seq = 0;
 

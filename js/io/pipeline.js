@@ -4,9 +4,9 @@
 // new file) and for opening a saved dashboard.
 // Pure orchestration: call(type, payload, options) is the worker request in
 // the browser and the handlers themselves in Node tests.
-import { overridesFor, typeFixes, planFromConfig, planCoverage, dashboardFromConfig } from './config.js?v=10.0';
-import { createPlan } from '../clean/issues.js?v=10.0';
-import { missingParts } from './remap.js?v=10.0';
+import { overridesFor, typeFixes, planFromConfig, planCoverage, dashboardFromConfig } from './config.js?v=10.1';
+import { createPlan } from '../clean/issues.js?v=10.1';
+import { missingParts } from './remap.js?v=10.1';
 
 // table: { columns, rows, source }. key: worker cache key for this table.
 // Returns { profile, plan, clean, dashboard, missing, coverage, pinned }.

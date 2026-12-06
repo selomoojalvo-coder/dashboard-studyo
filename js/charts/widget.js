@@ -10,26 +10,18 @@
 // (CSV, PNG, "Tablo olarak göster"), a text summary for screen readers, an
 // empty state, resizing with its container, tap-to-open tooltips.
 
-import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=10.0';
-import { aggregationLabel } from './aggregate.js?v=10.0';
-import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=10.0';
-import { toCSV } from '../io/exporter.js?v=10.0';
-import { lowerTR, slugTR } from '../locale/text.js?v=10.0';
-import { formatValue } from '../locale/numbers.js?v=10.0';
-import { el } from '../ui/dom.js?v=10.0';
+import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=10.1';
+import { aggregationLabel } from './aggregate.js?v=10.1';
+import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=10.1';
+import { valuesToCSV } from '../io/exporter.js?v=10.1';
+import { lowerTR, slugTR } from '../locale/text.js?v=10.1';
+import { formatValue } from '../locale/numbers.js?v=10.1';
+import { el } from '../ui/dom.js?v=10.1';
 
 let menuSeq = 0;
 
 // File name helper lives in locale/text.js; re-exported for older callers.
 export { slugTR };
-
-// Numbers in CSV with a decimal comma (Turkish Excel, ';' delimiter); full precision.
-function csvValue(v) {
-  // Rounded to 6 decimals so float noise (53037755.91000005) does not reach the file.
-  if (typeof v === 'number') return Number.isFinite(v) ? String(Number.parseFloat(v.toFixed(6))).replace('.', ',') : '';
-  if (typeof v === 'boolean') return v ? 'Evet' : 'Hayır';
-  return v ?? '';
-}
 
 function download(name, blob) {
   const url = URL.createObjectURL(blob);
@@ -134,8 +126,8 @@ export function createWidget(container, widget, table, opts = {}) {
   csvBtn.addEventListener('click', () => {
     openMenu(false);
     if (!lastData) return;
-    const rows = [lastData.header, ...lastData.rows].map((r) => r.map(csvValue));
-    download(`${slugTR(w.title ?? w.id)}.csv`, new Blob([toCSV(rows)], { type: 'text/csv;charset=utf-8' }));
+    const rows = [lastData.header, ...lastData.rows];
+    download(`${slugTR(w.title ?? w.id)}.csv`, new Blob([valuesToCSV(rows)], { type: 'text/csv;charset=utf-8' }));
   });
   pngBtn.addEventListener('click', () => {
     openMenu(false);

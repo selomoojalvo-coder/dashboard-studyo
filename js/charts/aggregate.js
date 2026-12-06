@@ -6,8 +6,8 @@
 // A table is { columns: [{ name, type, role, currency }], rows: [[...], ...] },
 // the shape of store.clean (numbers are numbers, dates ISO strings, missing null).
 
-import { compareTR, foldTR } from '../locale/text.js?v=10.0';
-import { MONTH_NAMES_TR } from '../locale/dates.js?v=10.0';
+import { compareTR, foldTR } from '../locale/text.js?v=10.1';
+import { MONTH_NAMES_TR } from '../locale/dates.js?v=10.1';
 
 export const OTHER_LABEL = 'Diğer';
 

@@ -2,17 +2,17 @@
 // selectable date format. Step 5 added the writer used by the cleaning report;
 // step 10 adds the data export (clean / filtered data, a widget's aggregated
 // data, insights) and the file name rule. Pure module: no DOM.
-import { slugTR } from '../locale/text.js?v=10.0';
+import { slugTR } from '../locale/text.js?v=10.1';
 
 export const BOM = '\uFEFF';
 
 export const DELIMITERS = Object.freeze([
-  { id: ';', label: 'Noktalı virgül (;)', hint: 'Türkçe Excel' },
-  { id: ',', label: 'Virgül (,)', hint: 'İngilizce Excel, diğer programlar' },
+  { id: ',', label: 'Virgül (,)', hint: 'Varsayılan' },
+  { id: ';', label: 'Noktalı virgül (;)', hint: 'Bölge ayarı Türkçe olan Excel' },
 ]);
 export const DECIMALS = Object.freeze([
-  { id: ',', label: 'Virgül (12,5)' },
   { id: '.', label: 'Nokta (12.5)' },
+  { id: ',', label: 'Virgül (12,5)' },
 ]);
 export const DATE_FORMATS = Object.freeze([
   { id: 'dmy', label: 'GG.AA.YYYY (06.12.2026)' },
@@ -20,8 +20,10 @@ export const DATE_FORMATS = Object.freeze([
   { id: 'dmy-slash', label: 'GG/AA/YYYY (06/12/2026)' },
 ]);
 
-// Turkish Excel: ';' between fields, ',' before decimals.
-export const EXPORT_DEFAULTS = Object.freeze({ delimiter: ';', decimal: ',', dateFormat: 'dmy', bom: true });
+// ',' between fields, '.' before decimals: tried in Selomo's Excel on
+// 2026-12-06, where ';' + decimal comma lost every cell after the first
+// decimal number. The Turkish pair (';' + ',') stays one choice away.
+export const EXPORT_DEFAULTS = Object.freeze({ delimiter: ',', decimal: '.', dateFormat: 'dmy', bom: true });
 
 // Fills gaps with the defaults and keeps the decimal separator different from
 // the delimiter (the UI switches the other one; see normalizeOptions).
@@ -52,17 +54,16 @@ export function normalizeOptions(opts, changed = 'delimiter') {
 
 // One field: quoted when it holds the delimiter, a quote, a line break or
 // leading/trailing spaces; quotes are doubled.
-export function csvField(value, delimiter = ';') {
+export function csvField(value, delimiter = EXPORT_DEFAULTS.delimiter) {
   if (value === null || value === undefined) return '';
   const s = String(value);
   if (s.includes(delimiter) || /["\r\n]/.test(s) || /^\s|\s$/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
 }
 
-// rows: array of arrays of ready-made text. Delimiter ';' (Turkish Excel
-// default) or ','. Line endings are CRLF, as Excel writes them. The BOM keeps
+// rows: array of arrays of ready-made text. Delimiter ',' (default) or ';'. Line endings are CRLF, as Excel writes them. The BOM keeps
 // Turkish characters intact when the file is opened in Excel.
-export function toCSV(rows, { delimiter = ';', bom = true } = {}) {
+export function toCSV(rows, { delimiter = EXPORT_DEFAULTS.delimiter, bom = true } = {}) {
   if (delimiter !== ';' && delimiter !== ',') throw new Error(`Unsupported delimiter: ${delimiter}`);
   const lines = rows.map((row) => row.map((v) => csvField(v, delimiter)).join(delimiter));
   // Without a BOM, Excel takes a file starting with "ID" for a SYLK file and
@@ -78,7 +79,7 @@ export function toCSV(rows, { delimiter = ';', bom = true } = {}) {
 
 // Full precision without float noise (53037755.91000005 -> 53037755.91), no
 // thousands separator (Excel reads "1234567,89" as a number in Turkish).
-export function numberText(n, decimal = ',') {
+export function numberText(n, decimal = EXPORT_DEFAULTS.decimal) {
   if (typeof n !== 'number' || !Number.isFinite(n)) return '';
   const rounded = Math.abs(n) < 1e15 ? Number.parseFloat(n.toFixed(6)) : n;
   const s = Object.is(rounded, -0) ? '0' : String(rounded);

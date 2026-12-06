@@ -4,11 +4,11 @@
 // Returns facts (numbers + how they were computed); narrative.js writes the
 // sentences. Pure module: no DOM, no store.
 
-import { linearRegression, movingAverage, pctChange, mean, isNum } from './stats.js?v=10.0';
-import { usableSlice, samePeriodLastYear, GRAIN_WORDS, GRAIN_RULES } from './series.js?v=10.0';
-import { MONTH_NAMES_TR } from '../locale/dates.js?v=10.0';
-import { compareTR } from '../locale/text.js?v=10.0';
-import { BLANK_LABEL } from '../charts/aggregate.js?v=10.0';
+import { linearRegression, movingAverage, pctChange, mean, isNum } from './stats.js?v=10.1';
+import { usableSlice, samePeriodLastYear, GRAIN_WORDS, GRAIN_RULES } from './series.js?v=10.1';
+import { MONTH_NAMES_TR } from '../locale/dates.js?v=10.1';
+import { compareTR } from '../locale/text.js?v=10.1';
+import { BLANK_LABEL } from '../charts/aggregate.js?v=10.1';
 
 export const MIN_TREND_PERIODS = 6;
 export const MA_WINDOW = 3;

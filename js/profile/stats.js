@@ -2,9 +2,9 @@
 // date range and frequency, and the small distribution used by the mini chart.
 // Pure module.
 
-import { compareTR } from '../locale/text.js?v=10.0';
-import { DAY_MS, detectFrequency, formatMonth, formatShortDate } from '../locale/dates.js?v=10.0';
-import { formatCompact } from '../locale/numbers.js?v=10.0';
+import { compareTR } from '../locale/text.js?v=10.1';
+import { DAY_MS, detectFrequency, formatMonth, formatShortDate } from '../locale/dates.js?v=10.1';
+import { formatCompact } from '../locale/numbers.js?v=10.1';
 
 // Numbers: ignores NaN. Standard deviation is the sample deviation (n − 1).
 export function numericSummary(values) {

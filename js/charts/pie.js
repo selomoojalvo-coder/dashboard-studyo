@@ -1,10 +1,10 @@
 // Pie and donut. More than 7 slices: the 6 largest + "Diğer" (grey).
 // The donut shows the total in its centre. Negative values cannot be a slice:
 // they are left out and the summary says so.
-import { pivot, OTHER_LABEL } from './aggregate.js?v=10.0';
-import { describeShares } from './describe.js?v=10.0';
-import { baseOption, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=10.0';
-import { formatValue, formatCount } from '../locale/numbers.js?v=10.0';
+import { pivot, OTHER_LABEL } from './aggregate.js?v=10.1';
+import { describeShares } from './describe.js?v=10.1';
+import { baseOption, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=10.1';
+import { formatValue, formatCount } from '../locale/numbers.js?v=10.1';
 
 export const kind = 'echarts';
 export const MAX_SLICES = 7;

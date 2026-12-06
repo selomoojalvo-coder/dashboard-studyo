@@ -3,8 +3,8 @@
 // column), finds the widgets that depend on a column that is gone, and builds
 // the table that replaces or extends the current raw data.
 // Pure module: no DOM, no store. Runs in the worker and in Node tests.
-import { nameKey } from '../templates/mapper.js?v=10.0';
-import { foldTR } from '../locale/text.js?v=10.0';
+import { nameKey } from '../templates/mapper.js?v=10.1';
+import { foldTR } from '../locale/text.js?v=10.1';
 
 // ---------- Column matching ----------
 

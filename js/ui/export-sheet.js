@@ -4,16 +4,17 @@
 // decimal separator (never the same as the delimiter: choosing one switches
 // the other), date format, UTF-8 BOM.
 // A preview shows the first lines exactly as they will be written.
-import { el } from './dom.js?v=10.0';
-import { openSheet } from './sheet.js?v=10.0';
-import { downloadText } from './download.js?v=10.0';
-import { DELIMITERS, DECIMALS, DATE_FORMATS, exportOptions, normalizeOptions, optionsError, exportableColumns, tableToCSV, valuesToCSV, exportFileName, BOM } from '../io/exporter.js?v=10.0';
-import { cleanReportRows } from '../clean/cleaner.js?v=10.0';
-import { resultRows } from '../analysis/narrative.js?v=10.0';
-import { chartType } from '../charts/registry.js?v=10.0';
-import { formatCount } from '../locale/numbers.js?v=10.0';
+import { el } from './dom.js?v=10.1';
+import { openSheet } from './sheet.js?v=10.1';
+import { downloadText } from './download.js?v=10.1';
+import { DELIMITERS, DECIMALS, DATE_FORMATS, exportOptions, normalizeOptions, optionsError, exportableColumns, tableToCSV, valuesToCSV, exportFileName, BOM } from '../io/exporter.js?v=10.1';
+import { cleanReportRows } from '../clean/cleaner.js?v=10.1';
+import { resultRows } from '../analysis/narrative.js?v=10.1';
+import { chartType } from '../charts/registry.js?v=10.1';
+import { formatCount } from '../locale/numbers.js?v=10.1';
 
-const PREFS = 'dashboard-studyo.export';
+// v2: the default changed to ',' + '.' (older saved choices are not reused).
+const PREFS = 'dashboard-studyo.export.v2';
 const PREVIEW_ROWS = 4;
 
 function readPrefs() {
@@ -112,7 +113,7 @@ export function openExportSheet(ctx) {
       el('span', { text: 'UTF-8 BOM ekle' }),
       el('span', { class: 'hint', text: 'Excel’de Türkçe karakterlerin (ç, ğ, ı, İ, ö, ş, ü) doğru görünmesi için açık bırak.' }),
     ])]),
-    el('p', { class: 'hint', text: 'Türkçe Excel için: noktalı virgül + ondalık virgül. İngilizce Excel ve diğer programlar için: virgül + ondalık nokta.' }),
+    el('p', { class: 'hint', text: 'Varsayılan virgül + ondalık nokta: denendiği Excel’de kolonlar ve sayılar doğru açıldı. Bölge ayarı Türkçe olan bir Excel sayıları bölerse noktalı virgül + ondalık virgül seç.' }),
   ]);
 
   const fileEl = el('p', { class: 'exp-file' });

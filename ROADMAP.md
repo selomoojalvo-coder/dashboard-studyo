@@ -275,7 +275,7 @@ _(Tamamlandı: 2026-12-06)_
 - [x] Renk paleti ve tema seçimi dashboard'daki "Renk paleti ve tema" kutusundan; ikisi de yapılandırmayla kaydedilir
 
 **Bitti sayılma kriterleri:**
-- Dışa aktarılan CSV, Türkçe Excel'de karakterler bozulmadan ve doğru kolonlara ayrılarak açılır. _(Selomo'nun Excel'de denemesi bekleniyor)_
+- Dışa aktarılan CSV, Excel'de karakterler bozulmadan ve doğru kolonlara ayrılarak açılır. ✓ (Selomo denedi, 2026-12-06)
 - Dışa aktar → yeniden yükle döngüsü aynı değerleri verir (testle). ✓
 - Kaydedilen JSON yüklenince aynı dashboard oluşur. Uyumsuz `schemaVersion` anlaşılır bir mesaj verir. ✓
 
@@ -292,7 +292,8 @@ _(Tamamlandı: 2026-12-06)_
 - Açık dashboard listede silinemez (otomatik kayıt onu hemen geri yazardı). Aynı veride şablon değişince kayıt aynı kalır (aynı id ve ad).
 - Tarayıcıda denendi (Playwright, CDN istekleri yerel kopyalara): örnek veri → dashboard → CSV (5 tür, BOM baytları EF BB BF), ad verme + JSON, aynı yapıda dosya ekleme, farklı kolonlu dosya (BÖLGE, Ciro TL, Hedef yok, fazladan kolon) ile değiştirme ve 4 işaretli widget, anlık görüntü (çevrimdışı bağlamda 0 ağ isteği), sayfayı yenileyip yükle adımından kayıtlı dashboard'u açma; iPhone 13 ve iPad'de yatay taşma yok; konsol hatası yok.
 - Testler: 271 (21 yeni: CSV kaçış, BOM, TR ondalık, tarih, ayraç kuralı, dosya adı, dışa/içe aktarma döngüsü, örnek temiz CSV ile aynılık, yapılandırma gidiş-dönüşü ve hata mesajları, kolon eşleştirme, eksik kolon etkisi, birleştirme, kayıt deposu hata durumları, anlık görüntü).
-- Sürüm eki `?v=10.0`.
+- Excel denemesi (Selomo, 2026-12-06): `;` + ondalık virgülle açılan dosyada her satırda ilk ondalıklı sayıdan sonraki hücreler kayboldu; `,` + ondalık noktayla tüm kolonlar ve sayılar doğru açıldı. Selomo'nun isteğiyle varsayılan `,` + `.` yapıldı (CLAUDE.md §4 güncellendi). Widget menüsündeki, içgörü panelindeki ve temizlik adımındaki CSV'ler de aynı varsayılanı kullanır. Eski tercih anahtarı kullanılmaz (`dashboard-studyo.export.v2`).
+- Sürüm eki `?v=10.1`.
 
 ---
 

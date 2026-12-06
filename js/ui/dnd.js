@@ -1,5 +1,5 @@
 // Touch-friendly drag and drop (step 8). Owns the SortableJS import.
-import { LIBS, moduleExport } from '../core/cdn.js?v=10.0';
+import { LIBS, moduleExport } from '../core/cdn.js?v=10.1';
 
 export async function loadSortable() {
   return moduleExport(await import(LIBS.sortable.url));

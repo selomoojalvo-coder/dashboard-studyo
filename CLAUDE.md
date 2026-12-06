@@ -142,8 +142,8 @@ Bu kuralların tamamı `js/locale/` altında uygulanır ve her biri `tests/` alt
 
 ### CSV dışa aktarma
 - UTF-8 BOM eklenir (Excel'de Türkçe karakterler bozulmasın diye).
-- Ayraç seçeneği: noktalı virgül (varsayılan, Türkçe Excel) veya virgül.
-- Ondalık ayracı seçilebilir: virgül veya nokta. Ondalık ve alan ayracı aynı olamaz, arayüz bunu engeller.
+- Ayraç seçeneği: virgül (varsayılan) veya noktalı virgül.
+- Ondalık ayracı seçilebilir: nokta (varsayılan) veya virgül. Varsayılan Selomo'nun isteğiyle 2026-12-06'da virgül + nokta yapıldı: noktalı virgül + ondalık virgül onun Excel'inde ilk ondalık sayıdan sonraki hücreleri kaybettirdi. Ondalık ve alan ayracı aynı olamaz, arayüz bunu engeller.
 
 ### Gösterim
 - Sayı, para ve yüzde `Intl.NumberFormat('tr-TR', …)` ile, tarih `Intl.DateTimeFormat('tr-TR', …)` ile gösterilir.

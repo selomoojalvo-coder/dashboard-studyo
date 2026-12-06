@@ -11,8 +11,8 @@
 // No rows, no cleaning report (it holds example values and row numbers), no
 // cross filter (it belongs to a tap on the old data), no data key.
 // Pure module: no DOM, no store.
-import { DASHBOARD_SCHEMA, dataKeyOf } from '../templates/mapper.js?v=10.0';
-import { RULES } from '../clean/issues.js?v=10.0';
+import { DASHBOARD_SCHEMA, dataKeyOf } from '../templates/mapper.js?v=10.1';
+import { RULES } from '../clean/issues.js?v=10.1';
 
 export const CONFIG_APP = 'dashboard-studyo';
 export const CONFIG_KIND = 'dashboard-config';

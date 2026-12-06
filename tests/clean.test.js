@@ -379,7 +379,8 @@ test('clean data in the store is separate from raw', () => {
 // ---------- Report and CSV ----------
 
 test('CSV writer: BOM, delimiter, quoting', () => {
-  assert.equal(csvField('a;b'), '"a;b"');
+  assert.equal(csvField('a;b', ';'), '"a;b"');
+  assert.equal(csvField('a,b'), '"a,b"', 'default delimiter is a comma');
   assert.equal(csvField('a,b', ','), '"a,b"');
   assert.equal(csvField('a,b', ';'), 'a,b');
   assert.equal(csvField('say "hi"'), '"say ""hi"""');
@@ -387,7 +388,8 @@ test('CSV writer: BOM, delimiter, quoting', () => {
   assert.equal(csvField(null), '');
   const csv = toCSV([['İl', 'Sayı'], ['İstanbul', 3]]);
   assert.ok(csv.startsWith(BOM));
-  assert.equal(csv, `${BOM}İl;Sayı\r\nİstanbul;3\r\n`);
+  assert.equal(csv, `${BOM}İl,Sayı\r\nİstanbul,3\r\n`);
+  assert.equal(toCSV([['İl', 'Sayı']], { delimiter: ';' }), `${BOM}İl;Sayı\r\n`);
   assert.throws(() => toCSV([['a']], { delimiter: '|' }));
 });
 
@@ -400,7 +402,7 @@ test('cleaning report: one line per rule with changed rows', () => {
   assert.match(lines[1][8], /deneme\.csv: ham veri 4 satır, 2 kolon; temiz veri 2 satır/);
   const dup = lines.find((l) => l[1] === 'Mükerrer satırlar');
   assert.deepEqual(dup.slice(3, 8), ['Uygulandı', 'Tekrarları çıkar', '1', '1', '1']);
-  const csv = toCSV(lines);
+  const csv = toCSV(lines, { delimiter: ';' });
   assert.ok(csv.includes('Fazla boşluklar;;Uygulandı;Boşlukları düzelt;1;1;1;'));
 });
 

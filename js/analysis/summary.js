@@ -4,12 +4,12 @@
 // data quality note from the cleaning log. Returns facts; narrative.js writes
 // the sentences. Pure module: no DOM, no store.
 
-import { pivot, total, columnIndex, isCalcColumn, BLANK_LABEL } from '../charts/aggregate.js?v=10.0';
-import { pctChange, isNum } from './stats.js?v=10.0';
-import { usableSlice } from './series.js?v=10.0';
-import { insufficient } from './trend.js?v=10.0';
-import { categoryKey } from '../templates/filters.js?v=10.0';
-import { compareTR } from '../locale/text.js?v=10.0';
+import { pivot, total, columnIndex, isCalcColumn, BLANK_LABEL } from '../charts/aggregate.js?v=10.1';
+import { pctChange, isNum } from './stats.js?v=10.1';
+import { usableSlice } from './series.js?v=10.1';
+import { insufficient } from './trend.js?v=10.1';
+import { categoryKey } from '../templates/filters.js?v=10.1';
+import { compareTR } from '../locale/text.js?v=10.1';
 
 export const PARETO_SHARE = 20; // top 20 % of the values
 export const PARETO_MIN_VALUES = 5;

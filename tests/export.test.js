@@ -57,7 +57,7 @@ test('CSV fields: delimiter, quotes, line breaks and edge spaces are quoted', ()
 });
 
 test('CSV file: BOM on by default, CRLF lines, optional BOM, SYLK guard', () => {
-  const csv = toCSV([['İl', 'Not'], ['İzmir', 'a;b']]);
+  const csv = toCSV([['İl', 'Not'], ['İzmir', 'a;b']], { delimiter: ';' });
   assert.ok(csv.startsWith(BOM));
   assert.equal(csv, `${BOM}İl;Not\r\nİzmir;"a;b"\r\n`);
   const noBom = toCSV([['İl']], { bom: false });
@@ -65,8 +65,9 @@ test('CSV file: BOM on by default, CRLF lines, optional BOM, SYLK guard', () => 
   // UTF-8 bytes of the BOM: EF BB BF.
   assert.deepEqual([...enc.encode(csv).slice(0, 3)], [0xef, 0xbb, 0xbf]);
   // Excel refuses a BOM-less file starting with "ID" (SYLK); the field is quoted.
-  assert.equal(toCSV([['ID', 'Ad'], ['1', 'x']], { bom: false }), '"ID";Ad\r\n1;x\r\n');
-  assert.equal(toCSV([['ID', 'Ad']], { bom: true }), `${BOM}ID;Ad\r\n`);
+  assert.equal(toCSV([['ID', 'Ad'], ['1', 'x']], { bom: false, delimiter: ';' }), '"ID";Ad\r\n1;x\r\n');
+  assert.equal(toCSV([['ID', 'Ad'], ['1', 'x']], { bom: false }), '"ID",Ad\r\n1,x\r\n');
+  assert.equal(toCSV([['ID', 'Ad']], { bom: true, delimiter: ';' }), `${BOM}ID;Ad\r\n`);
   assert.throws(() => toCSV([['a']], { delimiter: '|' }));
 });
 
@@ -117,7 +118,9 @@ test('decimal and field separator can never be the same', () => {
   assert.throws(() => tableToCSV({ columns: [{ name: 'a' }], rows: [[1.5]] }, { delimiter: ',', decimal: ',' }), /aynı olamaz/);
   assert.throws(() => valuesToCSV([[1.5]], { delimiter: ',', decimal: ',' }), /aynı olamaz/);
   // Unknown values fall back to the defaults.
-  assert.deepEqual(exportOptions({ delimiter: '|', decimal: 'x', dateFormat: '?', bom: 0 }), { delimiter: ';', decimal: ',', dateFormat: 'dmy', bom: true });
+  assert.deepEqual(exportOptions({ delimiter: '|', decimal: 'x', dateFormat: '?', bom: 0 }), { delimiter: ',', decimal: '.', dateFormat: 'dmy', bom: true });
+  // Default (Selomo, 2026-12-06): comma between fields, decimal point.
+  assert.deepEqual(exportOptions(), { delimiter: ',', decimal: '.', dateFormat: 'dmy', bom: true });
 });
 
 test('file name: dashboard-adi_YYYY-AA-GG.csv', () => {
@@ -130,7 +133,7 @@ test('file name: dashboard-adi_YYYY-AA-GG.csv', () => {
 
 // ---------- Data export ----------
 
-test('clean data export: header, TR numbers, dates; calculated measures left out', async () => {
+test('clean data export: header, numbers in the chosen style, dates; calculated measures left out', async () => {
   const { clean } = await loadCleanSample();
   const { table } = applyDerived(clean, [
     { id: 'd1', kind: 'formula', level: 'row', expr: '[Ciro (TL)] - [Hedef (TL)]', name: 'Sapma' },
@@ -141,7 +144,7 @@ test('clean data export: header, TR numbers, dates; calculated measures left out
   assert.ok(!all.some((c) => c.name === 'Gerçekleşme (toplam)'), 'group-level measures have no row values');
   const noDerived = exportableColumns(table, { derivedNames: new Set(['Sapma', 'Gerçekleşme (toplam)']), derived: false });
   assert.deepEqual(noDerived.map((c) => c.name), clean.columns.map((c) => c.name));
-  const rows = tableRows(table, { columns: all });
+  const rows = tableRows(table, { columns: all, delimiter: ';', decimal: ',' });
   assert.equal(rows.length, clean.rows.length + 1);
   assert.equal(rows[0][0], 'Tarih');
   assert.equal(rows[1][0], '01.06.2025');
@@ -149,6 +152,8 @@ test('clean data export: header, TR numbers, dates; calculated measures left out
   assert.equal(rows[1][ciro], '41864,2');
   assert.equal(rows[1][rows[0].indexOf('Müşteri No')], '133890');
   assert.equal(rows[1][rows[0].indexOf('Sapma')], numberText(41864.2 - 62200, ','));
+  const def = tableRows(table, { columns: all });
+  assert.equal(def[1][ciro], '41864.2', 'default: decimal point');
 });
 
 test('export -> import round trip gives the same values (TR and EN settings)', async () => {

@@ -2,13 +2,13 @@
 // chart types with reasons -> live preview -> add) and the settings panel of
 // an existing widget (type, fields, aggregation, sorting, top N, format,
 // title, size, type options) with a live preview.
-import { el } from './dom.js?v=10.0';
-import { openSheet } from './sheet.js?v=10.0';
-import { createWidget } from '../charts/widget.js?v=10.0';
-import { chartType, CHART_TYPES, SIZES } from '../charts/registry.js?v=10.0';
-import { AGGREGATIONS, GRAINS } from '../charts/aggregate.js?v=10.0';
-import { recommendCharts, recommendationText, widgetFromSelection, adaptWidget, widgetFieldNames, fieldKind, autoTitle, lowerLabel } from '../charts/recommend.js?v=10.0';
-import { CHART_LABELS } from '../charts/labels.js?v=10.0';
+import { el } from './dom.js?v=10.1';
+import { openSheet } from './sheet.js?v=10.1';
+import { createWidget } from '../charts/widget.js?v=10.1';
+import { chartType, CHART_TYPES, SIZES } from '../charts/registry.js?v=10.1';
+import { AGGREGATIONS, GRAINS } from '../charts/aggregate.js?v=10.1';
+import { recommendCharts, recommendationText, widgetFromSelection, adaptWidget, widgetFieldNames, fieldKind, autoTitle, lowerLabel } from '../charts/recommend.js?v=10.1';
+import { CHART_LABELS } from '../charts/labels.js?v=10.1';
 
 const KIND_ORDER = ['time', 'measure', 'dimension', 'other'];
 const GROUP_TITLE = { time: 'Tarih', measure: 'Ölçüler', dimension: 'Boyutlar', other: 'Diğer (yalnızca tabloda)' };

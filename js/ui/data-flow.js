@@ -5,15 +5,15 @@
 //   open:    a saved configuration on the current data or on a new file.
 // Steps in one panel: file -> (Excel sheet) -> column matching (old column ->
 // new column) and mode -> apply in the worker -> summary.
-import { el } from './dom.js?v=10.0';
-import { openSheet } from './sheet.js?v=10.0';
-import { ACCEPT, createRaw, detectFormat, extensionOf, LoadError } from '../io/loader.js?v=10.0';
-import { suggestMapping, isExactMatch, mappingErrors, missingParts, columnUsage, mergeTables } from '../io/remap.js?v=10.0';
-import { expectedColumns } from '../io/config.js?v=10.0';
-import { applyConfigToTable } from '../io/pipeline.js?v=10.0';
-import { workerHost } from '../core/worker-host.js?v=10.0';
-import { formatCount } from '../locale/numbers.js?v=10.0';
-import { setTheme } from './theme.js?v=10.0';
+import { el } from './dom.js?v=10.1';
+import { openSheet } from './sheet.js?v=10.1';
+import { ACCEPT, createRaw, detectFormat, extensionOf, LoadError } from '../io/loader.js?v=10.1';
+import { suggestMapping, isExactMatch, mappingErrors, missingParts, columnUsage, mergeTables } from '../io/remap.js?v=10.1';
+import { expectedColumns } from '../io/config.js?v=10.1';
+import { applyConfigToTable } from '../io/pipeline.js?v=10.1';
+import { workerHost } from '../core/worker-host.js?v=10.1';
+import { formatCount } from '../locale/numbers.js?v=10.1';
+import { setTheme } from './theme.js?v=10.1';
 
 const HOW = { exact: 'aynı ad', name: 'yazımı farklı', similar: 'benzer ad' };
 let seq = 0;
