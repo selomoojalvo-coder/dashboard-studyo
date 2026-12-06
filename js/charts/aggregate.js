@@ -6,8 +6,8 @@
 // A table is { columns: [{ name, type, role, currency }], rows: [[...], ...] },
 // the shape of store.clean (numbers are numbers, dates ISO strings, missing null).
 
-import { compareTR, foldTR } from '../locale/text.js?v=7.1';
-import { MONTH_NAMES_TR } from '../locale/dates.js?v=7.1';
+import { compareTR, foldTR } from '../locale/text.js?v=8.0';
+import { MONTH_NAMES_TR } from '../locale/dates.js?v=8.0';
 
 export const OTHER_LABEL = 'Diğer';
 
@@ -167,8 +167,11 @@ function categoryKey(v) {
   return String(v);
 }
 
-function sortKeys(groups, sort, valueOf) {
-  const byLabel = (a, b) => compareTR(a.label, b.label);
+// order: Map(label -> position) of an ordinal column (month names, ranges...).
+function sortKeys(groups, sort, valueOf, order = null) {
+  const byLabel = order
+    ? (a, b) => (order.get(a.label) ?? 1e9) - (order.get(b.label) ?? 1e9) || compareTR(a.label, b.label)
+    : (a, b) => compareTR(a.label, b.label);
   const byValue = (a, b) => (valueOf(b) ?? -Infinity) - (valueOf(a) ?? -Infinity) || byLabel(a, b);
   switch (sort) {
     case 'value-asc':
@@ -210,6 +213,86 @@ export function limitSlices(groups, max = 7) {
   return groups.length > max ? collapseOther(groups, max - 1) : groups;
 }
 
+// ---------- Calculated measures (step 8) ----------
+//
+// A column with `aggregate` metadata is a measure computed after grouping:
+//   { kind: 'formula', compiled }  compiled group formula (derive/expression.js,
+//                                  level 'group'): every referenced column is
+//                                  summed over the group, then the formula runs
+//                                  (Σ Ciro / Σ Hedef, not the mean of row ratios)
+//   { kind: 'window', op, base }   base column summed per group, then a running
+//                                  calculation across the categories:
+//                                  cumulative | share | mom | yoy
+// Its row cells are empty; the value only exists for a group of rows.
+
+export const isCalcColumn = (col) => Boolean(col?.aggregate);
+
+// Value of a calculated measure over a list of rows.
+export function calcValue(table, col, rows) {
+  const a = col.aggregate;
+  const sumOf = (name) => {
+    const j = columnIndex(table, name);
+    return j < 0 ? null : aggregate(rows.map((r) => r[j]), 'sum');
+  };
+  if (a.kind === 'formula') {
+    const cache = new Map();
+    return a.compiled.run((name) => {
+      if (!cache.has(name)) cache.set(name, sumOf(name));
+      return cache.get(name);
+    });
+  }
+  return sumOf(a.base);
+}
+
+export const WINDOW_OPS = Object.freeze([
+  { id: 'cumulative', label: 'Kümülatif toplam', needsTime: false },
+  { id: 'share', label: 'Toplam içindeki pay %', needsTime: false },
+  { id: 'mom', label: 'Önceki döneme göre büyüme %', needsTime: true },
+  { id: 'yoy', label: 'Geçen yılın aynı dönemine göre büyüme %', needsTime: true },
+]);
+
+const growth = (v, prev) => (Number.isFinite(v) && Number.isFinite(prev) && prev !== 0 ? ((v - prev) / Math.abs(prev)) * 100 : null);
+
+// Running calculation over one series' group values (categories in display order).
+//   cumulative: running sum (an empty period adds nothing)
+//   share:      value / series total × 100
+//   mom:        change from the previous period, % (time axis only)
+//   yoy:        change from the same period one year earlier, % (time axis only)
+export function applyWindow(values, categories, op, { timeX = false, grain = null } = {}) {
+  switch (op) {
+    case 'cumulative': {
+      let run = 0;
+      let any = false;
+      return values.map((v) => {
+        if (Number.isFinite(v)) { run += v; any = true; }
+        return any ? run : null;
+      });
+    }
+    case 'share': {
+      const sum = values.reduce((a, v) => a + (Number.isFinite(v) ? v : 0), 0);
+      return values.map((v) => (Number.isFinite(v) && sum !== 0 ? (v / sum) * 100 : null));
+    }
+    case 'mom':
+      if (!timeX) return values.map(() => null);
+      return values.map((v, i) => (i ? growth(v, values[i - 1]) : null));
+    case 'yoy': {
+      if (!timeX) return values.map(() => null);
+      const byTime = new Map(categories.map((c, i) => [c.time, values[i]]));
+      return values.map((v, i) => {
+        const t = categories[i].time;
+        if (!Number.isFinite(t)) return null;
+        const d = new Date(t);
+        let prev;
+        if (grain === 'week' || grain === 'day') prev = byTime.get(t - (grain === 'week' ? 52 * 7 : 364) * 86_400_000);
+        else prev = byTime.get(Date.UTC(d.getUTCFullYear() - 1, d.getUTCMonth(), d.getUTCDate()));
+        return growth(v, prev);
+      });
+    }
+    default:
+      return values;
+  }
+}
+
 // Turns a table into chart data for a widget.
 //   widget.fields: { x, y, series }; y may be a list of measures (one series each)
 //   widget.aggregation, widget.sort, widget.topN, widget.grain ('auto' default)
@@ -229,6 +312,10 @@ export function pivot(table, widget) {
   const sIdx = f.series && measures.length <= 1 ? requireColumn(table, f.series) : -1;
   const xCol = xIdx >= 0 ? table.columns[xIdx] : null;
   const timeX = isTimeColumn(xCol);
+  const calcCols = yIdx.map((j) => (isCalcColumn(table.columns[j]) ? table.columns[j] : null));
+  // Calculated measures collect the rows themselves (see calcValue).
+  const cell = (r, k) => (calcCols[k] ? r : r[yIdx[k]]);
+  const xOrder = xCol?.order ? new Map(xCol.order.map((v, i) => [String(v), i])) : null;
   // compare: 'year' puts the months of the year on x and one series per year.
   const compareYear = timeX && widget.compare === 'year' && measures.length <= 1;
 
@@ -273,7 +360,7 @@ export function pivot(table, widget) {
       rowsUsed++;
       if (!seriesKeys.has(yk)) seriesKeys.set(yk, { key: yk, name: yk, measure: 0 });
       if (!g.values.has(yk)) g.values.set(yk, []);
-      g.values.get(yk).push(countOnly ? 1 : r[yIdx[0]]);
+      g.values.get(yk).push(countOnly ? 1 : cell(r, 0));
       continue;
     }
     if (xIdx < 0) key = '';
@@ -300,22 +387,28 @@ export function pivot(table, widget) {
       const sk = categoryKey(r[sIdx]);
       if (!seriesKeys.has(sk)) seriesKeys.set(sk, { key: sk, name: sk, measure: 0 });
       if (!g.values.has(sk)) g.values.set(sk, []);
-      g.values.get(sk).push(r[yIdx[0]]);
+      g.values.get(sk).push(cell(r, 0));
     } else {
       yIdx.forEach((j, k) => {
         const sk = String(k);
         if (!g.values.has(sk)) g.values.set(sk, []);
-        g.values.get(sk).push(r[j]);
+        g.values.get(sk).push(cell(r, k));
       });
     }
   }
 
-  const aggFor = (s) => (countOnly ? 'sum' : aggOf(s.measure));
+  const aggFor = (s) => (countOnly ? 'sum' : calcCols[s.measure] ? 'calc' : aggOf(s.measure));
+  // Aggregates one list of collected cells for measure k.
+  const measureAgg = (list, k) => {
+    if (countOnly) return aggregate(list, 'sum');
+    if (calcCols[k]) return calcValue(table, calcCols[k], list);
+    return aggregate(list, aggOf(k));
+  };
   // Ranking value of a group: the first measure aggregated over all its rows.
   const rank = (g) => {
     const all = [];
     for (const list of g.values.values()) for (const v of list) all.push(v);
-    return aggregate(all, countOnly ? 'sum' : aggOf(0));
+    return measureAgg(all, 0);
   };
   const cache = new Map();
   const valueOf = (g) => {
@@ -324,16 +417,19 @@ export function pivot(table, widget) {
   };
 
   let list = [...groups.values()];
-  const sort = compareYear ? 'time' : widget.sort ?? (timeX ? 'time' : 'value-desc');
-  sortKeys(list, timeX && sort === 'none' ? 'time' : sort, valueOf);
+  const sort = compareYear ? 'time' : widget.sort ?? (timeX ? 'time' : xOrder ? 'label-asc' : 'value-desc');
+  sortKeys(list, timeX && sort === 'none' ? 'time' : sort, valueOf, xOrder);
   if (!timeX && widget.topN) list = collapseOther(list, widget.topN);
 
   // Series order: by total (largest first) for category series, as declared for measures.
   let seriesList = [...seriesKeys.values()];
   if (compareYear) seriesList.sort((a, b) => Number(a.key) - Number(b.key));
   else if (sIdx >= 0) {
-    const totals = new Map(seriesList.map((s) => [s.key, aggregate(list.flatMap((g) => g.values.get(s.key) ?? []), aggOf(0)) ?? -Infinity]));
-    seriesList.sort((a, b) => totals.get(b.key) - totals.get(a.key) || compareTR(a.name, b.name));
+    const totals = new Map(seriesList.map((s) => [s.key, measureAgg(list.flatMap((g) => g.values.get(s.key) ?? []), 0) ?? -Infinity]));
+    const sCol = table.columns[sIdx];
+    const sOrder = sCol?.order ? new Map(sCol.order.map((v, i) => [String(v), i])) : null;
+    if (sOrder) seriesList.sort((a, b) => (sOrder.get(a.name) ?? 1e9) - (sOrder.get(b.name) ?? 1e9) || compareTR(a.name, b.name));
+    else seriesList.sort((a, b) => totals.get(b.key) - totals.get(a.key) || compareTR(a.name, b.name));
     if (widget.seriesTopN && seriesList.length > widget.seriesTopN) {
       const keep = seriesList.slice(0, widget.seriesTopN);
       const rest = new Set(seriesList.slice(widget.seriesTopN).map((s) => s.key));
@@ -346,22 +442,32 @@ export function pivot(table, widget) {
     }
   }
 
+  const categories = list.map((g) => ({ key: g.key, label: g.label, time: g.time ?? undefined, other: g.other || undefined, members: g.members, count: g.count }));
+  const seriesValues = (s) => {
+    const values = list.map((g) => {
+      const vals = g.values.get(s.key);
+      if (!vals || !vals.length) return aggFor(s) === 'count' || aggFor(s) === 'distinct' ? 0 : null;
+      return measureAgg(vals, s.measure);
+    });
+    const calc = calcCols[s.measure];
+    if (!countOnly && calc?.aggregate.kind === 'window') {
+      return applyWindow(values, categories, calc.aggregate.op, { timeX: timeX && !compareYear, grain });
+    }
+    return values;
+  };
+
   return {
     x: compareYear
       ? { name: 'Ay', kind: 'category', grain: 'month', compare: 'year', field: f.x }
       : { name: f.x ?? null, kind: xIdx < 0 ? 'none' : timeX ? 'time' : 'category', grain },
-    categories: list.map((g) => ({ key: g.key, label: g.label, time: g.time ?? undefined, other: g.other || undefined, members: g.members, count: g.count })),
+    categories,
     series: seriesList.map((s) => ({
       key: s.key,
       name: s.name,
       measure: measures[s.measure] ?? null,
       aggregation: aggFor(s),
       other: s.other || undefined,
-      values: list.map((g) => {
-        const vals = g.values.get(s.key);
-        if (!vals || !vals.length) return aggFor(s) === 'count' || aggFor(s) === 'distinct' ? 0 : null;
-        return aggregate(vals, aggFor(s));
-      }),
+      values: seriesValues(s),
     })),
     rowsUsed,
   };
@@ -371,6 +477,16 @@ export function pivot(table, widget) {
 export function total(table, column, agg = 'sum') {
   if (!column) return table.rows.length;
   const j = requireColumn(table, column);
+  const col = table.columns[j];
+  if (isCalcColumn(col)) {
+    const v = calcValue(table, col, table.rows);
+    if (col.aggregate.kind !== 'window') return v;
+    // Over the whole table: a running total is the total, a share is 100 %,
+    // growth needs periods (null).
+    if (col.aggregate.op === 'cumulative') return v;
+    if (col.aggregate.op === 'share') return Number.isFinite(v) && v !== 0 ? 100 : null;
+    return null;
+  }
   return aggregate(table.rows.map((r) => r[j]), agg);
 }
 
@@ -441,17 +557,15 @@ export function scatterPoints(table, widget, { limit = 5000 } = {}) {
     const groups = new Map();
     for (const r of table.rows) {
       const k = categoryKey(r[di]);
-      if (!groups.has(k)) groups.set(k, { x: [], y: [], z: [], s: si >= 0 ? categoryKey(r[si]) : null });
-      const g = groups.get(k);
-      g.x.push(r[xi]);
-      g.y.push(r[yi]);
-      if (zi >= 0) g.z.push(r[zi]);
+      if (!groups.has(k)) groups.set(k, { rows: [], s: si >= 0 ? categoryKey(r[si]) : null });
+      groups.get(k).rows.push(r);
     }
+    const over = (j, rows, agg) => (isCalcColumn(table.columns[j]) ? calcValue(table, table.columns[j], rows) : aggregate(rows.map((r) => r[j]), agg));
     for (const [label, g] of groups) {
-      const x = aggregate(g.x, aggs[0]);
-      const y = aggregate(g.y, aggs[1] ?? aggs[0]);
-      if (x === null || y === null) continue;
-      points.push({ x, y, size: zi >= 0 ? aggregate(g.z, aggs[2] ?? aggs[0]) : null, series: g.s, label });
+      const x = over(xi, g.rows, aggs[0]);
+      const y = over(yi, g.rows, aggs[1] ?? aggs[0]);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+      points.push({ x, y, size: zi >= 0 ? over(zi, g.rows, aggs[2] ?? aggs[0]) : null, series: g.s, label });
     }
   } else {
     for (const r of table.rows) {
@@ -540,7 +654,7 @@ export function tableRows(table, widget) {
     });
     return { header, rows, totals: f.series ? null : ['Toplam', ...totals] };
   }
-  const names = f.columns ?? table.columns.map((c) => c.name);
+  const names = f.columns ?? table.columns.filter((c) => !isCalcColumn(c)).map((c) => c.name);
   const idx = names.map((n) => requireColumn(table, n));
   return { header: names, rows: table.rows.map((r, i) => ({ label: String(i + 1), cells: idx.map((j) => r[j]) })), totals: null };
 }

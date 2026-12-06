@@ -1,10 +1,10 @@
 // Gauge: one value on a scale.
 //   widget.options.min / max; target from widget.target or fields.target
 //   (aggregated like the value). Without max: target, else a round number above the value.
-import { total } from './aggregate.js?v=7.1';
-import { describeGauge } from './describe.js?v=7.1';
-import { baseOption, fmtFull, fmtShort, formatFor, colorOf } from './common.js?v=7.1';
-import { formatValue } from '../locale/numbers.js?v=7.1';
+import { total } from './aggregate.js?v=8.0';
+import { describeGauge } from './describe.js?v=8.0';
+import { baseOption, fmtFull, fmtShort, formatFor, colorOf } from './common.js?v=8.0';
+import { formatValue } from '../locale/numbers.js?v=8.0';
 
 export const kind = 'echarts';
 

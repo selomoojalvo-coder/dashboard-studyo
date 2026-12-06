@@ -10,23 +10,24 @@
 //   data(model, widget) -> { header, rows }   for CSV and "Tablo olarak göster"
 // model.empty === true shows the empty state instead of the chart.
 
-import { LIBS } from '../core/cdn.js?v=7.1';
-import { resolvePalette } from './palettes.js?v=7.1';
-import { themeColors } from './common.js?v=7.1';
+import { LIBS } from '../core/cdn.js?v=8.0';
+import { resolvePalette } from './palettes.js?v=8.0';
+import { themeColors } from './common.js?v=8.0';
+import { CHART_LABELS } from './labels.js?v=8.0';
 
-import * as bar from './bar.js?v=7.1';
-import * as line from './line.js?v=7.1';
-import * as combo from './combo.js?v=7.1';
-import * as pie from './pie.js?v=7.1';
-import * as funnel from './funnel.js?v=7.1';
-import * as gauge from './gauge.js?v=7.1';
-import * as treemap from './treemap.js?v=7.1';
-import * as heatmap from './heatmap.js?v=7.1';
-import * as scatter from './scatter.js?v=7.1';
-import * as waterfall from './waterfall.js?v=7.1';
-import * as kpi from './kpi.js?v=7.1';
-import * as table from './table.js?v=7.1';
-import * as insights from './insights.js?v=7.1';
+import * as bar from './bar.js?v=8.0';
+import * as line from './line.js?v=8.0';
+import * as combo from './combo.js?v=8.0';
+import * as pie from './pie.js?v=8.0';
+import * as funnel from './funnel.js?v=8.0';
+import * as gauge from './gauge.js?v=8.0';
+import * as treemap from './treemap.js?v=8.0';
+import * as heatmap from './heatmap.js?v=8.0';
+import * as scatter from './scatter.js?v=8.0';
+import * as waterfall from './waterfall.js?v=8.0';
+import * as kpi from './kpi.js?v=8.0';
+import * as table from './table.js?v=8.0';
+import * as insights from './insights.js?v=8.0';
 
 let echartsPromise = null;
 export function loadECharts() {
@@ -37,21 +38,21 @@ export function loadECharts() {
 // Widget types. `options` lists the per-type switches a widget can carry in
 // widget.options (the settings panel in step 8 builds on this list).
 export const CHART_TYPES = Object.freeze([
-  { id: 'bar', label: 'Sütun / bar', module: bar, options: ['horizontal', 'stack'] },
-  { id: 'line', label: 'Çizgi', module: line, options: ['movingAverage', 'smooth'] },
-  { id: 'area', label: 'Alan', module: line, options: ['movingAverage', 'smooth', 'stack'] },
-  { id: 'combo', label: 'Combo (bar + çizgi)', module: combo, options: [] },
-  { id: 'pie', label: 'Pasta', module: pie, options: [] },
-  { id: 'donut', label: 'Halka', module: pie, options: [] },
-  { id: 'funnel', label: 'Huni', module: funnel, options: ['order'] },
-  { id: 'gauge', label: 'Gösterge', module: gauge, options: ['min', 'max'] },
-  { id: 'treemap', label: 'Ağaç haritası (treemap)', module: treemap, options: [] },
-  { id: 'heatmap', label: 'Isı haritası', module: heatmap, options: ['scale'] },
-  { id: 'scatter', label: 'Dağılım', module: scatter, options: [] },
-  { id: 'waterfall', label: 'Şelale', module: waterfall, options: [] },
-  { id: 'kpi', label: 'KPI kartı', module: kpi, options: [] },
-  { id: 'table', label: 'Tablo', module: table, options: ['pageSize', 'conditional'] },
-  { id: 'insights', label: 'İçgörü paneli', module: insights, options: [] },
+  { id: 'bar', label: CHART_LABELS.bar, module: bar, options: ['horizontal', 'stack'] },
+  { id: 'line', label: CHART_LABELS.line, module: line, options: ['movingAverage', 'smooth'] },
+  { id: 'area', label: CHART_LABELS.area, module: line, options: ['movingAverage', 'smooth', 'stack'] },
+  { id: 'combo', label: CHART_LABELS.combo, module: combo, options: [] },
+  { id: 'pie', label: CHART_LABELS.pie, module: pie, options: [] },
+  { id: 'donut', label: CHART_LABELS.donut, module: pie, options: [] },
+  { id: 'funnel', label: CHART_LABELS.funnel, module: funnel, options: ['order'] },
+  { id: 'gauge', label: CHART_LABELS.gauge, module: gauge, options: ['min', 'max'] },
+  { id: 'treemap', label: CHART_LABELS.treemap, module: treemap, options: [] },
+  { id: 'heatmap', label: CHART_LABELS.heatmap, module: heatmap, options: ['scale'] },
+  { id: 'scatter', label: CHART_LABELS.scatter, module: scatter, options: [] },
+  { id: 'waterfall', label: CHART_LABELS.waterfall, module: waterfall, options: [] },
+  { id: 'kpi', label: CHART_LABELS.kpi, module: kpi, options: [] },
+  { id: 'table', label: CHART_LABELS.table, module: table, options: ['pageSize', 'conditional'] },
+  { id: 'insights', label: CHART_LABELS.insights, module: insights, options: [] },
 ]);
 
 export function chartType(id) {
@@ -61,9 +62,11 @@ export function chartType(id) {
 }
 
 export const SIZES = Object.freeze([
-  { id: 'S', label: 'Küçük' },
-  { id: 'M', label: 'Orta' },
-  { id: 'L', label: 'Büyük' },
+  { id: 'S', label: 'Küçük (1/4)' },
+  { id: 'T', label: 'Üçte bir (1/3)' },
+  { id: 'M', label: 'Orta (1/2)' },
+  { id: 'W', label: 'Üçte iki (2/3)' },
+  { id: 'L', label: 'Büyük (3/4)' },
   { id: 'full', label: 'Tam genişlik' },
 ]);
 

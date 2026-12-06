@@ -6,11 +6,11 @@
 //   5 duplicates   6 outliers   7 missing values
 // Pure module: runs in the worker (createCleanHandlers) and in Node tests.
 
-import { typeFamily } from '../profile/type-detect.js?v=7.1';
-import { sampleIndices } from '../profile/profiler.js?v=7.1';
-import { formatCount } from '../locale/numbers.js?v=7.1';
-import { hasInvisible, stripInvisible, fixSpaces, tidy, spellingKey, isBlankCell, readCell, displayValue } from './normalize.js?v=7.1';
-import { RULES, SEVERITIES, OPTION_LABELS, UNKNOWN_TEXT, detectIssues, findDuplicates, withDuplicates } from './issues.js?v=7.1';
+import { typeFamily } from '../profile/type-detect.js?v=8.0';
+import { sampleIndices } from '../profile/profiler.js?v=8.0';
+import { formatCount } from '../locale/numbers.js?v=8.0';
+import { hasInvisible, stripInvisible, fixSpaces, tidy, spellingKey, isBlankCell, readCell, displayValue } from './normalize.js?v=8.0';
+import { RULES, SEVERITIES, OPTION_LABELS, UNKNOWN_TEXT, detectIssues, findDuplicates, withDuplicates } from './issues.js?v=8.0';
 
 const round2 = (x) => Math.round(x * 100) / 100;
 

@@ -1,9 +1,9 @@
 // Shared helpers for chart type modules: formats, theme colours and ECharts
 // option pieces. DOM layer (reads CSS variables); no ECharts import.
 
-import { formatValue } from '../locale/numbers.js?v=7.1';
-import { requireColumn, pivot, isTimeColumn, OTHER_LABEL } from './aggregate.js?v=7.1';
-import { describePivot } from './describe.js?v=7.1';
+import { formatValue } from '../locale/numbers.js?v=8.0';
+import { requireColumn, pivot, isTimeColumn, OTHER_LABEL } from './aggregate.js?v=8.0';
+import { describePivot } from './describe.js?v=8.0';
 
 // ---------- Formats ----------
 

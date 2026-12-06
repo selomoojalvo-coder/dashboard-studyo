@@ -1,10 +1,10 @@
 // Scatter: fields.x and fields.y are measures; fields.size scales the dots,
 // fields.series colours them. With fields.detail, rows are grouped per value
 // of that column first (one dot per group).
-import { scatterPoints } from './aggregate.js?v=7.1';
-import { describeScatter } from './describe.js?v=7.1';
-import { baseOption, axisStyle, gridFor, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=7.1';
-import { compareTR } from '../locale/text.js?v=7.1';
+import { scatterPoints } from './aggregate.js?v=8.0';
+import { describeScatter } from './describe.js?v=8.0';
+import { baseOption, axisStyle, gridFor, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=8.0';
+import { compareTR } from '../locale/text.js?v=8.0';
 
 export const kind = 'echarts';
 

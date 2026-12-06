@@ -3,10 +3,10 @@
 // full executive summary, trend and anomaly analysis come in step 9.
 //   widget.fields: { y: measure, x: time column (optional),
 //                    series: breakdown column (optional), target: target column (optional) }
-import { pivot, total, timeOf, bucketStart, columnIndex } from './aggregate.js?v=7.1';
-import { formatFor, fmtFull } from './common.js?v=7.1';
-import { formatValue, formatSignedPercent, formatCount } from '../locale/numbers.js?v=7.1';
-import { el } from '../ui/dom.js?v=7.1';
+import { pivot, total, timeOf, bucketStart, columnIndex } from './aggregate.js?v=8.0';
+import { formatFor, fmtFull } from './common.js?v=8.0';
+import { formatValue, formatSignedPercent, formatCount } from '../locale/numbers.js?v=8.0';
+import { el } from '../ui/dom.js?v=8.0';
 
 export const kind = 'html';
 

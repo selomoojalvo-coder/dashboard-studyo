@@ -7,9 +7,9 @@
 // coerceValue() reads one value with a chosen type and format; profiler.js
 // uses it to check the chosen type on every row.
 
-import { readNumber, detectNumberStyle, valueInStyle, readingStyle, formatCount } from '../locale/numbers.js?v=7.1';
-import { readDateParts, detectDateOrder, partsToTime, excelSerialToTime, isPlausibleSerial } from '../locale/dates.js?v=7.1';
-import { foldTR, parseBoolean, isBooleanWord, isBlankValue, isNullToken } from '../locale/text.js?v=7.1';
+import { readNumber, detectNumberStyle, valueInStyle, readingStyle, formatCount } from '../locale/numbers.js?v=8.0';
+import { readDateParts, detectDateOrder, partsToTime, excelSerialToTime, isPlausibleSerial } from '../locale/dates.js?v=8.0';
+import { foldTR, parseBoolean, isBooleanWord, isBlankValue, isNullToken } from '../locale/text.js?v=8.0';
 
 // ---------- Vocabulary ----------
 

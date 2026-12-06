@@ -1,33 +1,73 @@
 // Step 5: the dashboard. Draws the chosen template's widgets from the clean
-// data under a sticky global filter bar. Date and dimension filters and the
-// cross filter (a tap on a category in a chart or a table row) update every
-// widget together. Customisation (adding / editing widgets) comes in step 8.
-import { el } from './dom.js?v=7.1';
-import { createWidget } from '../charts/widget.js?v=7.1';
-import { createFilterBar } from './filter-bar.js?v=7.1';
-import { mountPalettePicker } from './palette-picker.js?v=7.1';
-import { templateById } from '../templates/definitions.js?v=7.1';
-import { evaluateTemplate, dataKeyOf } from '../templates/mapper.js?v=7.1';
-import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=7.1';
-import { analyzeTemplates } from './templates.js?v=7.1';
-import { formatCount } from '../locale/numbers.js?v=7.1';
+// data (plus the calculated columns) under a sticky global filter bar. Date
+// and dimension filters and the cross filter (a tap on a category in a chart
+// or a table row) update every widget together.
+// Step 8: customisation. "Düzenle" shows each card's tools (drag handle,
+// up / down, settings, duplicate, delete); "Widget ekle" opens the wizard;
+// "Hesaplanan kolonlar" the derived column panel; undo / redo keep the last
+// 20 edits (filters are not part of the history).
+import { el } from './dom.js?v=8.0';
+import { createWidget } from '../charts/widget.js?v=8.0';
+import { createFilterBar } from './filter-bar.js?v=8.0';
+import { mountPalettePicker } from './palette-picker.js?v=8.0';
+import { loadSortable } from './dnd.js?v=8.0';
+import { openWidgetWizard, openWidgetSettings } from './widget-editor.js?v=8.0';
+import { openDerivedPanel } from './derived-panel.js?v=8.0';
+import { templateById } from '../templates/definitions.js?v=8.0';
+import { evaluateTemplate, dataKeyOf, describeFields } from '../templates/mapper.js?v=8.0';
+import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=8.0';
+import { addWidget, duplicateWidget, removeWidget, moveWidget, reorderWidgets, updateWidget, setDerived, dropColumn, historyState, restoreState } from '../templates/edits.js?v=8.0';
+import { applyDerived } from '../derive/apply.js?v=8.0';
+import { createHistory } from '../core/history.js?v=8.0';
+import { formatCount } from '../locale/numbers.js?v=8.0';
 
 const TAG = '[Dashboard Stüdyosu]';
 
 export function createDashboardView({ store, router }) {
   const root = el('div', { class: 'dash' });
-  let widgets = []; // [{ w, ctrl }]
+  const cards = new Map(); // widget id -> { w, ctrl, tools }
   let bar = null;
-  let builtFor = null; // { dashboard widgets array, clean table }
+  let builtFor = null; // { template, dataKey, clean }
   let statusEl = null;
   let gridEl = null;
+  let liveEl = null;
+  let undoBtn = null;
+  let redoBtn = null;
+  let editBtn = null;
+  let editing = false;
+  let sortable = null;
+  let lastTables = null;
+  let filterMemo = null;
+  let lastBase = null; // template + data of the last build (history survives leaving the step)
+  const history = createHistory({ limit: 20 });
   // The palette picker subscribes to the store, so it is mounted once and reused.
   const pickerHost = el('div');
   let pickerMounted = false;
 
+  // Working table: clean + calculated columns, memoised on both inputs.
+  let workCache = { clean: null, derived: null, table: null, results: [] };
+  function working() {
+    const clean = store.get('clean');
+    const derived = getDashboard()?.derived ?? [];
+    if (workCache.clean !== clean || workCache.derived !== derived) {
+      const { table, results } = applyDerived(clean, derived);
+      workCache = { clean, derived, table, results };
+      for (const r of results) if (!r.ok) console.warn(`${TAG} Hesaplanan kolon atlandı: ${r.name}: ${r.error}`);
+    }
+    return workCache.table;
+  }
+  const filterColsCache = new WeakMap();
+  function filterColumnsOf(table) {
+    if (!filterColsCache.has(table)) filterColsCache.set(table, filterableColumns(describeFields(table)));
+    return filterColsCache.get(table);
+  }
+
   function teardown() {
-    for (const x of widgets) x.ctrl.destroy();
-    widgets = [];
+    for (const x of cards.values()) x.ctrl.destroy();
+    cards.clear();
+    filterMemo = null;
+    sortable?.destroy();
+    sortable = null;
     bar?.destroy();
     bar = null;
     builtFor = null;
@@ -37,30 +77,251 @@ export function createDashboardView({ store, router }) {
   const setFilters = (filters) => store.set('dashboard', { ...getDashboard(), filters });
   const onSelect = (sel) => setFilters(toggleCross(getDashboard().filters, sel));
 
+  // ---------- Edits and history ----------
+
+  function announce(text) {
+    if (liveEl) {
+      liveEl.textContent = '';
+      // A new text node so screen readers repeat identical messages.
+      setTimeout(() => { liveEl.textContent = text; }, 30);
+    }
+  }
+
+  function syncDerived(d) {
+    const derived = d?.derived ?? [];
+    if (store.get('derived') !== derived) store.set('derived', derived);
+  }
+
+  function commit(next, label) {
+    const current = getDashboard();
+    if (!next || next === current) return;
+    history.record(historyState(current), label);
+    store.set('dashboard', next);
+    syncDerived(next);
+    updateHistoryButtons();
+    announce(label);
+  }
+
+  function undo() {
+    const current = getDashboard();
+    const step = history.undo(historyState(current));
+    if (!step) return;
+    const next = restoreState(current, step.state);
+    store.set('dashboard', next);
+    syncDerived(next);
+    updateHistoryButtons();
+    announce(`Geri alındı: ${step.label}`);
+  }
+
+  function redo() {
+    const current = getDashboard();
+    const step = history.redo(historyState(current));
+    if (!step) return;
+    const next = restoreState(current, step.state);
+    store.set('dashboard', next);
+    syncDerived(next);
+    updateHistoryButtons();
+    announce(`Yinelendi: ${step.label}`);
+  }
+
+  function updateHistoryButtons() {
+    if (!undoBtn) return;
+    undoBtn.disabled = !history.canUndo();
+    redoBtn.disabled = !history.canRedo();
+    undoBtn.setAttribute('aria-label', history.canUndo() ? `Geri al: ${history.undoLabel()}` : 'Geri al');
+    redoBtn.setAttribute('aria-label', history.canRedo() ? `Yinele: ${history.redoLabel()}` : 'Yinele');
+    undoBtn.title = undoBtn.getAttribute('aria-label');
+    redoBtn.title = redoBtn.getAttribute('aria-label');
+  }
+
+  // Ctrl/⌘+Z undo, Ctrl/⌘+Shift+Z or Ctrl+Y redo (not while typing or in a panel).
+  document.addEventListener('keydown', (e) => {
+    if (!root.isConnected || !builtFor) return;
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    if (document.documentElement.classList.contains('sheet-open')) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+    const k = e.key.toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+    else if ((k === 'z' && e.shiftKey) || k === 'y') { e.preventDefault(); redo(); }
+  });
+
+  const titleOf = (w) => w.title || 'Başlıksız widget';
+
+  function openSettings(id) {
+    const w = getDashboard().widgets.find((x) => x.id === id);
+    if (!w) return;
+    openWidgetSettings({
+      table: working(),
+      previewTable: lastTables?.all ?? working(),
+      widget: w,
+      onSave: (next) => commit(updateWidget(getDashboard(), id, next), `“${titleOf(next)}” değiştirildi`),
+    });
+  }
+
+  function move(id, delta) {
+    const d = getDashboard();
+    const i = d.widgets.findIndex((w) => w.id === id);
+    const to = i + delta;
+    if (i < 0 || to < 0 || to >= d.widgets.length) return;
+    const w = d.widgets[i];
+    commit(moveWidget(d, id, to), `“${titleOf(w)}” taşındı`);
+    announce(`“${titleOf(w)}” ${to + 1}. sıraya taşındı (toplam ${d.widgets.length}).`);
+    // Keep the focus on the same button of the moved card.
+    requestAnimationFrame(() => cards.get(id)?.tools.querySelector(delta < 0 ? '.wt-up' : '.wt-down')?.focus());
+  }
+
+  function toolsFor(w) {
+    const btn = (cls, text, label, fn) => el('button', { type: 'button', class: `btn btn-icon ${cls}`, 'aria-label': label, title: label, text, onclick: fn });
+    const tools = el('div', { class: 'wtools', role: 'toolbar' }, [
+      // Drag handle for touch and mouse; keyboard users have the arrows.
+      el('span', { class: 'wdrag', 'aria-hidden': 'true', title: 'Sürükleyerek taşı', text: '⠿' }),
+      btn('wt-up', '▲', 'Yukarı taşı', () => move(tools.dataset.wid, -1)),
+      btn('wt-down', '▼', 'Aşağı taşı', () => move(tools.dataset.wid, 1)),
+      btn('wt-edit', '⚙', 'Ayarlar', () => openSettings(tools.dataset.wid)),
+      btn('wt-copy', '⧉', 'Kopyala', () => {
+        const d = getDashboard();
+        const src = d.widgets.find((x) => x.id === tools.dataset.wid);
+        commit(duplicateWidget(d, tools.dataset.wid), `“${titleOf(src)}” kopyalandı`);
+      }),
+      btn('wt-del', '🗑', 'Sil', () => {
+        const d = getDashboard();
+        const src = d.widgets.find((x) => x.id === tools.dataset.wid);
+        const i = d.widgets.indexOf(src);
+        commit(removeWidget(d, tools.dataset.wid), `“${titleOf(src)}” silindi`);
+        announce(`“${titleOf(src)}” silindi. Geri almak için “Geri al” düğmesine bas.`);
+        requestAnimationFrame(() => {
+          const ids = getDashboard().widgets.map((x) => x.id);
+          const nextId = ids[Math.min(i, ids.length - 1)];
+          (nextId ? cards.get(nextId)?.tools.querySelector('.wt-edit') : root.querySelector('#dash-add'))?.focus();
+        });
+      }),
+    ]);
+    tools.dataset.wid = w.id;
+    return tools;
+  }
+
+  function labelTools(entry, index, count) {
+    const { tools, w } = entry;
+    tools.setAttribute('aria-label', `“${titleOf(w)}” düzenleme (${index + 1} / ${count})`);
+    tools.querySelector('.wt-up').disabled = index === 0;
+    tools.querySelector('.wt-down').disabled = index === count - 1;
+  }
+
+  async function setEditing(on) {
+    editing = on;
+    editBtn.setAttribute('aria-pressed', String(on));
+    editBtn.textContent = on ? 'Düzenlemeyi bitir' : 'Düzenle';
+    gridEl.classList.toggle('editing', on);
+    root.classList.toggle('is-editing', on);
+    applyFilters();
+    if (on) {
+      announce('Düzenleme açık. Her kartta taşıma, ayarlar, kopyala ve sil düğmeleri var. Kartları tutamaçtan sürükleyebilir ya da ok düğmeleriyle taşıyabilirsin.');
+      try {
+        const Sortable = await loadSortable();
+        if (!editing || sortable) return;
+        sortable = Sortable.create(gridEl, {
+          handle: '.wdrag',
+          draggable: '.widget',
+          animation: 150,
+          forceFallback: true, // the same pointer-based drag on iPad, iPhone and desktop
+          fallbackTolerance: 4,
+          ghostClass: 'w-ghost',
+          chosenClass: 'w-chosen',
+          dragClass: 'w-drag',
+          onEnd(e) {
+            if (e.oldIndex === e.newIndex) return;
+            const ids = [...gridEl.querySelectorAll(':scope > .widget')].map((c) => c.dataset.wid);
+            const d = getDashboard();
+            const moved = d.widgets.find((w) => w.id === e.item.dataset.wid);
+            commit(reorderWidgets(d, ids), `“${titleOf(moved ?? {})}” taşındı`);
+            announce(`“${titleOf(moved ?? {})}” ${e.newIndex + 1}. sıraya taşındı.`);
+          },
+        });
+      } catch (err) {
+        console.warn(`${TAG} SortableJS yüklenemedi; sıralama ok düğmeleriyle yapılabilir.`, err);
+      }
+    } else {
+      sortable?.destroy();
+      sortable = null;
+      announce('Düzenleme kapandı.');
+    }
+  }
+
+  // ---------- Drawing ----------
+
   // Filters every widget's table and redraws. Measured: the target is
   // < 200 ms for 10.000 rows (filtering + preparing every widget).
   const tableFor = (tables, id) => (tables.source === id ? tables.noCross : tables.all);
-  const optsFor = (tables, id, d) => ({ onSelect, selection: tables.source === id ? d.filters.cross.value : null });
+  const optsFor = (tables, id, d) => ({ onSelect: editing ? null : onSelect, selection: tables.source === id ? d.filters.cross.value : null });
+
+  // Brings the cards in line with d.widgets: new ones are created, removed
+  // ones destroyed, changed ones updated, and the DOM order follows the list.
+  function reconcile(d, tables, redraw) {
+    const ids = new Set(d.widgets.map((w) => w.id));
+    for (const [id, entry] of cards) {
+      if (!ids.has(id)) {
+        entry.ctrl.destroy();
+        cards.delete(id);
+      }
+    }
+    d.widgets.forEach((w, i) => {
+      let entry = cards.get(w.id);
+      if (!entry) {
+        const ctrl = createWidget(gridEl, w, tableFor(tables, w.id), optsFor(tables, w.id, d));
+        ctrl.el.dataset.wid = w.id;
+        entry = { w, ctrl, tools: toolsFor(w) };
+        ctrl.el.prepend(entry.tools);
+        cards.set(w.id, entry);
+      } else {
+        const tbl = tableFor(tables, w.id);
+        const opts = optsFor(tables, w.id, d);
+        if (redraw || entry.w !== w || entry.tbl !== tbl || entry.sel !== opts.selection || entry.editing !== editing) {
+          entry.w = w;
+          entry.ctrl.update(w, tbl, opts);
+        }
+      }
+      entry.tbl = tableFor(tables, w.id);
+      entry.sel = optsFor(tables, w.id, d).selection;
+      entry.editing = editing;
+      labelTools(entry, i, d.widgets.length);
+      // appendChild moves an existing node: the DOM follows the list order.
+      if (gridEl.children[i] !== entry.ctrl.el) gridEl.insertBefore(entry.ctrl.el, gridEl.children[i] ?? null);
+    });
+    const empty = gridEl.querySelector('.dash-nowidgets');
+    if (!d.widgets.length && !empty) {
+      gridEl.append(el('div', { class: 'card dash-nowidgets' }, [
+        el('p', { text: 'Dashboard’da widget kalmadı.' }),
+        el('button', { type: 'button', class: 'btn btn-primary', text: 'Widget ekle', onclick: openWizard }),
+      ]));
+    } else if (d.widgets.length && empty) empty.remove();
+  }
 
   function applyFilters({ redraw = true } = {}) {
     const d = getDashboard();
     const clean = store.get('clean');
     if (!d || !clean || !bar) return;
+    const table = working();
     const t0 = performance.now();
-    const tables = filterForDashboard(clean, d.filters, { timeColumn: d.slots?.time ?? null });
+    // Same table and filters -> same filtered tables (unchanged widgets are not redrawn).
+    const key = { table, filters: d.filters, time: d.slots?.time ?? null };
+    const tables = filterMemo && filterMemo.table === key.table && filterMemo.filters === key.filters && filterMemo.time === key.time
+      ? filterMemo.tables
+      : filterForDashboard(table, d.filters, { timeColumn: key.time });
+    filterMemo = { ...key, tables };
+    lastTables = tables;
     const t1 = performance.now();
-    if (redraw) for (const x of widgets) x.ctrl.update(x.w, tableFor(tables, x.w.id), optsFor(tables, x.w.id, d));
-    else for (const w of d.widgets) widgets.push({ w, ctrl: createWidget(gridEl, w, tableFor(tables, w.id), optsFor(tables, w.id, d)) });
+    reconcile(d, tables, redraw);
     const t2 = performance.now();
     const shown = tables.all.rows.length;
     statusEl.textContent = shown === clean.rows.length ? `${formatCount(shown)} satırın tamamı gösteriliyor.` : `${formatCount(shown)} / ${formatCount(clean.rows.length)} satır gösteriliyor.`;
     console.info(`${TAG} Filtre: ${shown}/${clean.rows.length} satır · süzme ${(t1 - t0).toFixed(1)} ms · widget hazırlama ${(t2 - t1).toFixed(1)} ms`);
+    countEl.textContent = `${formatCount(clean.rows.length)} satır temiz veri · ${formatCount(d.widgets.length)} widget${d.derived?.length ? ` · ${formatCount(d.derived.length)} hesaplanan kolon` : ''}`;
     bar.render({
-      table: clean,
+      table,
       filters: d.filters,
       timeColumn: d.slots?.time ?? null,
-      extent: d.slots?.time ? dateExtent(clean, d.slots.time) : null,
-      columns: filterableColumns(analyzeTemplates(clean).fields),
+      extent: d.slots?.time ? dateExtent(table, d.slots.time) : null,
+      columns: filterColumnsOf(table),
     });
   }
 
@@ -72,28 +333,78 @@ export function createDashboardView({ store, router }) {
     ]));
   }
 
+  function openWizard() {
+    openWidgetWizard({
+      table: working(),
+      previewTable: lastTables?.all ?? working(),
+      onSave: (w) => {
+        const next = addWidget(getDashboard(), w);
+        commit(next, `“${titleOf(w)}” eklendi`);
+        const added = next.widgets.at(-1);
+        requestAnimationFrame(() => {
+          const card = cards.get(added.id)?.ctrl.el;
+          card?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          card?.querySelector('h3')?.setAttribute('tabindex', '-1');
+          card?.querySelector('h3')?.focus({ preventScroll: true });
+        });
+      },
+    });
+  }
+
+  function openDerived() {
+    openDerivedPanel({
+      clean: store.get('clean'),
+      getDashboard,
+      commit: (derived, label, { drop = [] } = {}) => {
+        let next = setDerived(getDashboard(), derived);
+        for (const name of drop) next = dropColumn(next, name);
+        commit(next, label);
+      },
+    });
+  }
+
+  let countEl = null;
+
   function build() {
     const d = getDashboard();
     const clean = store.get('clean');
     if (!clean) return emptyState('Önce veriyi yükleyip temizle.');
-    if (!d?.widgets?.length || d.dataKey !== dataKeyOf(clean)) return emptyState('Bu veri için henüz şablon seçilmedi.');
+    if (!d?.template || d.dataKey !== dataKeyOf(clean)) return emptyState('Bu veri için henüz şablon seçilmedi.');
+    const prev = builtFor ?? lastBase;
+    const sameBase = prev && prev.template === d.template && prev.dataKey === d.dataKey;
     teardown();
+    if (!sameBase) history.clear();
+    syncDerived(d);
     const template = templateById(d.template);
     const fit = template ? evaluateTemplate(template, { slots: d.slots, values: d.slotValues ?? {} }) : null;
 
     bar = createFilterBar({ onChange: setFilters });
     statusEl = el('p', { class: 'dash-status', role: 'status', 'aria-live': 'polite' });
-    gridEl = el('div', { class: 'wgrid dash-grid' });
+    liveEl = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'assertive' });
+    gridEl = el('div', { class: `wgrid dash-grid${editing ? ' editing' : ''}` });
+    countEl = el('p', { class: 'hint' });
+    editBtn = el('button', { type: 'button', class: 'btn', id: 'dash-edit', 'aria-pressed': 'false', text: 'Düzenle', onclick: () => setEditing(!editing) });
+    undoBtn = el('button', { type: 'button', class: 'btn', id: 'dash-undo', disabled: true, onclick: undo }, [el('span', { 'aria-hidden': 'true', text: '↶' }), el('span', { class: 'btn-text', text: 'Geri al' })]);
+    redoBtn = el('button', { type: 'button', class: 'btn', id: 'dash-redo', disabled: true, onclick: redo }, [el('span', { 'aria-hidden': 'true', text: '↷' }), el('span', { class: 'btn-text', text: 'Yinele' })]);
     root.replaceChildren(...[
       el('div', { class: 'dash-head' }, [
         el('div', { class: 'dash-title' }, [
           el('h3', { text: template?.name ?? 'Dashboard' }),
-          el('p', { class: 'hint', text: `${formatCount(clean.rows.length)} satır temiz veri · ${formatCount(d.widgets.length)} widget` }),
+          countEl,
         ]),
         el('div', { class: 'dash-actions' }, [
           el('button', { type: 'button', class: 'btn', id: 'dash-change', text: 'Şablonu değiştir', onclick: () => router.go(3) }),
         ]),
       ]),
+      el('div', { class: 'dash-tools', role: 'toolbar', 'aria-label': 'Dashboard düzenleme' }, [
+        editBtn,
+        el('button', { type: 'button', class: 'btn', id: 'dash-add', onclick: openWizard }, [el('span', { 'aria-hidden': 'true', text: '+' }), 'Widget ekle']),
+        el('button', { type: 'button', class: 'btn', id: 'dash-derived', onclick: openDerived }, [el('span', { class: 'fx', 'aria-hidden': 'true', text: 'ƒ' }), 'Hesaplanan kolonlar']),
+        el('span', { class: 'dash-tools-sep', 'aria-hidden': 'true' }),
+        undoBtn,
+        redoBtn,
+      ]),
+      liveEl,
       bar.el,
       statusEl,
       fit?.dropped.length
@@ -113,27 +424,39 @@ export function createDashboardView({ store, router }) {
       mountPalettePicker(pickerHost, store);
       pickerMounted = true;
     }
-    builtFor = { widgets: d.widgets, clean };
-    applyFilters({ redraw: false });
+    builtFor = { template: d.template, dataKey: d.dataKey, clean };
+    updateHistoryButtons();
+    if (editing) setEditing(true);
+    else applyFilters({ redraw: false });
   }
 
   function show() {
     const d = getDashboard();
     const clean = store.get('clean');
-    if (builtFor && builtFor.widgets === d?.widgets && builtFor.clean === clean && root.isConnected) applyFilters();
+    if (builtFor && builtFor.template === d?.template && builtFor.dataKey === d?.dataKey && builtFor.clean === clean && root.isConnected) applyFilters();
     else build();
   }
 
-  store.subscribe('dashboard', (d, { previous }) => {
+  store.subscribe('dashboard', (d) => {
     if (!root.isConnected && !builtFor) return;
     if (router.steps[router.current()].id !== 'dashboard') return;
-    if (!builtFor || d?.widgets !== builtFor.widgets) build();
-    else if (d.filters !== previous?.filters) applyFilters();
+    if (!builtFor || builtFor.template !== d?.template || builtFor.dataKey !== d?.dataKey || builtFor.clean !== store.get('clean')) build();
+    else applyFilters({ redraw: false });
   });
 
   return {
     el: root,
     show,
-    hide: teardown,
+    hide() {
+      if (editing) {
+        editing = false;
+        sortable?.destroy();
+        sortable = null;
+      }
+      // Keep the base so returning to the dashboard keeps the history.
+      lastBase = builtFor ?? lastBase;
+      teardown();
+      filterMemo = null;
+    },
   };
 }

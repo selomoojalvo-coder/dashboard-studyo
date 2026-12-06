@@ -5,7 +5,7 @@
 // measure. mapSlots() fills every slot from the clean table's column roles and
 // statistics and keeps the reason of each choice so the UI can show it.
 
-import { lowerTR, compareTR } from '../locale/text.js?v=7.1';
+import { lowerTR, compareTR } from '../locale/text.js?v=8.0';
 
 export const DASHBOARD_SCHEMA = 1;
 
@@ -416,6 +416,8 @@ export function buildDashboard(template, mapping, previous = null, { dataKey = n
     palette: previous?.palette ?? { id: 'theme' },
     theme: previous?.theme ?? 'light',
     customized: false,
+    // Derived column definitions (step 8) carry over on the same data.
+    derived: previous?.dataKey && previous.dataKey === dataKey ? previous.derived ?? [] : [],
     dataKey,
   };
 }

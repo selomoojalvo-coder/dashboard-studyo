@@ -199,18 +199,36 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 8 — Özelleştirme paneli ve türetilmiş kolonlar
-- [ ] Widget ekle, değiştir, sil; SortableJS ile dokunmatik sürükle-bırak sıralama; klavyeyle sıralama alternatifi
-- [ ] Widget ayarları: grafik türü, alan eşleşmesi, toplama, başlık, palet
-- [ ] `derive/suggest.js`: türetilmiş kolon önerileri (ör. yıl/ay/çeyrek, oran, fark, büyüme, kategori gruplama)
-- [ ] `derive/expression.js`: güvenli ifade değerlendirici (`eval` / `Function` yok); kullanıcı tanımlı türetilmiş kolon
-- [ ] Türetilmiş kolonlar `derived` alanında saklanır ve yapılandırma JSON'una girer
+## [x] Adım 8 — Özelleştirme paneli ve türetilmiş kolonlar
+- [x] Widget ekle, değiştir, sil, kopyala; SortableJS ile dokunmatik sürükle-bırak sıralama; klavyeyle sıralama alternatifi (▲/▼)
+- [x] Widget ayarları: grafik türü, alan eşleşmesi, toplama, sıralama, ilk N, zaman dilimi, biçim, başlık, boyut ve türe özel seçenekler; canlı önizleme
+- [x] "Widget ekle" sihirbazı: önce alanlar, sonra veriye göre sıralanmış grafik türleri ve gerekçeleri ("Önerilen: çizgi — zaman serisi"), önizleme
+- [x] Grafik türü değişince uyumsuz alanlar için uyarı ve en yakın geçerli eşleme (`charts/recommend.js`, `adaptWidget`)
+- [x] `derive/suggest.js`: türetilmiş kolon önerileri (tarih parçaları, iki ölçüden fark/oran/% değişim, gerçekleşme % ve sapma, kümülatif, pay %, önceki döneme ve geçen yılın aynı dönemine göre büyüme, aralık gruplama, koşula göre etiket), her biri gerekçeli
+- [x] `derive/expression.js`: güvenli ifade dili (`eval` / `Function` yok); konumlu Türkçe hata mesajları
+- [x] Türetilmiş kolonlar `dashboard.derived` içinde saklanır (store `derived` alanı aynı listeyi tutar) ve yapılandırma JSON'una girer
+- [x] Geri al / yinele (son 20 işlem; Ctrl/⌘+Z, Ctrl/⌘+Shift+Z)
 
 **Bitti sayılma kriterleri:**
 - Tüm düzenlemeler dashboard JSON'una yansır. Geri yüklenince aynı dashboard oluşur.
 - İfade değerlendirici, hatalı veya kötü niyetli ifadeleri reddeder (testle).
 - Öneri ve ifade testleri geçer.
 - Sıralama dokunmatik ve klavyeyle çalışır.
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Selomo kararları: (1) Türetilmiş kolonlar iki çeşittir. **Satır kolonları** (tarih parçaları, fark, sapma, aralık, koşul etiketi, satır formülü) her satırda hesaplanır, boyut/filtre olabilir. **Toplam üzerinden ölçüler** (oran, iki ölçü arası % değişim, gerçekleşme %, kümülatif, pay %, büyüme) gruplamadan sonra hesaplanır: Σ Ciro / Σ Hedef, satır oranlarının ortalaması değil. Özel formülde "Toplamlar üzerinden" seçeneği her `[Kolon]` başvurusunu grubun toplamı yapar. (2) Filtre değişiklikleri geri al geçmişine girmez.
+- Toplam üzerinden ölçüler çalışan tabloda `aggregate` bilgisi taşıyan, satır hücreleri boş kolonlardır; `charts/aggregate.js` (`pivot`, `total`, `kpi`, `tableRows`, `scatterPoints`) bunları tanır. Büyüme ölçüleri tarih ekseni ister; kategori ekseninde öneri listesinde "uygun değil" görünür. Tüm veride pay %100, büyüme boştur; kümülatif = toplam.
+- İfade dili: `[Kolon adı]`, sayılar `12,5` / `12.5` / `1.250.000` / `1.250,75` (virgül ondalık; noktadan sonra tam 3 rakam binlik ayracı), `"metin"`, `+ − * / ^ &`, `= <> < > <= >=`, fonksiyonlar EĞER, VE, VEYA, DEĞİL, YUVARLA (yarımı sıfırdan uzağa), MUTLAK, MİN, MAKS, BOŞSA, YIL, AY, GÜN, HAFTA, ÇEYREK, AYADI, GÜNADI, GÜNFARKI, İÇERİR, BÜYÜKHARF, KÜÇÜKHARF (tr-TR), UZUNLUK, BİRLEŞTİR. Argüman ayracı `;`. Fonksiyon adları Türkçe harfsiz de yazılabilir (EGER). Öncelik: karşılaştırma < & < + − < * / < tekli eksi < ^ (^ sağdan birleşir, −2^2 = −4). Sıfıra bölme hata değil, boş değerdir ve sayılır ("12 satır boş"). Sınırlar: 500 karakter, 40 iç içe düzey. Tip denetimi derleme anında yapılır (metin kolonuyla aritmetik, tarih fonksiyonuna sayı vb. konumlu hata verir); bilinmeyen kolon ve fonksiyonda en yakın ad önerilir.
+- Tarih parçası, aralık ve ay adı gibi kolonlar `order` taşır; eksende takvim/doğal sırayla dizilir (Ocak…Aralık, 1…12, Ç1…Ç4, aralıklar küçükten büyüğe).
+- Öneriler: aralık sınırları çeyreklerden ve 90. yüzdelikten "yuvarlak" sayılara (1, 2, 2,5, 5 × 10ⁿ) çevrilir; koşul etiketi eşiği 3. çeyrekten yuvarlanır. Fark ve % değişim yalnızca aynı tip ve benzer büyüklükteki ölçüler arasında önerilir (TL − Adet önerilmez); oran her toplanabilir ölçü çifti için önerilir. Eklenmiş bir hesap tekrar önerilmez.
+- Bir widget'ın kullandığı türetilmiş kolon silinirse önce etkilenen widget'lar, filtreler ve bu kolona dayanan diğer kolonlar listelenir; onaylanınca hepsi kaldırılır (geri alınabilir). Kullanılan bir kolonun adı değiştirilemez, formülü değiştirilebilir.
+- Düzenleme modu: grafiklere dokunmak çapraz filtre yapmaz (sürüklemeyle karışmasın diye), filtre çubuğu yapışık olmaktan çıkar, telefonda (≤700 px) kartlar başlık + araç çubuğuna katlanır. SortableJS `forceFallback` ile iPad/iPhone/masaüstünde aynı işaretçi tabanlı sürüklemeyi kullanır; yalnızca tutamaçtan (⠿) sürüklenir. ▲/▼ sonrası odak aynı düğmede kalır ve ekran okuyucuya yeni sıra duyurulur.
+- Şablon değiştirirken türetilmiş kolonlar (aynı veride) korunur; widget düzenlemeleri için Adım 7'deki uyarı çıkar.
+- Tarayıcıda denendi (Playwright, CDN istekleri yerel kopyalara yönlendirildi): masaüstü (1360 px), iPad ve iPhone 13 öykünmesinde öneri ekleme, hatalı/doğru formül, sihirbazla widget ekleme, ayarlar, tür değişimi, kopyala, sil, geri al/yinele (düğme ve Ctrl+Z), fare ve dokunmatik sürükleme, türetilmiş kolonu silince widget'ın kalkması; konsol hatası yok (SheetJS CDN'i kapalı ortamdan kaynaklanan uyarı hariç).
+- Testler: 233 (ifade ayrıştırıcı, türetme fonksiyonları, öneriler, grafik önerme ve tür uyarlama, düzenleme işlemleri, geri al/yinele, JSON gidiş-dönüş).
+- Sürüm eki `?v=8.0`.
 
 ---
 

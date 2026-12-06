@@ -10,13 +10,13 @@
 // (CSV, PNG, "Tablo olarak göster"), a text summary for screen readers, an
 // empty state, resizing with its container, tap-to-open tooltips.
 
-import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=7.1';
-import { aggregationLabel } from './aggregate.js?v=7.1';
-import { selectionKey, isSelectable, applySelection } from './common.js?v=7.1';
-import { toCSV } from '../io/exporter.js?v=7.1';
-import { lowerTR } from '../locale/text.js?v=7.1';
-import { formatValue } from '../locale/numbers.js?v=7.1';
-import { el } from '../ui/dom.js?v=7.1';
+import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=8.0';
+import { aggregationLabel } from './aggregate.js?v=8.0';
+import { selectionKey, isSelectable, applySelection } from './common.js?v=8.0';
+import { toCSV } from '../io/exporter.js?v=8.0';
+import { lowerTR } from '../locale/text.js?v=8.0';
+import { formatValue } from '../locale/numbers.js?v=8.0';
+import { el } from '../ui/dom.js?v=8.0';
 
 let menuSeq = 0;
 
@@ -43,12 +43,14 @@ function download(name, blob) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-function hintText(widget) {
+function hintText(widget, tbl) {
   if (widget.hint) return widget.hint;
   const f = widget.fields ?? {};
   const ys = [f.y].flat().filter(Boolean);
   const aggs = [widget.aggregation ?? 'sum'].flat();
-  const measure = ys.length ? ys.map((y, i) => `${y} (${lowerTR(aggregationLabel(aggs[i] ?? aggs[0]))})`).join(' + ') : 'Satır sayısı';
+  // Calculated measures (step 8) are computed on the group sums.
+  const isCalc = (y) => Boolean(tbl?.columns?.find((c) => c.name === y)?.aggregate);
+  const measure = ys.length ? ys.map((y, i) => `${y} (${isCalc(y) ? 'toplamlar üzerinden' : lowerTR(aggregationLabel(aggs[i] ?? aggs[0]))})`).join(' + ') : 'Satır sayısı';
   if (widget.type === 'scatter') return [`${f.x} × ${ys[0]}`, f.detail && `${f.detail} başına`, f.size && `boyut: ${f.size}`].filter(Boolean).join(' · ');
   return [measure, f.x && `${f.x} kırılımında`, f.series && `${f.series} serileri`, widget.topN && `ilk ${widget.topN} + Diğer`].filter(Boolean).join(' · ');
 }
@@ -192,7 +194,7 @@ export function createWidget(container, widget, table, opts = {}) {
 
   async function draw() {
     titleEl.textContent = w.title ?? '';
-    hintEl.textContent = hintText(w);
+    hintEl.textContent = hintText(w, tbl);
     setSize();
     try {
       model = type.module.prepare(tbl, w);

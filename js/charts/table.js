@@ -5,10 +5,10 @@
 //   widget.options.conditional: [
 //     { column: 'Ciro (TL)', type: 'bar' },
 //     { column: 'Gerçekleşme %', type: 'threshold', below: 80, atLeast: 100 } ]
-import { tableRows, searchRows, sortRows, paginate } from './aggregate.js?v=7.1';
-import { fmtFull, formatFor } from './common.js?v=7.1';
-import { formatCount, formatValue } from '../locale/numbers.js?v=7.1';
-import { el } from '../ui/dom.js?v=7.1';
+import { tableRows, searchRows, sortRows, paginate } from './aggregate.js?v=8.0';
+import { fmtFull, formatFor } from './common.js?v=8.0';
+import { formatCount, formatValue } from '../locale/numbers.js?v=8.0';
+import { el } from '../ui/dom.js?v=8.0';
 
 export const kind = 'html';
 
