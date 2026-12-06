@@ -266,16 +266,33 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 10 — Dashboard'da veri yenileme, CSV dışa aktarma ve kaydetme
-- [ ] Yeni veri yükleme: aynı yapılandırma yeni dosyaya uygulanır; eksik veya yeni kolonlar için eşleştirme ekranı
-- [ ] `io/exporter.js`: CSV dışa aktarma; UTF-8 BOM; ayraç `;` (varsayılan) veya `,`; ondalık ayracı seçimi; ham, temiz veya filtrelenmiş veri seçeneği
-- [ ] Yapılandırmayı JSON olarak indir / yükle; isteğe bağlı olarak tarayıcıda (localStorage) son yapılandırmayı hatırla. Veri satırı saklanmaz.
-- [ ] Renk paleti ve tema seçimi dashboard üzerinden
+## [x] Adım 10 — Dashboard'da veri yenileme, CSV dışa aktarma ve kaydetme
+- [x] **Yeni veri yükle:** aynı yapılandırma (kolon tip/rol seçimleri, onaylı temizlik kuralları, hesaplanan kolonlar, widget'lar, filtreler) yeni dosyaya uygulanır, düzen korunur. Kolonlar farklıysa eşleştirme ekranı (eski kolon → yeni kolon, otomatik öneri) ve eksik kolona bağlı widget/filtre/hesaplanan kolon listesi. Seçenekler: "Mevcut verinin sonuna ekle" / "Tamamen değiştir". Sonunda özet (satırlar, sabitlenen tipler, yeni bulunan sorunlar, işaretlenen widget'lar)
+- [x] **CSV indir** menüsü: temiz verinin tamamı / filtrelenmiş satırlar / hesaplanan kolonlar dahil-hariç / tek widget'ın toplanmış verisi / içgörüler / temizlik raporu. Ayarlar: ayraç (; ,), ondalık (, .), tarih biçimi (GG.AA.YYYY, YYYY-AA-GG, GG/AA/YYYY), UTF-8 BOM; canlı önizleme. Dosya adı `dashboard-adi_YYYY-AA-GG.csv`
+- [x] **Dashboard'u kaydet:** yapılandırma localStorage'a otomatik kaydedilir (değişiklikten ~0,8 sn sonra ve sayfa gizlenince); ad verme; JSON indir / yükle. Dosyada veri yok, yalnızca kurallar
+- [x] **Kayıtlı dashboard'lar** listesi: aç (mevcut veriyle veya yeni dosyayla), yeniden adlandır, JSON indir, sil. Yükle adımından da açılır. Tüm localStorage erişimi try/catch içinde; gizli modda liste bellekte tutulur ve bu söylenir
+- [x] **Çevrimdışı anlık görüntü:** tek HTML dosyası (grafikler PNG, KPI/tablo/içgörü kartları metin, her kartın veri tablosu, verinin ilk 500 satırı + tamamı için gömülü CSV bağlantısı). İndirmeden önce "veri içerir" uyarısı
+- [x] Renk paleti ve tema seçimi dashboard'daki "Renk paleti ve tema" kutusundan; ikisi de yapılandırmayla kaydedilir
 
 **Bitti sayılma kriterleri:**
-- Dışa aktarılan CSV, Türkçe Excel'de karakterler bozulmadan ve doğru kolonlara ayrılarak açılır.
-- Dışa aktar → yeniden yükle döngüsü aynı değerleri verir (testle).
-- Kaydedilen JSON yüklenince aynı dashboard oluşur. Uyumsuz `schemaVersion` anlaşılır bir mesaj verir.
+- Dışa aktarılan CSV, Türkçe Excel'de karakterler bozulmadan ve doğru kolonlara ayrılarak açılır. _(Selomo'nun Excel'de denemesi bekleniyor)_
+- Dışa aktar → yeniden yükle döngüsü aynı değerleri verir (testle). ✓
+- Kaydedilen JSON yüklenince aynı dashboard oluşur. Uyumsuz `schemaVersion` anlaşılır bir mesaj verir. ✓
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Saf modüller: `io/exporter.js` (CSV yazıcı, değer biçimleri, dosya adı), `io/config.js` (yapılandırma kur/oku, tipleri sabitleme, temizlik seçimlerini yeni kolon sıralarına taşıma), `io/remap.js` (kolon eşleştirme, eksik kolon etkisi, tabloları birleştirme), `io/pipeline.js` (profil → sorunlar → plan → temiz veri → dashboard; tarayıcıda worker'la, testte işleyicilerin kendisiyle aynı kod), `io/saved.js` (depolama nesnesi dışarıdan verilir), `io/snapshot.js`. Arayüz: `ui/data-flow.js`, `ui/export-sheet.js`, `ui/saved-sheets.js`, `ui/autosave.js`, `ui/snapshot.js`, `ui/download.js`.
+- Yapılandırma: `{ app, kind, schemaVersion: 1, id, name, savedAt, columns, profile: [{ name, type, role, dateOrder?, override? }], cleaning: [{ rule, column (ad), enabled, option, params }], dashboard }`. Temizlik raporu (örnek değerler, satır numaraları), çapraz filtre ve veri anahtarı dosyaya girmez. Örnek dashboard ~10 KB. Yazım düzeltme kuralı (ör. "istanbul" → "İstanbul") kural olduğu için değerleri içerir.
+- Yeni veri yeni adlarıyla değil eski kolon adlarıyla kullanılır (BÖLGE → Bölge); böylece widget, filtre, formül ve kurallar değişmeden çalışır. Yeni veride farklı tespit edilen kolon (ör. "%" işaretsiz yazılmış yüzde) kayıtlı tipine sabitlenir ve özette yazar. Yalnızca yeni veride görülen sorunlar varsayılan seçimle uygulanır ve listelenir.
+- Eşleştirme sırası: aynı ad → büyük/küçük harf, Türkçe harf ve noktalama farkı → benzer ad (Levenshtein ≥ 0,67 veya biri ötekini içeriyor). Her yeni kolon bir kez seçilebilir. Eksik kolonlu widget silinmez, kartında "Eksik kolon: … Ayarlar'dan başka kolon seç" uyarısı çıkar; eksik kolondaki filtre kaldırılır. İçgörü paneli yalnızca ölçüsü eksikse işaretlenir.
+- Ekle modunda aynı satırlar tekrar gelirse onaylı mükerrer kuralı onları çıkarır (örnek veride 300 satır eklenince yine 5.000 satır).
+- CSV: sayılar binlik ayraçsız, 6 ondalığa yuvarlanmış; yüzdeler puan (67,3); mantıksal Evet/Hayır; CRLF. Ayraçla ondalık aynı seçilirse diğeri kendiliğinden değişir ve not çıkar. BOM kapalıyken ilk alan "ID" ise tırnaklanır (Excel'in SYLK hatası). "Toplamlar üzerinden" hesaplanan ölçüler satır değeri taşımadığı için veri dışa aktarımına girmez.
+- Anlık görüntü JavaScript'siz ve İçerik Güvenliği Politikası (`default-src 'none'`) ile: hiçbir ağ isteği yapamaz, iPhone/iPad Dosyalar önizlemesinde de açılır. Etkileşim yok (bilinçli seçim: ECharts'ı gömmek dosyayı ~1 MB büyütür ve Dosyalar önizlemesinde çalışmaz). Örnek: 394 satır, ~550 KB.
+- Açık dashboard listede silinemez (otomatik kayıt onu hemen geri yazardı). Aynı veride şablon değişince kayıt aynı kalır (aynı id ve ad).
+- Tarayıcıda denendi (Playwright, CDN istekleri yerel kopyalara): örnek veri → dashboard → CSV (5 tür, BOM baytları EF BB BF), ad verme + JSON, aynı yapıda dosya ekleme, farklı kolonlu dosya (BÖLGE, Ciro TL, Hedef yok, fazladan kolon) ile değiştirme ve 4 işaretli widget, anlık görüntü (çevrimdışı bağlamda 0 ağ isteği), sayfayı yenileyip yükle adımından kayıtlı dashboard'u açma; iPhone 13 ve iPad'de yatay taşma yok; konsol hatası yok.
+- Testler: 271 (21 yeni: CSV kaçış, BOM, TR ondalık, tarih, ayraç kuralı, dosya adı, dışa/içe aktarma döngüsü, örnek temiz CSV ile aynılık, yapılandırma gidiş-dönüşü ve hata mesajları, kolon eşleştirme, eksik kolon etkisi, birleştirme, kayıt deposu hata durumları, anlık görüntü).
+- Sürüm eki `?v=10.0`.
 
 ---
 

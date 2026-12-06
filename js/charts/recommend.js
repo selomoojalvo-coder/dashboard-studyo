@@ -4,8 +4,8 @@
 // another chart type (incompatible fields are reported, the nearest valid
 // mapping is proposed). Pure module: no DOM, no ECharts, no store.
 
-import { CHART_LABELS } from './labels.js?v=9.0';
-import { nameHas, KEYWORDS } from '../templates/mapper.js?v=9.0';
+import { CHART_LABELS } from './labels.js?v=10.0';
+import { nameHas, KEYWORDS } from '../templates/mapper.js?v=10.0';
 
 const NUMERIC = new Set(['integer', 'decimal', 'currency', 'percent']);
 const DATE = new Set(['date', 'datetime']);

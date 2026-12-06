@@ -8,10 +8,10 @@
 //   makeUniqueNames  empty -> "Kolon N", duplicates -> "Ad (2)"
 //   buildTable       matrix + header choice -> { columns, rows, ... }
 //   createRaw        the object written (frozen) to store.raw
-import { LIBS, moduleExport } from '../core/cdn.js?v=9.0';
-import { decodeBytes, detectDelimiter, detectLineEnding, normalizeLineEndings } from './encoding.js?v=9.0';
-import { foldTR } from '../locale/text.js?v=9.0';
-import { formatBytes, formatCount } from '../locale/numbers.js?v=9.0';
+import { LIBS, moduleExport } from '../core/cdn.js?v=10.0';
+import { decodeBytes, detectDelimiter, detectLineEnding, normalizeLineEndings } from './encoding.js?v=10.0';
+import { foldTR } from '../locale/text.js?v=10.0';
+import { formatBytes, formatCount } from '../locale/numbers.js?v=10.0';
 
 // ---------- CDN libraries ----------
 

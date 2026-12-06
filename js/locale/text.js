@@ -20,6 +20,12 @@ export function foldTR(value) {
 const collator = new Intl.Collator(LOCALE);
 export const compareTR = (a, b) => collator.compare(String(a ?? ''), String(b ?? ''));
 
+// File name from a title: "Bölgelere göre ciro" -> "bolgelere-gore-ciro".
+export function slugTR(text, fallback = 'grafik') {
+  const map = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
+  return lowerTR(text).replace(/[çğıöşüâîû]/g, (c) => map[c]).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60).replace(/-+$/, '') || fallback;
+}
+
 // Sort helper for arrays of strings.
 export function sortTR(values) {
   return [...values].sort(compareTR);

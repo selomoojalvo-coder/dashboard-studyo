@@ -16,8 +16,8 @@
 // Precedence (low -> high): comparison, &, + -, * /, unary -, ^.
 // Division by zero gives an empty value (null) and is counted, never an error.
 
-import { foldTR, lowerTR, upperTR, compareTR, parseBoolean } from '../locale/text.js?v=9.0';
-import { MONTH_NAMES_TR } from '../locale/dates.js?v=9.0';
+import { foldTR, lowerTR, upperTR, compareTR, parseBoolean } from '../locale/text.js?v=10.0';
+import { MONTH_NAMES_TR } from '../locale/dates.js?v=10.0';
 
 export const MAX_LENGTH = 500;
 export const MAX_DEPTH = 40;

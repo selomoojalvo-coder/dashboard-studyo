@@ -2,10 +2,10 @@
 // suggestion carries a reason ("Tarih kolonu var → …"). The user picks which
 // ones to add. Pure module: no DOM, no window, no store.
 
-import { describeFields, mapSlots, nameHas, KEYWORDS } from '../templates/mapper.js?v=9.0';
-import { foldTR } from '../locale/text.js?v=9.0';
-import { formatNumber } from '../locale/numbers.js?v=9.0';
-import { datePartSpec, definitionError } from './apply.js?v=9.0';
+import { describeFields, mapSlots, nameHas, KEYWORDS } from '../templates/mapper.js?v=10.0';
+import { foldTR } from '../locale/text.js?v=10.0';
+import { formatNumber } from '../locale/numbers.js?v=10.0';
+import { datePartSpec, definitionError } from './apply.js?v=10.0';
 
 const NUMERIC = new Set(['integer', 'decimal', 'currency', 'percent']);
 const DATE = new Set(['date', 'datetime']);

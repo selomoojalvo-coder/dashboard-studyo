@@ -10,21 +10,18 @@
 // (CSV, PNG, "Tablo olarak göster"), a text summary for screen readers, an
 // empty state, resizing with its container, tap-to-open tooltips.
 
-import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=9.0';
-import { aggregationLabel } from './aggregate.js?v=9.0';
-import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=9.0';
-import { toCSV } from '../io/exporter.js?v=9.0';
-import { lowerTR } from '../locale/text.js?v=9.0';
-import { formatValue } from '../locale/numbers.js?v=9.0';
-import { el } from '../ui/dom.js?v=9.0';
+import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=10.0';
+import { aggregationLabel } from './aggregate.js?v=10.0';
+import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=10.0';
+import { toCSV } from '../io/exporter.js?v=10.0';
+import { lowerTR, slugTR } from '../locale/text.js?v=10.0';
+import { formatValue } from '../locale/numbers.js?v=10.0';
+import { el } from '../ui/dom.js?v=10.0';
 
 let menuSeq = 0;
 
-// File name from a title: "Bölgelere göre ciro" -> "bolgelere-gore-ciro".
-export function slugTR(text) {
-  const map = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
-  return lowerTR(text).replace(/[çğıöşüâîû]/g, (c) => map[c]).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'grafik';
-}
+// File name helper lives in locale/text.js; re-exported for older callers.
+export { slugTR };
 
 // Numbers in CSV with a decimal comma (Turkish Excel, ';' delimiter); full precision.
 function csvValue(v) {

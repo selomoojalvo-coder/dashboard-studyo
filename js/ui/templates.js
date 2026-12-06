@@ -2,11 +2,11 @@
 // drawn from the user's own clean data; the best fit carries "Önerilen".
 // Templates the data cannot support are greyed out with the reason.
 // Choosing one writes the dashboard configuration (store.dashboard) and opens step 5.
-import { el } from './dom.js?v=9.0';
-import { createWidget } from '../charts/widget.js?v=9.0';
-import { TEMPLATES, templateById } from '../templates/definitions.js?v=9.0';
-import { describeFields, mapSlots, rankTemplates, instantiate, buildDashboard, customizationsLost, dataKeyOf, SLOTS } from '../templates/mapper.js?v=9.0';
-import { formatCount } from '../locale/numbers.js?v=9.0';
+import { el } from './dom.js?v=10.0';
+import { createWidget } from '../charts/widget.js?v=10.0';
+import { TEMPLATES, templateById } from '../templates/definitions.js?v=10.0';
+import { describeFields, mapSlots, rankTemplates, instantiate, buildDashboard, customizationsLost, dataKeyOf, SLOTS } from '../templates/mapper.js?v=10.0';
+import { formatCount } from '../locale/numbers.js?v=10.0';
 
 const STEP = 3;
 

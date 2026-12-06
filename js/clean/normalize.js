@@ -2,10 +2,10 @@
 // characters, spacing, the spelling key and typed reading of one cell.
 // Pure module: no DOM, no store. Runs in the worker and in Node tests.
 
-import { isBlankValue, isNullToken, lowerTR } from '../locale/text.js?v=9.0';
-import { coerceValue, typeFamily } from '../profile/type-detect.js?v=9.0';
-import { readDateParts, partsToTime, formatShortDate } from '../locale/dates.js?v=9.0';
-import { formatNumber, formatPercent } from '../locale/numbers.js?v=9.0';
+import { isBlankValue, isNullToken, lowerTR } from '../locale/text.js?v=10.0';
+import { coerceValue, typeFamily } from '../profile/type-detect.js?v=10.0';
+import { readDateParts, partsToTime, formatShortDate } from '../locale/dates.js?v=10.0';
+import { formatNumber, formatPercent } from '../locale/numbers.js?v=10.0';
 
 // Zero-width characters, soft hyphen, BOM and control characters (tab and line
 // breaks are whitespace, handled by fixSpaces).

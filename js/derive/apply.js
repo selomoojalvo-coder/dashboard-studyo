@@ -12,11 +12,11 @@
 //   kind 'window'    { base, op }          cumulative | share | mom | yoy, after grouping
 // The working table is clean + derived columns. Clean and raw data never change.
 
-import { compile, datePart, WEEKDAYS, ExpressionError, columnValueType } from './expression.js?v=9.0';
-import { MONTH_NAMES_TR } from '../locale/dates.js?v=9.0';
-import { foldTR, compareTR } from '../locale/text.js?v=9.0';
-import { formatNumber } from '../locale/numbers.js?v=9.0';
-import { WINDOW_OPS } from '../charts/aggregate.js?v=9.0';
+import { compile, datePart, WEEKDAYS, ExpressionError, columnValueType } from './expression.js?v=10.0';
+import { MONTH_NAMES_TR } from '../locale/dates.js?v=10.0';
+import { foldTR, compareTR } from '../locale/text.js?v=10.0';
+import { formatNumber } from '../locale/numbers.js?v=10.0';
+import { WINDOW_OPS } from '../charts/aggregate.js?v=10.0';
 
 export const DATE_PARTS = Object.freeze([
   { id: 'yearMonth', label: 'Yıl-ay', type: 'category' },

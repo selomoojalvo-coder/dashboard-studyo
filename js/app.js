@@ -1,14 +1,15 @@
 // Entry point: starts the store, router, worker and UI.
-import { createStore } from './core/store.js?v=9.0';
-import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=9.0';
-import { workerHost } from './core/worker-host.js?v=9.0';
-import { LIBS } from './core/cdn.js?v=9.0';
-import { loadPapaParse, loadSheetJS } from './io/loader.js?v=9.0';
-import { loadECharts } from './charts/registry.js?v=9.0';
-import { loadSortable } from './ui/dnd.js?v=9.0';
-import { initTheme } from './ui/theme.js?v=9.0';
-import { mountWizard } from './ui/wizard.js?v=9.0';
-import { bindPaletteToStore } from './ui/palette-picker.js?v=9.0';
+import { createStore } from './core/store.js?v=10.0';
+import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=10.0';
+import { workerHost } from './core/worker-host.js?v=10.0';
+import { LIBS } from './core/cdn.js?v=10.0';
+import { loadPapaParse, loadSheetJS } from './io/loader.js?v=10.0';
+import { loadECharts } from './charts/registry.js?v=10.0';
+import { loadSortable } from './ui/dnd.js?v=10.0';
+import { initTheme } from './ui/theme.js?v=10.0';
+import { mountWizard } from './ui/wizard.js?v=10.0';
+import { bindPaletteToStore } from './ui/palette-picker.js?v=10.0';
+import { initAutosave } from './ui/autosave.js?v=10.0';
 
 const TAG = '[Dashboard Stüdyosu]';
 
@@ -20,6 +21,9 @@ initTheme(document.getElementById('theme-select'));
 
 // Palette and theme <-> store.dashboard (once for the whole app).
 bindPaletteToStore(store);
+
+// Saved dashboards: the open dashboard's rules are saved in this browser.
+initAutosave(store);
 
 // Wizard
 mountWizard({

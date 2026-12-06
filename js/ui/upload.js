@@ -2,10 +2,12 @@
 // sheet choice, progress with cancel, load summary, header-row choice and a
 // preview of the first 20 rows. Parsing runs in the worker; this module only
 // reads the file, talks to the worker and renders.
-import { el } from './dom.js?v=9.0';
-import { ACCEPT, LARGE_FILE_BYTES, LoadError, PREVIEW_ROWS, HEADER_SCAN_ROWS, SUPPORTED_TEXT, createRaw, detectFormat, extensionOf, isBlank } from '../io/loader.js?v=9.0';
-import { formatBytes, formatCount } from '../locale/numbers.js?v=9.0';
-import { workerHost } from '../core/worker-host.js?v=9.0';
+import { el } from './dom.js?v=10.0';
+import { ACCEPT, LARGE_FILE_BYTES, LoadError, PREVIEW_ROWS, HEADER_SCAN_ROWS, SUPPORTED_TEXT, createRaw, detectFormat, extensionOf, isBlank } from '../io/loader.js?v=10.0';
+import { formatBytes, formatCount } from '../locale/numbers.js?v=10.0';
+import { workerHost } from '../core/worker-host.js?v=10.0';
+import { openSavedList } from './saved-sheets.js?v=10.0';
+import { saved } from './autosave.js?v=10.0';
 
 const SAMPLES = {
   csv: { url: './sample-data/satis_ornek.csv', name: 'satis_ornek.csv', type: 'text/csv' },
@@ -117,7 +119,16 @@ export function createUploadView({ store, router, worker: given }) {
   const summaryEl = el('div', { id: 'upload-summary' });
   const liveEl = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'polite' });
 
-  const root = el('div', { class: 'upload' }, [zone, statusEl, errorEl, sheetEl, summaryEl, liveEl]);
+  // Step 10: start from a saved dashboard (its rules are applied to a file).
+  const savedEl = el('p', { class: 'upload-saved' });
+  const renderSaved = () => {
+    const n = saved.list().length;
+    savedEl.replaceChildren(...(n ? [el('button', { type: 'button', class: 'btn', id: 'open-saved', text: `Kayıtlı dashboard’larım (${formatCount(n)})`, onclick: () => openSavedList({ store, router }) }), el('span', { class: 'hint', text: ' Kayıtlı bir dashboard’un kurallarını yeni bir dosyaya uygula.' })] : []));
+  };
+  renderSaved();
+  store.subscribe('dashboard', renderSaved);
+
+  const root = el('div', { class: 'upload' }, [zone, savedEl, statusEl, errorEl, sheetEl, summaryEl, liveEl]);
 
   // ---------- Loading ----------
 
@@ -237,6 +248,7 @@ export function createUploadView({ store, router, worker: given }) {
     store.set('clean', null);
     store.set('derived', []);
     store.set('dashboard', null);
+    state.ownRaw = raw;
     store.set('raw', raw);
     router.setComplete(0, false);
     router.setComplete(0, true);
@@ -382,6 +394,24 @@ export function createUploadView({ store, router, worker: given }) {
       el('p', { class: 'hint', text: `Önizleme: ilk ${formatCount(shown)} satır (toplam ${formatCount(raw.rows.length)}). Tablo yana kaydırılabilir.` }),
     ];
   }
+
+  // Data loaded from the dashboard ("Yeni veri yükle", a saved dashboard).
+  store.subscribe('raw', (raw) => {
+    if (!raw || raw === state.ownRaw) return;
+    state.parsed = null;
+    state.phase = 'ready';
+    sheetEl.replaceChildren();
+    const facts = [...fact('Dosya', raw.source?.name ?? '–'), ...fact('Satır', formatCount(raw.rows.length)), ...fact('Kolon', formatCount(raw.columns.length))];
+    summaryEl.replaceChildren(
+      el('section', { class: 'card upload-summary', 'aria-labelledby': 'summary-title' }, [
+        el('h3', { id: 'summary-title', text: 'Yükleme özeti' }),
+        el('p', { class: 'hint', text: 'Bu veri dashboard üzerinden yüklendi; kayıtlı kurallar uygulandı.' }),
+        el('dl', { class: 'facts' }, facts),
+        raw.notes?.length ? el('div', { class: 'ins' }, [el('ul', {}, raw.notes.map((n) => el('li', { text: n })))]) : null,
+        el('div', { class: 'row-actions' }, [el('button', { type: 'button', class: 'btn', text: 'Başka dosya yükle', onclick: () => input.click() })]),
+      ]),
+    );
+  });
 
   function renderSummary() {
     const raw = store.get('raw');

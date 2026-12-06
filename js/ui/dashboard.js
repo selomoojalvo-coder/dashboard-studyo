@@ -10,22 +10,33 @@
 // data (the dashboard table is sent once per data change, then only the
 // filters). Anomalies are pinned on matching time charts; "Tabloda göster"
 // filters only the table widgets (a temporary chip, not saved).
-import { el } from './dom.js?v=9.0';
-import { createWidget } from '../charts/widget.js?v=9.0';
-import { createFilterBar } from './filter-bar.js?v=9.0';
-import { mountPalettePicker } from './palette-picker.js?v=9.0';
-import { loadSortable } from './dnd.js?v=9.0';
-import { openWidgetWizard, openWidgetSettings } from './widget-editor.js?v=9.0';
-import { openDerivedPanel } from './derived-panel.js?v=9.0';
-import { templateById } from '../templates/definitions.js?v=9.0';
-import { evaluateTemplate, dataKeyOf, describeFields } from '../templates/mapper.js?v=9.0';
-import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=9.0';
-import { addWidget, duplicateWidget, removeWidget, moveWidget, reorderWidgets, updateWidget, setDerived, dropColumn, historyState, restoreState } from '../templates/edits.js?v=9.0';
-import { applyDerived } from '../derive/apply.js?v=9.0';
-import { createHistory } from '../core/history.js?v=9.0';
-import { formatCount } from '../locale/numbers.js?v=9.0';
-import { workerHost } from '../core/worker-host.js?v=9.0';
-import { configFromWidget, TABLE_MISSING } from '../analysis/engine.js?v=9.0';
+// Step 10: the data toolbar: new data for the same configuration (append or
+// replace, with column matching), CSV export, save / saved dashboards (rules
+// only, auto-saved in the browser) and the offline snapshot. Widgets that
+// read a column the data no longer has are marked.
+import { el } from './dom.js?v=10.0';
+import { createWidget } from '../charts/widget.js?v=10.0';
+import { createFilterBar } from './filter-bar.js?v=10.0';
+import { mountPalettePicker } from './palette-picker.js?v=10.0';
+import { loadSortable } from './dnd.js?v=10.0';
+import { openWidgetWizard, openWidgetSettings } from './widget-editor.js?v=10.0';
+import { openDerivedPanel } from './derived-panel.js?v=10.0';
+import { templateById } from '../templates/definitions.js?v=10.0';
+import { evaluateTemplate, dataKeyOf, describeFields } from '../templates/mapper.js?v=10.0';
+import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=10.0';
+import { addWidget, duplicateWidget, removeWidget, moveWidget, reorderWidgets, updateWidget, setDerived, dropColumn, historyState, restoreState } from '../templates/edits.js?v=10.0';
+import { applyDerived } from '../derive/apply.js?v=10.0';
+import { createHistory } from '../core/history.js?v=10.0';
+import { formatCount } from '../locale/numbers.js?v=10.0';
+import { workerHost } from '../core/worker-host.js?v=10.0';
+import { configFromWidget, TABLE_MISSING } from '../analysis/engine.js?v=10.0';
+import { widgetColumns } from '../io/remap.js?v=10.0';
+import { openDataFlow } from './data-flow.js?v=10.0';
+import { openExportSheet } from './export-sheet.js?v=10.0';
+import { openSaveSheet, openSavedList } from './saved-sheets.js?v=10.0';
+import { openSnapshotSheet } from './snapshot.js?v=10.0';
+import { currentConfig, dashboardName, saved, onAutosave } from './autosave.js?v=10.0';
+import { THEMES, currentTheme, setTheme } from './theme.js?v=10.0';
 
 const TAG = '[Dashboard Stüdyosu]';
 
@@ -457,6 +468,7 @@ export function createDashboardView({ store, router }) {
         }
         entry.opts = opts;
       }
+      markMissing(entry, w);
       entry.tbl = tableFor(tables, w);
       entry.sel = entry.opts.selection;
       entry.editing = editing;
@@ -471,6 +483,26 @@ export function createDashboardView({ store, router }) {
         el('button', { type: 'button', class: 'btn btn-primary', text: 'Widget ekle', onclick: openWizard }),
       ]));
     } else if (d.widgets.length && empty) empty.remove();
+  }
+
+  // A widget that reads a column the current data does not have (new data
+  // without that column): a note on the card says which and what to do.
+  function markMissing(entry, w) {
+    const names = new Set(working().columns.map((c) => c.name));
+    const miss = widgetColumns(w).filter((c) => !names.has(c));
+    const key = miss.join('|');
+    if (entry.missingKey === key) return;
+    entry.missingKey = key;
+    entry.ctrl.el.querySelector(':scope > .wmissing')?.remove();
+    entry.ctrl.el.classList.toggle('has-missing', miss.length > 0);
+    if (!miss.length) return;
+    const note = el('p', { class: 'wmissing', role: 'note' }, [
+      el('span', { 'aria-hidden': 'true', text: '⚠ ' }),
+      el('strong', { text: `Eksik kolon: ${miss.join(', ')}. ` }),
+      'Yeni veride bu kolon yok. ',
+      el('button', { type: 'button', class: 'btn-link', text: 'Ayarlar’dan başka kolon seç', onclick: () => openSettings(w.id) }),
+    ]);
+    entry.ctrl.el.querySelector(':scope > .whead')?.after(note);
   }
 
   function applyFilters({ redraw = true } = {}) {
@@ -542,6 +574,62 @@ export function createDashboardView({ store, router }) {
   }
 
   let countEl = null;
+  let titleEl = null;
+  let subEl = null;
+
+  function themeField() {
+    const sel = el('select', { id: 'dash-theme' }, THEMES.map((t) => el('option', { value: t.id, text: t.label })));
+    sel.value = currentTheme();
+    sel.addEventListener('change', () => setTheme(sel.value));
+    const sync = (e) => {
+      if (!sel.isConnected) document.removeEventListener('themechange', sync);
+      else if (sel.value !== e.detail.theme) sel.value = e.detail.theme;
+    };
+    document.addEventListener('themechange', sync);
+    return el('div', { class: 'field dash-theme' }, [el('label', { for: sel.id, text: 'Tema' }), sel]);
+  }
+
+  // ---------- Data tools (step 10) ----------
+
+  const derivedNames = () => new Set((getDashboard()?.derived ?? []).map((x) => x.name));
+
+  function exportContext() {
+    const d = getDashboard();
+    const table = working();
+    return {
+      name: dashboardName(d),
+      dashboard: d,
+      raw: store.get('raw'),
+      clean: store.get('clean'),
+      working: table,
+      filtered: lastTables?.all ?? table,
+      derivedNames: derivedNames(),
+      extent: d.slots?.time ? dateExtent(table, d.slots.time) : null,
+    };
+  }
+
+  // Insights for the CSV: the first insight panel's last result, or one
+  // computed now on the filtered data with the template's main slots.
+  async function insightsForExport() {
+    if (lastResult) return lastResult;
+    const d = getDashboard();
+    const s = d.slots ?? {};
+    return runRemote({ id: 'export-insights', type: 'insights', fields: { y: s.measure ?? null, x: s.time ?? null, series: s.primary ?? null, target: s.target ?? null } });
+  }
+
+  function openRefresh() {
+    openDataFlow({ store, router, kind: 'refresh', config: currentConfig(store), id: getDashboard().id ?? null, name: getDashboard().name ?? null });
+  }
+
+  function openExport() {
+    openExportSheet({ ...exportContext(), insights: insightsForExport });
+  }
+
+  function openSnapshot() {
+    const d = getDashboard();
+    const entries = d.widgets.map((w) => cards.get(w.id)).filter(Boolean).map((x) => ({ w: x.w, ctrl: x.ctrl }));
+    openSnapshotSheet({ ...exportContext(), entries });
+  }
 
   function build() {
     const d = getDashboard();
@@ -565,15 +653,26 @@ export function createDashboardView({ store, router }) {
     editBtn = el('button', { type: 'button', class: 'btn', id: 'dash-edit', 'aria-pressed': 'false', text: 'Düzenle', onclick: () => setEditing(!editing) });
     undoBtn = el('button', { type: 'button', class: 'btn', id: 'dash-undo', disabled: true, onclick: undo }, [el('span', { 'aria-hidden': 'true', text: '↶' }), el('span', { class: 'btn-text', text: 'Geri al' })]);
     redoBtn = el('button', { type: 'button', class: 'btn', id: 'dash-redo', disabled: true, onclick: redo }, [el('span', { 'aria-hidden': 'true', text: '↷' }), el('span', { class: 'btn-text', text: 'Yinele' })]);
+    titleEl = el('h3', { id: 'dash-name', text: dashboardName(d) });
+    subEl = el('p', { class: 'hint dash-sub', text: d.name && template ? `Şablon: ${template.name}` : '' });
+    const dataBtn = (id, icon, text, fn) => el('button', { type: 'button', class: 'btn', id, onclick: fn }, [el('span', { class: 'dt-ico', 'aria-hidden': 'true', text: icon }), el('span', { class: 'btn-text', text })]);
     root.replaceChildren(...[
       el('div', { class: 'dash-head' }, [
         el('div', { class: 'dash-title' }, [
-          el('h3', { text: template?.name ?? 'Dashboard' }),
+          titleEl,
+          subEl,
           countEl,
         ]),
         el('div', { class: 'dash-actions' }, [
           el('button', { type: 'button', class: 'btn', id: 'dash-change', text: 'Şablonu değiştir', onclick: () => router.go(3) }),
         ]),
+      ]),
+      el('div', { class: 'dash-tools dash-data', role: 'toolbar', 'aria-label': 'Veri, dışa aktarma ve kayıt' }, [
+        dataBtn('dash-refresh', '⟳', 'Yeni veri yükle', openRefresh),
+        dataBtn('dash-csv', '⤓', 'CSV indir', openExport),
+        dataBtn('dash-save', '✓', 'Dashboard’u kaydet', () => openSaveSheet({ store, router })),
+        dataBtn('dash-saved', '☰', `Kayıtlı dashboard’lar (${saved.list().length})`, () => openSavedList({ store, router })),
+        dataBtn('dash-snapshot', '⎙', 'Çevrimdışı anlık görüntü', openSnapshot),
       ]),
       el('div', { class: 'dash-tools', role: 'toolbar', 'aria-label': 'Dashboard düzenleme' }, [
         editBtn,
@@ -595,8 +694,9 @@ export function createDashboardView({ store, router }) {
         : null,
       gridEl,
       el('details', { class: 'card dash-look' }, [
-        el('summary', { text: 'Renk paleti' }),
-        el('p', { class: 'hint', text: 'Okabe-Ito renk körlüğüne uygundur. Tema üstteki menüden değişir.' }),
+        el('summary', { text: 'Renk paleti ve tema' }),
+        themeField(),
+        el('p', { class: 'hint', text: 'Okabe-Ito renk körlüğüne uygundur. Palet ve tema dashboard’la birlikte kaydedilir.' }),
         pickerHost,
       ]),
     ].filter(Boolean));
@@ -617,11 +717,25 @@ export function createDashboardView({ store, router }) {
     else build();
   }
 
+  // The saved count on the toolbar follows the automatic save.
+  onAutosave(() => {
+    const b = root.querySelector('#dash-saved .btn-text');
+    if (b) b.textContent = `Kayıtlı dashboard’lar (${saved.list().length})`;
+  });
+
   store.subscribe('dashboard', (d) => {
     if (!root.isConnected && !builtFor) return;
     if (router.steps[router.current()].id !== 'dashboard') return;
     if (!builtFor || builtFor.template !== d?.template || builtFor.dataKey !== d?.dataKey || builtFor.clean !== store.get('clean')) build();
-    else applyFilters({ redraw: false });
+    else {
+      if (titleEl) {
+        titleEl.textContent = dashboardName(d);
+        subEl.textContent = d.name && templateById(d.template) ? `Şablon: ${templateById(d.template).name}` : '';
+        const savedBtn = root.querySelector('#dash-saved .btn-text');
+        if (savedBtn) savedBtn.textContent = `Kayıtlı dashboard’lar (${saved.list().length})`;
+      }
+      applyFilters({ redraw: false });
+    }
   });
 
   return {

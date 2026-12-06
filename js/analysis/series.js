@@ -3,8 +3,8 @@
 // detected, and the same series per category of a breakdown column.
 // Pure module: no DOM, no store.
 
-import { aggregate, bucketStart, bucketLabel, timeOf, columnIndex, isCalcColumn, calcValue } from '../charts/aggregate.js?v=9.0';
-import { categoryKey } from '../templates/filters.js?v=9.0';
+import { aggregate, bucketStart, bucketLabel, timeOf, columnIndex, isCalcColumn, calcValue } from '../charts/aggregate.js?v=10.0';
+import { categoryKey } from '../templates/filters.js?v=10.0';
 
 export const DAY = 86_400_000;
 

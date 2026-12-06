@@ -1,11 +1,11 @@
 // Module worker for heavy work: parsing, profiling, cleaning, analysis.
 // Started with new Worker(url, { type: 'module' }); imports pure modules from js/.
 // PapaParse and SheetJS are loaded here (lazily, from the pinned CDN URLs) by io/loader.js.
-import { createDispatcher, handlers } from '../js/core/worker-protocol.js?v=9.0';
-import { parseFile, loadPapaParse, loadSheetJS } from '../js/io/loader.js?v=9.0';
-import { createProfileHandlers } from '../js/profile/profiler.js?v=9.0';
-import { createCleanHandlers } from '../js/clean/cleaner.js?v=9.0';
-import { createAnalysisHandlers } from '../js/analysis/engine.js?v=9.0';
+import { createDispatcher, handlers } from '../js/core/worker-protocol.js?v=10.0';
+import { parseFile, loadPapaParse, loadSheetJS } from '../js/io/loader.js?v=10.0';
+import { createProfileHandlers } from '../js/profile/profiler.js?v=10.0';
+import { createCleanHandlers } from '../js/clean/cleaner.js?v=10.0';
+import { createAnalysisHandlers } from '../js/analysis/engine.js?v=10.0';
 
 // The profile and clean handlers share the last table sent to the worker.
 const shared = {};
