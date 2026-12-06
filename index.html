@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Veri dosyanı tarayıcında dashboard'a dönüştüren araç. Verin cihazından çıkmaz.">
+  <title>Dashboard Stüdyosu</title>
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    try {
+      var t = localStorage.getItem('dashboard-studyo.theme');
+      if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="modulepreload" href="./js/app.js">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <h1>Dashboard Stüdyosu</h1>
+      <p class="privacy"><span aria-hidden="true">🔒</span> Verin bu cihazdan çıkmaz; tüm işlemler tarayıcında yapılır.</p>
+    </div>
+    <div class="tools">
+      <label for="theme-select">Tema</label>
+      <select id="theme-select"></select>
+    </div>
+  </header>
+
+  <div class="stepper-wrap">
+    <nav aria-label="Sihirbaz adımları">
+      <ol class="stepper" id="stepper"></ol>
+    </nav>
+  </div>
+
+  <main id="step-root">
+    <noscript><p>Dashboard Stüdyosu JavaScript gerektirir.</p></noscript>
+  </main>
+
+  <footer class="app-footer">
+    <span>Adım 2 iskeleti · tüm ekranlar yapım aşamasında</span>
+    <span class="lib-status" id="lib-status" role="status">Kütüphaneler yükleniyor…</span>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

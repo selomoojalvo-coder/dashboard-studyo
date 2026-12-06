@@ -1,0 +1,94 @@
+/* Page layout: header, wizard stepper, content area, responsive grid. */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+html,
+body { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+  color: var(--t1);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header band */
+.app-header {
+  background: var(--hdr);
+  color: var(--hdrT);
+  padding: var(--s3) max(var(--s5), env(safe-area-inset-right)) var(--s3) max(var(--s5), env(safe-area-inset-left));
+  padding-top: max(var(--s3), env(safe-area-inset-top));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s5);
+}
+.app-header .brand { flex: 1 1 260px; min-width: 0; }
+.app-header h1 { margin: 0; font-size: var(--fs-lg); font-weight: var(--fw-title); }
+.app-header .privacy {
+  margin: 2px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--hdrM);
+}
+.app-header .tools { display: flex; align-items: center; gap: var(--s2); }
+.app-header .tools label { font-size: var(--fs-xs); color: var(--hdrM); text-transform: uppercase; letter-spacing: .3px; }
+
+/* Wizard stepper */
+.stepper-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 0 max(var(--s5), env(safe-area-inset-right)) 0 max(var(--s5), env(safe-area-inset-left));
+}
+
+/* Main content */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--s4) max(var(--s5), env(safe-area-inset-right)) var(--s8) max(var(--s5), env(safe-area-inset-left));
+}
+
+.app-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--t2);
+  font-size: var(--fs-sm);
+  padding: var(--s3) max(var(--s5), env(safe-area-inset-right)) max(var(--s3), env(safe-area-inset-bottom)) max(var(--s5), env(safe-area-inset-left));
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s5);
+  justify-content: space-between;
+}
+
+/* Grids (used from step 6 on) */
+.grid { display: grid; gap: var(--s3); margin-top: var(--s3); }
+.g2 { grid-template-columns: 1fr 1fr; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+
+@media (max-width: 980px) {
+  .g2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .app-header,
+  .stepper-wrap,
+  main,
+  .app-footer { padding-left: max(var(--s3), env(safe-area-inset-left)); padding-right: max(var(--s3), env(safe-area-inset-right)); }
+  main { padding-top: var(--s3); }
+  .app-header .tools { width: 100%; }
+  .app-header .tools select { flex: 1; }
+}

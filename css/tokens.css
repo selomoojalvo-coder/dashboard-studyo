@@ -1,0 +1,108 @@
+/*
+ * Design tokens: colour themes, typography, spacing, radii.
+ * Light themes come from the pipeline-dashboard-demo reference (CLAUDE.md §6).
+ * All themes share the same variable names; switch with <html data-theme="...">.
+ * --accent is for lines, borders and focus rings; --accentInk is the accent used for
+ * text and filled buttons. They differ only where --accent misses AA on --surface
+ * (graphite: #c75c10 is 4.2:1, so text uses the theme's own #b35210).
+ * tests/tokens.test.js checks text contrast (WCAG AA) for every theme.
+ */
+
+:root {
+  /* Typography */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --fs-xs: 10.5px;   /* filter labels */
+  --fs-sm: 11.5px;   /* hints, chips */
+  --fs-base: 13px;   /* body (desktop) */
+  --fs-input: 16px;  /* form fields: prevents iOS zoom */
+  --fs-md: 15px;     /* card titles */
+  --fs-lg: 19px;     /* page title */
+  --fs-kpi: 20px;    /* KPI value */
+  --fw-title: 600;
+  --fw-strong: 650;
+  --lh: 1.45;
+
+  /* Spacing scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  /* Radii */
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-pill: 999px;
+
+  /* Sizes */
+  --content-max: 1360px;
+  --touch: 44px;     /* minimum touch target */
+  --focus: 3px;      /* focus ring width */
+}
+
+@media (pointer: coarse) {
+  :root {
+    --fs-base: 15px;
+    --fs-sm: 13px;
+    --fs-xs: 12px;
+  }
+}
+
+/* Mavi (light): default */
+:root,
+[data-theme="light"] {
+  --bg: #f4f5f7; --surface: #fff; --raise: #fff; --line: #e3e5e8; --grid: #e9ebee; --axis: #c9ccd1;
+  --t1: #1a1c20; --t2: #565b64; --t3: #8d919a;
+  --th: #f0f1f4; --tot: #f6f7f9; --hdr: #0d366b; --hdrT: #fff; --hdrM: #cde2fb;
+  --title: #1c5cab; --accent: #1c5cab; --accentInk: #1c5cab; --accentT: #fff; --hov: #eef4fc; --track: #f0f1f4;
+  --insBg: #eef4fc; --insBd: #b7d3f6; --up: #006300; --dn: #b42323;
+  --tagBg: #fdeaea; --tagT: #8f1d1d; --tagBd: #f3c1c1; --tipBg: #1a1a19; --tipT: #f0efec;
+  color-scheme: light;
+}
+
+/* Lacivert */
+[data-theme="navy"] {
+  --bg: #f3f4f7; --surface: #fff; --raise: #fff; --line: #dfe3ea; --grid: #e8ebf0; --axis: #c5ccd8;
+  --t1: #14213d; --t2: #4a5568; --t3: #8a94a6;
+  --th: #eef1f6; --tot: #f5f7fa; --hdr: #14213d; --hdrT: #fff; --hdrM: #e2cc93;
+  --title: #1d3766; --accent: #2f5fa7; --accentInk: #2f5fa7; --accentT: #fff; --hov: #eef3fb; --track: #eef1f6;
+  --insBg: #faf5e8; --insBd: #e2cc93; --up: #1e7b3a; --dn: #b42323;
+  --tagBg: #fdeaea; --tagT: #8f1d1d; --tagBd: #f3c1c1; --tipBg: #14213d; --tipT: #fff;
+  color-scheme: light;
+}
+
+/* Grafit */
+[data-theme="graphite"] {
+  --bg: #f2f2f0; --surface: #fff; --raise: #fff; --line: #e2e2df; --grid: #ececea; --axis: #c8c8c4;
+  --t1: #1f2328; --t2: #555b63; --t3: #8b9098;
+  --th: #eeeeec; --tot: #f6f6f4; --hdr: #23282f; --hdrT: #fff; --hdrM: #f2a66a;
+  --title: #b35210; --accent: #c75c10; --accentInk: #b35210; --accentT: #fff; --hov: #fdf1e7; --track: #efefed;
+  --insBg: #fdf3ea; --insBd: #f2c39a; --up: #1e7b3a; --dn: #b42323;
+  --tagBg: #fdeaea; --tagT: #8f1d1d; --tagBd: #f3c1c1; --tipBg: #23282f; --tipT: #fff;
+  color-scheme: light;
+}
+
+/* Petrol */
+[data-theme="petrol"] {
+  --bg: #f5f2ec; --surface: #fffdf9; --raise: #fffdf9; --line: #e6e0d4; --grid: #eee9df; --axis: #cfc6b5;
+  --t1: #1d2b2f; --t2: #55625f; --t3: #8e9693;
+  --th: #f0ebe1; --tot: #f6f2ea; --hdr: #0d4e5d; --hdrT: #fff; --hdrM: #e9d8b4;
+  --title: #00748c; --accent: #00748c; --accentInk: #00748c; --accentT: #fff; --hov: #e8f4f6; --track: #efe9de;
+  --insBg: #eef6f7; --insBd: #a9d3dc; --up: #2e7d32; --dn: #b03a2e;
+  --tagBg: #fbeae6; --tagT: #8a2b20; --tagBd: #efc2b8; --tipBg: #0d4e5d; --tipT: #fff;
+  color-scheme: light;
+}
+
+/* Koyu (dark): added for the studio, AA contrast on --bg and --surface */
+[data-theme="dark"] {
+  --bg: #0f1216; --surface: #171b21; --raise: #1e232b; --line: #2b323c; --grid: #242a33; --axis: #44505e;
+  --t1: #e8eaed; --t2: #b3bac4; --t3: #8a929d;
+  --th: #1e232b; --tot: #1b2027; --hdr: #0b1a2e; --hdrT: #fff; --hdrM: #a9c7ee;
+  --title: #8ab8ff; --accent: #6ea8ff; --accentInk: #6ea8ff; --accentT: #0b1a2e; --hov: #1c2a3d; --track: #252b34;
+  --insBg: #132235; --insBd: #2f5583; --up: #5cc98f; --dn: #ff8a80;
+  --tagBg: #3a1d1d; --tagT: #ffc9c4; --tagBd: #6b2f2f; --tipBg: #000; --tipT: #f0efec;
+  color-scheme: dark;
+}

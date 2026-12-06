@@ -1,0 +1,207 @@
+{
+  "note": "Sentetik veri. tools/generate-sample.mjs ile üretildi; elle düzenlemeyin.",
+  "seed": 20261206,
+  "period": {
+    "from": "2025-06-01",
+    "to": "2026-11-30",
+    "months": 18
+  },
+  "rows": {
+    "base": 5000,
+    "dirtyData": 5041,
+    "clean": 5000,
+    "dirtyRowNumbering": "Başlıktan sonraki ilk satır = 1. XLSX ilk sayfada bu numaraya 3 eklenir (2 rapor başlığı + başlık satırı)."
+  },
+  "columns": {
+    "dirty": [
+      "Tarih",
+      "Bölge",
+      "İl",
+      "Satış Temsilcisi",
+      "Ürün Grubu",
+      "Kanal",
+      "Açıklama",
+      "Adet",
+      "Birim Fiyat",
+      "Ciro (TL)",
+      "Hedef (TL)",
+      "Gerçekleşme %",
+      "İndirim %",
+      "Müşteri No",
+      "Fırsat Aşaması"
+    ],
+    "clean": [
+      "Tarih",
+      "Bölge",
+      "İl",
+      "Satış Temsilcisi",
+      "Ürün Grubu",
+      "Kanal",
+      "Adet",
+      "Birim Fiyat",
+      "Ciro (TL)",
+      "Hedef (TL)",
+      "Gerçekleşme %",
+      "İndirim %",
+      "Müşteri No",
+      "Fırsat Aşaması"
+    ]
+  },
+  "issues": {
+    "numberFormat": "TR (1.234,50); ayraç \";\"",
+    "dateFormats": {
+      "dd.mm.yyyy": 2613,
+      "dd/mm/yyyy": 754,
+      "yyyy-mm-dd": 733,
+      "d Ay yyyy": 728
+    },
+    "missingCells": {
+      "total": 2079,
+      "ratio": 0.0297,
+      "byColumn": {
+        "Tarih": 172,
+        "Bölge": 133,
+        "İl": 168,
+        "Satış Temsilcisi": 156,
+        "Ürün Grubu": 169,
+        "Kanal": 128,
+        "Adet": 139,
+        "Birim Fiyat": 146,
+        "Ciro (TL)": 147,
+        "Hedef (TL)": 147,
+        "Gerçekleşme %": 136,
+        "İndirim %": 151,
+        "Müşteri No": 140,
+        "Fırsat Aşaması": 147
+      }
+    },
+    "duplicateRows": [
+      105,
+      122,
+      351,
+      387,
+      449,
+      481,
+      617,
+      671,
+      719,
+      751,
+      754,
+      775,
+      1235,
+      1278,
+      1485,
+      1858,
+      2023,
+      2041,
+      2434,
+      2545,
+      3058,
+      3097,
+      3255,
+      3271,
+      3307,
+      3574,
+      3676,
+      3736,
+      3829,
+      3878,
+      3908,
+      3975,
+      4173,
+      4712,
+      4751,
+      4773,
+      5014,
+      5039,
+      5040,
+      5041
+    ],
+    "blankRow": 1895,
+    "cityVariants": {
+      "Istanbul": 128,
+      "IZMIR": 38,
+      "İstanbul": 526,
+      "İzmir": 385,
+      "ISTANBUL": 142,
+      "istanbul": 157,
+      "izmir": 60
+    },
+    "whitespaceCells": 579,
+    "outliers": [
+      {
+        "dirtyRow": 176,
+        "cleanRow": 174,
+        "column": "Adet",
+        "from": 18,
+        "to": 900
+      },
+      {
+        "dirtyRow": 1069,
+        "cleanRow": 1057,
+        "column": "Adet",
+        "from": 1,
+        "to": 900
+      },
+      {
+        "dirtyRow": 2213,
+        "cleanRow": 2194,
+        "column": "Adet",
+        "from": 35,
+        "to": 1400
+      },
+      {
+        "dirtyRow": 2266,
+        "cleanRow": 2247,
+        "column": "Birim Fiyat",
+        "from": 25745.5,
+        "to": 2059640
+      },
+      {
+        "dirtyRow": 2688,
+        "cleanRow": 2667,
+        "column": "Birim Fiyat",
+        "from": 11986.5,
+        "to": 958920
+      },
+      {
+        "dirtyRow": 2876,
+        "cleanRow": 2855,
+        "column": "Adet",
+        "from": 8,
+        "to": 900
+      },
+      {
+        "dirtyRow": 3246,
+        "cleanRow": 3223,
+        "column": "Adet",
+        "from": 3,
+        "to": 900
+      },
+      {
+        "dirtyRow": 3283,
+        "cleanRow": 3258,
+        "column": "Adet",
+        "from": 5,
+        "to": 900
+      },
+      {
+        "dirtyRow": 3614,
+        "cleanRow": 3587,
+        "column": "Birim Fiyat",
+        "from": 40353.9,
+        "to": 3228312
+      },
+      {
+        "dirtyRow": 4738,
+        "cleanRow": 4703,
+        "column": "Birim Fiyat",
+        "from": 21318,
+        "to": 1705440
+      }
+    ],
+    "emptyColumn": "Açıklama",
+    "customerIdsWithLeadingZero": 3622
+  },
+  "cleanFile": "ISO tarih, nokta ondalık, ayraç \",\", UTF-8 BOM. Mükerrer ve boş satır, boş kolon kaldırıldı; yazım ve boşluklar düzeltildi. Aykırı değerler bilerek bırakıldı (silinmez, işaretlenir). Boş hücreler boş kaldı (uydurulmaz)."
+}

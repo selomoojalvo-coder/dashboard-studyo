@@ -43,10 +43,12 @@ Görsel dil: sade, kurumsal, kart tabanlı, yüksek kontrastlı.
 
   | Kütüphane | Sürüm | CDN adresi | Kontrol tarihi |
   |-----------|-------|------------|----------------|
-  | ECharts | _Adım 2'de doldurulacak_ | | |
-  | PapaParse | _Adım 2'de doldurulacak_ | | |
-  | SheetJS | _Adım 2'de doldurulacak_ | | |
-  | SortableJS | _Adım 2'de doldurulacak_ | | |
+  | ECharts | 6.1.0 | https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.esm.min.js | 2026-12-06 |
+  | PapaParse | 5.7.1 | https://cdn.jsdelivr.net/npm/papaparse@5.7.1/+esm | 2026-12-06 |
+  | SheetJS | 0.20.3 | https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs | 2026-12-06 |
+  | SortableJS | 1.15.7 | https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/modular/sortable.esm.js | 2026-12-06 |
+
+  Adresler tek kaynak olarak `js/core/cdn.js` içinde durur; `tests/cdn.test.js` bu tabloyla eşleştiğini kontrol eder. PapaParse'ın resmi paketi ES modülü içermediği için jsDelivr'in aynı sürümden ürettiği `+esm` derlemesi kullanılır.
 
 - **Tüm işleme tarayıcıda yapılır.** Veri hiçbir sunucuya, API'ye veya analitik servisine gitmez. Analitik ve takip betiği eklenmez. Arayüzde bunu söyleyen kısa bir not bulunur: "Verileriniz cihazınızdan çıkmaz; tüm işlemler tarayıcınızda yapılır."
 - **Ağır işler Web Worker'da çalışır:** ayrıştırma, profil, temizlik ve analiz. Arayüz donmaz, ilerleme çubuğu görünür. Ana iş parçacığı yalnızca `worker-client.js` üzerinden mesajlaşır. Mesajlarda `{ id, type, payload }` ve ilerleme için `{ id, progress }` biçimi kullanılır.

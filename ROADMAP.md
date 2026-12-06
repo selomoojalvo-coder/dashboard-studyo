@@ -14,21 +14,31 @@ Gösterim: `[x]` bitti, `[ ]` yapılacak. Bir adım, tüm "bitti sayılma kriter
 
 ---
 
-## [ ] Adım 2 — İskelet, sentetik örnek veri, GitHub deposu ve canlı link
-- [ ] CLAUDE.md'deki klasör yapısı (boş modüller ve kısa açıklamalarıyla)
-- [ ] `index.html`: sihirbazın 5 adımını gösteren boş kabuk, "veriniz cihazınızdan çıkmaz" notu
-- [ ] `css/tokens.css`: 4 açık tema + koyu tema; `layout.css`, `components.css` temel stiller
-- [ ] `js/core/store.js` (abone ol / yayınla, ayrı alanlar), `router.js` (sihirbaz adımları), `worker-client.js` + `workers/analysis.worker.js` ile ping/pong
-- [ ] CDN kütüphanelerinin güncel kararlı sürümleri kontrol edilir, sabitlenir ve CLAUDE.md'deki tabloya yazılır
-- [ ] `package.json` (yalnızca `"type": "module"` ve test betiği), `.gitignore` (`data-private/`, `reference/`)
-- [ ] `tools/` içinde sentetik veri üretici; `sample-data/` içinde en az 3 sentetik dosya (TR biçimli CSV, EN biçimli CSV, XLSX)
-- [ ] Depo herkese açık yapılır (Selomo) ve GitHub Pages `main` / kök klasörden açılır
+## [x] Adım 2 — İskelet, sentetik örnek veri, GitHub deposu ve canlı link
+- [x] CLAUDE.md'deki klasör yapısı (boş modüller ve kısa açıklamalarıyla)
+- [x] `index.html`: sihirbazın 5 adımını gösteren boş kabuk, "veriniz cihazınızdan çıkmaz" notu
+- [x] `css/tokens.css`: 4 açık tema + koyu tema; `layout.css`, `components.css` temel stiller
+- [x] `js/core/store.js` (abone ol / yayınla, ayrı alanlar), `router.js` (sihirbaz adımları), `worker-client.js` + `workers/analysis.worker.js` ile ping/pong
+- [x] CDN kütüphanelerinin güncel kararlı sürümleri kontrol edilir, sabitlenir ve CLAUDE.md'deki tabloya yazılır
+- [x] `package.json` (yalnızca `"type": "module"`, `test` ve `serve` betikleri), `.gitignore` (`data-private/`, `reference/`)
+- [x] `tools/` içinde sentetik veri üretici; `sample-data/` içinde en az 3 sentetik dosya (TR biçimli CSV, EN biçimli CSV, XLSX)
+- [x] Depo herkese açık yapılır (Selomo) ve GitHub Pages `main` / kök klasörden açılır
 
 **Bitti sayılma kriterleri:**
 - Canlı link `https://KULLANICI.github.io/dashboard-studyo/` açılır. Konsolda hata yoktur ve tüm yollar görelidir.
 - Tema değiştirici 5 temayı değiştirir ve seçim kalıcıdır.
 - Store ve worker ping/pong için en az birer test vardır ve `node --test` geçer.
 - `sample-data/` yalnızca üreticiyle oluşturulmuş sentetik veri içerir.
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Sürümler (2026-12-06): ECharts 6.1.0, PapaParse 5.7.1 (jsDelivr `+esm`), SheetJS 0.20.3 (`cdn.sheetjs.com`), SortableJS 1.15.7. Tek kaynak `js/core/cdn.js`; açılışta her biri konsolda doğrulanır, alt bilgide "Kütüphaneler: 4/4 yüklendi" görünür.
+- Örnek veri: `satis_ornek.csv` (TR biçimli, kirli, 5.041 satır), `satis_ornek_temiz.csv` (EN biçimli temiz karşılık), `satis_ornek.xlsx` (2 sayfa, 2 satır rapor başlığı), `satis_ornek_kirlilik.json` (eklenen sorunların listesi; Adım 3–5 testleri için). Üretici bağımlılıksızdır (XLSX kendi küçük ZIP yazıcısıyla yazılır).
+- Sihirbaz: tamamlanmamış adıma atlanamaz; adresler `#/yukle`, `#/analiz` … Yer tutucu ekranlarda "Bu adımı tamamlandı say (iskelet denemesi)" kutusu var; gerçek adımlar geldikçe kaldırılacak.
+- Kontrast: `tests/tokens.test.js` 5 temada metin çiftlerini AA'ya göre denetler. Grafit temasında `--accent` (#c75c10) beyaz üzerinde 4,2:1 kaldığı için metin ve dolu düğmelerde `--accentInk` (temanın kendi #b35210 rengi) kullanılır; `--accent` çizgi, kenar ve odak halkasında kalır.
+- `--t3` (soluk metin) demodaki gibi AA altında; yalnızca süs amaçlı kullanılmalı, okunması gereken metinde kullanılmamalı.
+- `.nojekyll` kökte; `tests/paths.test.js` kök-mutlak yol olmadığını denetler.
 
 ---
 
