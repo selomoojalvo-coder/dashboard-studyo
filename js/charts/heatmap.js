@@ -1,8 +1,8 @@
 // Heatmap: fields.x (columns, time or category) × fields.series (rows) with a
 // measure. Sequential scale; a diverging scale when values cross zero or when
 // widget.options.scale === 'diverging'.
-import { describePivot } from './describe.js?v=10.1';
-import { baseOption, axisStyle, categoryLabels, fmtFull, fmtShort, pivotModel, pivotData, tipRow, escapeHtml } from './common.js?v=10.1';
+import { describePivot } from './describe.js?v=11.0';
+import { baseOption, axisStyle, categoryLabels, fmtFull, fmtShort, pivotModel, pivotData, tipRow, escapeHtml } from './common.js?v=11.0';
 
 export const kind = 'echarts';
 export const widthSensitive = true; // cell labels depend on the chart width
@@ -20,8 +20,8 @@ export function cellLabelsFit({ columns, rows, width, narrow = false }) {
 export function prepare(tbl, widget) {
   const model = pivotModel(tbl, widget, { seriesTopN: widget.seriesTopN ?? 15 });
   const all = model.pivot.series.flatMap((s) => s.values).filter(Number.isFinite);
-  model.min = all.length ? Math.min(...all) : 0;
-  model.max = all.length ? Math.max(...all) : 0;
+  model.min = all.length ? all.reduce((a, b) => (b < a ? b : a), Infinity) : 0;
+  model.max = all.length ? all.reduce((a, b) => (b > a ? b : a), -Infinity) : 0;
   model.diverging = widget.options?.scale === 'diverging' || (model.min < 0 && model.max > 0);
   return model;
 }

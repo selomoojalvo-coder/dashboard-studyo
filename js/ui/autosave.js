@@ -3,10 +3,10 @@
 // widgets, calculated columns, cleaning rules, type choices, palette, theme,
 // filters) is saved ~0,8 s after a change and when the page is hidden;
 // never any data row.
-import { createSavedStore, newId } from '../io/saved.js?v=10.1';
-import { buildConfig } from '../io/config.js?v=10.1';
-import { dataKeyOf } from '../templates/mapper.js?v=10.1';
-import { templateById } from '../templates/definitions.js?v=10.1';
+import { createSavedStore, newId } from '../io/saved.js?v=11.0';
+import { buildConfig } from '../io/config.js?v=11.0';
+import { dataKeyOf } from '../templates/mapper.js?v=11.0';
+import { templateById } from '../templates/definitions.js?v=11.0';
 
 const DELAY = 800;
 export const saved = createSavedStore();

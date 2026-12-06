@@ -10,27 +10,26 @@
 // (CSV, PNG, "Tablo olarak göster"), a text summary for screen readers, an
 // empty state, resizing with its container, tap-to-open tooltips.
 
-import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=10.1';
-import { aggregationLabel } from './aggregate.js?v=10.1';
-import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=10.1';
-import { valuesToCSV } from '../io/exporter.js?v=10.1';
-import { lowerTR, slugTR } from '../locale/text.js?v=10.1';
-import { formatValue } from '../locale/numbers.js?v=10.1';
-import { el } from '../ui/dom.js?v=10.1';
+import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=11.0';
+import { aggregationLabel } from './aggregate.js?v=11.0';
+import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=11.0';
+import { valuesToCSV } from '../io/exporter.js?v=11.0';
+import { lowerTR, slugTR } from '../locale/text.js?v=11.0';
+import { formatValue } from '../locale/numbers.js?v=11.0';
+import { el } from '../ui/dom.js?v=11.0';
+import { downloadBlob } from '../ui/download.js?v=11.0';
 
 let menuSeq = 0;
+
+// Large tables: each widget aggregates in its own task so that the page stays
+// responsive (taps, scrolling, the progress text) while a dashboard of ten
+// widgets is drawn. Small tables draw at once, as before.
+const YIELD_ROWS = 20000;
+const yieldToMain = () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
 
 // File name helper lives in locale/text.js; re-exported for older callers.
 export { slugTR };
 
-function download(name, blob) {
-  const url = URL.createObjectURL(blob);
-  const a = el('a', { href: url, download: name });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
 
 function hintText(widget, tbl) {
   if (widget.hint) return widget.hint;
@@ -127,14 +126,14 @@ export function createWidget(container, widget, table, opts = {}) {
     openMenu(false);
     if (!lastData) return;
     const rows = [lastData.header, ...lastData.rows];
-    download(`${slugTR(w.title ?? w.id)}.csv`, new Blob([valuesToCSV(rows)], { type: 'text/csv;charset=utf-8' }));
+    downloadBlob(`${slugTR(w.title ?? w.id)}.csv`, new Blob([valuesToCSV(rows)], { type: 'text/csv;charset=utf-8' }));
   });
   pngBtn.addEventListener('click', () => {
     openMenu(false);
     if (!chart) return;
     const bg = getComputedStyle(card).backgroundColor;
     const url = chart.getDataURL({ type: 'png', pixelRatio: 2, backgroundColor: bg });
-    fetch(url).then((r) => r.blob()).then((b) => download(`${slugTR(w.title ?? w.id)}.png`, b));
+    fetch(url).then((r) => r.blob()).then((b) => downloadBlob(`${slugTR(w.title ?? w.id)}.png`, b));
   });
   tableBtn.addEventListener('click', () => {
     openMenu(false);
@@ -188,10 +187,16 @@ export function createWidget(container, widget, table, opts = {}) {
     }
   }
 
+  let drawSeq = 0;
   async function draw() {
+    const seq = ++drawSeq;
     titleEl.textContent = w.title ?? '';
     hintEl.textContent = hintText(w, tbl);
     setSize();
+    if ((tbl?.rows?.length ?? 0) >= YIELD_ROWS) {
+      await yieldToMain();
+      if (seq !== drawSeq) return; // a newer draw replaced this one
+    }
     try {
       model = type.module.prepare(tbl, w);
     } catch (err) {

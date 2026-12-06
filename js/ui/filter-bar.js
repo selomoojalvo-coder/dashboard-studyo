@@ -2,13 +2,13 @@
 // dimension filters with search, "Tümü / Hiçbiri" and check boxes, and the
 // active filter chips (one tap removes a chip). State lives in
 // store.dashboard.filters; this module only draws it and reports changes.
-import { el } from './dom.js?v=10.1';
+import { el } from './dom.js?v=11.0';
 import {
   DATE_PRESETS, MAX_DIM_FILTERS, presetRange, setDatePreset, setDimValues, addDim, removeDim,
   activeChips, removeChip, clearAll, dimOptions,
-} from '../templates/filters.js?v=10.1';
-import { formatCount } from '../locale/numbers.js?v=10.1';
-import { foldTR } from '../locale/text.js?v=10.1';
+} from '../templates/filters.js?v=11.0';
+import { formatCount } from '../locale/numbers.js?v=11.0';
+import { foldTR } from '../locale/text.js?v=11.0';
 
 let seq = 0;
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -128,6 +128,12 @@ export function createFilterBar({ onChange }) {
     details.addEventListener('toggle', () => {
       if (details.open) {
         open.add(col);
+        // Keep the panel on screen: on a phone a filter at the right edge
+        // would push its 300 px panel past the viewport.
+        const panel = details.querySelector('.fpanel');
+        panel.style.left = '';
+        const room = document.documentElement.clientWidth - 8 - panel.getBoundingClientRect().right;
+        if (room < 0) panel.style.left = `${Math.round(room)}px`;
         // One list open at a time.
         for (const d of root.querySelectorAll('details.fdrop[open]')) if (d !== details) d.open = false;
       } else open.delete(col);

@@ -1,9 +1,9 @@
 // Treemap: area by value; fields.x is the first level, fields.series the
 // optional second level. Up to 12 first-level groups, the rest in "Diğer".
-import { pivot } from './aggregate.js?v=10.1';
-import { describeShares } from './describe.js?v=10.1';
-import { baseOption, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=10.1';
-import { formatValue } from '../locale/numbers.js?v=10.1';
+import { pivot } from './aggregate.js?v=11.0';
+import { describeShares } from './describe.js?v=11.0';
+import { baseOption, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=11.0';
+import { formatValue } from '../locale/numbers.js?v=11.0';
 
 export const kind = 'echarts';
 const TOP = 12;

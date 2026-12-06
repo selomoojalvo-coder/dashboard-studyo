@@ -381,3 +381,63 @@ test('heatmap: cell values are written only when they fit in the cells', async (
   assert.equal(cellLabelsFit({ columns: 12, rows: 15, width: 2000 }), false, 'too many cells');
   assert.equal(cellLabelsFit({ columns: 4, rows: 2, width: 0 }), false, 'unknown width');
 });
+
+// ---------- Step 11: data that is not sales ----------
+
+test('isAdditive: readings, scores and "(1-5)" scales are averaged; quantities are summed', async () => {
+  const { isAdditive } = await import('../js/templates/mapper.js');
+  const f = (name, type = 'decimal') => ({ name, type });
+  for (const n of ['Sıcaklık (°C)', 'Nem', 'CO2 (ppm)', 'Memnuniyet', 'Yönetici Desteği (1-5)', 'Tavsiye Puanı (0-10)', 'Kıdem (yıl)', 'Birim Fiyat']) assert.equal(isAdditive(f(n)), false, n);
+  for (const n of ['Enerji (kWh)', 'Ciro (TL)', 'Adet', 'Tutar', 'Temsilci Sayısı']) assert.equal(isAdditive(f(n)), true, n);
+  assert.equal(isAdditive(f('Oran', 'percent')), false);
+});
+
+test('instantiate: a survey (nothing to sum) shows averages; shares count records', () => {
+  const t = tbl(
+    [C('Departman', 'category', 'dimension'), C('Şehir', 'category', 'dimension'), C('Memnuniyet (1-5)', 'integer', 'measure'), C('Kıdem (yıl)', 'decimal', 'measure')],
+    Array.from({ length: 80 }, (_, i) => [['Satış', 'Finans', 'Operasyon', 'Pazarlama'][i % 4], ['İstanbul', 'Ankara', 'İzmir'][i % 3], 1 + (i % 5), (i % 17) + 0.5]),
+  );
+  const m = mappingOf(t);
+  assert.equal(m.slots.measure, 'Memnuniyet (1-5)', 'first measure column when none can be summed');
+  assert.deepEqual(m.values.nonAdditive, ['Memnuniyet (1-5)', 'Kıdem (yıl)']);
+  const ws = instantiate(templateById('category'), m);
+  const kpis = ws.filter((w) => w.type === 'kpi');
+  assert.deepEqual(kpis.map((w) => [w.title, w.aggregation]), [['Ortalama Memnuniyet (1-5)', 'avg'], ['Departman sayısı', 'distinct'], ['Medyan Memnuniyet (1-5)', 'median']]);
+  for (const w of ws.filter((x) => ['pie', 'donut', 'treemap'].includes(x.type) || x.options?.stack === 'percent')) {
+    assert.equal(w.aggregation, 'count', w.id);
+    assert.equal(w.fields.y, undefined, w.id);
+  }
+  const stacked = ws.find((w) => w.id === 'ca-stack');
+  assert.equal(stacked.aggregation, 'avg');
+  assert.equal(stacked.options?.stack, undefined, 'averages are not stacked');
+  assert.ok(ws.filter((w) => w.fields?.y === 'Memnuniyet (1-5)').every((w) => w.aggregation !== 'sum'));
+});
+
+test('pivot: counting rows with a series column gives one series per value', () => {
+  const t = tbl([C('A', 'category', 'dimension'), C('B', 'category', 'dimension')], [['x', 'p'], ['x', 'q'], ['x', 'q'], ['y', 'p']]);
+  const p = pivot(t, { fields: { x: 'A', series: 'B' }, aggregation: 'count' });
+  const byName = Object.fromEntries(p.series.map((s) => [s.name, s.values]));
+  assert.deepEqual(p.categories.map((c) => c.label), ['x', 'y']);
+  assert.deepEqual(byName, { q: [2, 0], p: [1, 1] });
+});
+
+test('instantiate: a short time span drops yearly / quarterly charts and fills the row', () => {
+  const day = (i) => new Date(Date.UTC(2026, 8, 1) + i * 864e5).toISOString().slice(0, 10);
+  const t = tbl(
+    [C('Tarih', 'date', 'time'), C('Cihaz', 'category', 'dimension'), C('Enerji (kWh)', 'decimal', 'measure')],
+    Array.from({ length: 240 }, (_, i) => [day(i % 60), ['S1', 'S2', 'S3', 'S4'][i % 4], 1 + (i % 7)]),
+  );
+  const m = mappingOf(t);
+  assert.equal(m.values.timeSpanDays, 59);
+  const ws = instantiate(templateById('trend'), m);
+  const ids = ws.map((w) => w.id);
+  assert.ok(!ids.includes('tr-yoy') && !ids.includes('tr-quarter'));
+  assert.equal(ws.find((w) => w.id === 'tr-line').grain, 'auto');
+  assert.equal(ws.find((w) => w.id === 'tr-k4').aggregation, 'median');
+  // Sales sample (18 months) keeps every chart.
+  const full = instantiate(templateById('trend'), { ...m, values: { ...m.values, timeSpanDays: 540 } });
+  assert.ok(full.some((w) => w.id === 'tr-yoy') && full.some((w) => w.id === 'tr-quarter'));
+  // A lone half-width chart grows to the full row.
+  const ex = instantiate(templateById('executive'), mappingOf(tbl([C('Grup', 'category', 'dimension'), C('Tutar', 'decimal', 'measure')], Array.from({ length: 30 }, (_, i) => [['a', 'b', 'c', 'd'][i % 4], i]))));
+  assert.equal(ex.find((w) => w.id === 'ex-donut').size, 'full');
+});

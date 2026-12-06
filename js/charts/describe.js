@@ -2,9 +2,9 @@
 // caption. Every sentence states a computed fact (CLAUDE.md §5: no invention).
 // Pure module: no DOM.
 
-import { formatValue, formatSignedPercent, formatCount, formatNumber } from '../locale/numbers.js?v=10.1';
-import { aggregationLabel, correlation } from './aggregate.js?v=10.1';
-import { lowerTR } from '../locale/text.js?v=10.1';
+import { formatValue, formatSignedPercent, formatCount, formatNumber } from '../locale/numbers.js?v=11.0';
+import { aggregationLabel, correlation } from './aggregate.js?v=11.0';
+import { lowerTR } from '../locale/text.js?v=11.0';
 
 const fmt = (v, o) => formatValue(v, { ...o, short: false });
 const cap = (t) => t.charAt(0).toLocaleUpperCase('tr-TR') + t.slice(1);

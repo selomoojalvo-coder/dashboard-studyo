@@ -4,14 +4,14 @@
 // time-series anomalies, a breakdown for rankings and category anomalies, a
 // target for attainment. Pure module: no DOM, no store.
 
-import { columnIndex, isTimeColumn, isCalcColumn } from '../charts/aggregate.js?v=10.1';
-import { filterForDashboard } from '../templates/filters.js?v=10.1';
-import { applyDerived } from '../derive/apply.js?v=10.1';
-import { periodSeries, GRAIN_WORDS, ANALYSIS_GRAINS } from './series.js?v=10.1';
-import { analyzeSummary } from './summary.js?v=10.1';
-import { analyzeTrend } from './trend.js?v=10.1';
-import { analyzeAnomalies, formatOfColumn } from './anomaly.js?v=10.1';
-import { writeInsight } from './narrative.js?v=10.1';
+import { columnIndex, isTimeColumn, isCalcColumn } from '../charts/aggregate.js?v=11.0';
+import { filterForDashboard } from '../templates/filters.js?v=11.0';
+import { applyDerived } from '../derive/apply.js?v=11.0';
+import { periodSeries, GRAIN_WORDS, ANALYSIS_GRAINS } from './series.js?v=11.0';
+import { analyzeSummary } from './summary.js?v=11.0';
+import { analyzeTrend } from './trend.js?v=11.0';
+import { analyzeAnomalies, formatOfColumn } from './anomaly.js?v=11.0';
+import { writeInsight } from './narrative.js?v=11.0';
 
 const NUMERIC = new Set(['integer', 'decimal', 'currency', 'percent']);
 

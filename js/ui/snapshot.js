@@ -2,15 +2,16 @@
 // images, the KPI / table / insight cards as they look now, each widget's
 // data table and the (filtered) data with a CSV link. Holds data, so a
 // warning comes first and the download needs a second tap.
-import { el } from './dom.js?v=10.1';
-import { openSheet } from './sheet.js?v=10.1';
-import { downloadText } from './download.js?v=10.1';
-import { snapshotHTML, SNAPSHOT_ROW_LIMIT } from '../io/snapshot.js?v=10.1';
-import { exportableColumns, tableRows, tableToCSV, exportFileName } from '../io/exporter.js?v=10.1';
-import { activeChips } from '../templates/filters.js?v=10.1';
-import { chartType } from '../charts/registry.js?v=10.1';
-import { formatCount, formatValue } from '../locale/numbers.js?v=10.1';
-import { currentTheme } from './theme.js?v=10.1';
+import { el } from './dom.js?v=11.0';
+import { openSheet } from './sheet.js?v=11.0';
+import { downloadText } from './download.js?v=11.0';
+import { snapshotHTML, SNAPSHOT_ROW_LIMIT } from '../io/snapshot.js?v=11.0';
+import { exportableColumns, tableRows, tableToCSV, exportFileName } from '../io/exporter.js?v=11.0';
+import { activeChips } from '../templates/filters.js?v=11.0';
+import { chartType } from '../charts/registry.js?v=11.0';
+import { formatCount, formatValue } from '../locale/numbers.js?v=11.0';
+import { currentTheme } from './theme.js?v=11.0';
+import { debugLog } from '../core/debug.js?v=11.0';
 
 // The app's stylesheets as text (same origin, so cssRules are readable).
 function appCSS() {
@@ -120,7 +121,7 @@ export function openSnapshotSheet(ctx) {
       const file = exportFileName(ctx.name, { part: 'anlik-goruntu', ext: 'html' });
       downloadText(file, html, 'text/html;charset=utf-8');
       okEl.textContent = `İndirildi: ${file} (${formatCount(Math.round(html.length / 1024))} KB)`;
-      console.info(`[Dashboard Stüdyosu] Anlık görüntü: ${Math.round(html.length / 1024)} KB · ${(performance.now() - t0).toFixed(0)} ms`);
+      debugLog(`Anlık görüntü: ${Math.round(html.length / 1024)} KB · ${(performance.now() - t0).toFixed(0)} ms`);
     } catch (err) {
       errEl.textContent = `Anlık görüntü hazırlanamadı: ${err.message}`;
     } finally {

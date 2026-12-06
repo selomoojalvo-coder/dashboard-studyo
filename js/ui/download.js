@@ -1,5 +1,5 @@
 // Saves a Blob as a file (desktop browsers, iPhone / iPad Safari 13+).
-import { el } from './dom.js?v=10.1';
+import { el } from './dom.js?v=11.0';
 
 export function downloadBlob(name, blob) {
   const url = URL.createObjectURL(blob);

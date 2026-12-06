@@ -10,9 +10,9 @@
 // Values are compared as category keys: the text of the value, "(Boş)" for
 // missing values, Evet/Hayır for booleans (the same keys charts show).
 
-import { timeOf, columnIndex, BLANK_LABEL } from '../charts/aggregate.js?v=10.1';
-import { MONTH_NAMES_TR } from '../locale/dates.js?v=10.1';
-import { compareTR } from '../locale/text.js?v=10.1';
+import { timeOf, columnIndex, BLANK_LABEL } from '../charts/aggregate.js?v=11.0';
+import { MONTH_NAMES_TR } from '../locale/dates.js?v=11.0';
+import { compareTR } from '../locale/text.js?v=11.0';
 
 export const MAX_DIM_FILTERS = 3;
 

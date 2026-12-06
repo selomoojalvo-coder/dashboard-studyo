@@ -5,10 +5,10 @@
 //   widget.options.conditional: [
 //     { column: 'Ciro (TL)', type: 'bar' },
 //     { column: 'Gerçekleşme %', type: 'threshold', below: 80, atLeast: 100 } ]
-import { tableRows, searchRows, sortRows, paginate } from './aggregate.js?v=10.1';
-import { fmtFull, formatFor } from './common.js?v=10.1';
-import { formatCount, formatValue } from '../locale/numbers.js?v=10.1';
-import { el } from '../ui/dom.js?v=10.1';
+import { tableRows, searchRows, sortRows, paginate } from './aggregate.js?v=11.0';
+import { fmtFull, formatFor } from './common.js?v=11.0';
+import { formatCount, formatValue } from '../locale/numbers.js?v=11.0';
+import { el } from '../ui/dom.js?v=11.0';
 
 export const kind = 'html';
 
@@ -24,7 +24,12 @@ export function prepare(tbl, widget) {
   });
   const rules = new Map((widget.options?.conditional ?? []).map((r) => [t.header.indexOf(r.column), r]).filter(([i]) => i >= 0));
   // Data bars scale to the largest absolute value in the column.
-  const maxAbs = new Map([...rules].filter(([, r]) => r.type === 'bar').map(([i]) => [i, Math.max(0, ...t.rows.map((r) => Math.abs(r.cells[i])).filter(Number.isFinite))]));
+  // (A loop, not Math.max(...): a spread of 250 000 values overflows the stack.)
+  const maxAbs = new Map([...rules].filter(([, r]) => r.type === 'bar').map(([i]) => {
+    let m = 0;
+    for (const r of t.rows) { const v = Math.abs(r.cells[i]); if (Number.isFinite(v) && v > m) m = v; }
+    return [i, m];
+  }));
   return { ...t, formats, rules, maxAbs, pageSize: widget.options?.pageSize ?? 10, empty: !t.rows.length };
 }
 

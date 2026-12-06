@@ -234,3 +234,34 @@ test('large file and row warnings warn but never block', () => {
   assert.match(w[0], /Dosya büyük \(50 MB\)/);
   assert.match(w[1], /500\.001/);
 });
+
+// ---------- Step 11: broken and unusual files ----------
+
+test('checkSignature: noise in an .xlsx, binary or Excel data in a .csv are rejected with a clear message', async () => {
+  const { checkSignature, looksBinary } = await import('../js/io/loader.js');
+  const noise = new Uint8Array(3000).map((_, i) => (i * 73 + 11) % 256);
+  assert.equal(looksBinary(noise), true);
+  assert.equal(looksBinary(new TextEncoder().encode('Ad;Şehir\nAli;İzmir\n')), false);
+  assert.equal(looksBinary(new Uint8Array([0xff, 0xfe, 0x41, 0x00, 0x3b, 0x00])), false, 'UTF-16 text has NUL bytes but is text');
+  assert.throws(() => checkSignature('xlsx', noise), /Excel dosyası açılamadı/);
+  assert.throws(() => checkSignature('csv', noise), /ikili \(binary\) veri/);
+  assert.throws(() => checkSignature('csv', new Uint8Array([0x50, 0x4b, 0x03, 0x04, 1, 2])), /Uzantısını \.xlsx yapıp/);
+  checkSignature('xlsx', new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0, 0]));
+  checkSignature('xls', new TextEncoder().encode('<table><tr><td>1</td></tr></table>'));
+});
+
+test('parseFile: empty, header-only, broken JSON give Turkish messages; one column / one row / text only load', async () => {
+  const { parseFile, createRaw } = await import('../js/io/loader.js');
+  const { fakePapa } = await import('./helpers/fake-papa.js');
+  const load = (name, text) => parseFile({ name, bytes: new TextEncoder().encode(text) }, { getPapa: async () => fakePapa });
+  await assert.rejects(parseFile({ name: 'a.csv', bytes: new Uint8Array(0) }), /Dosya boş \(0 bayt\)/);
+  const full = async (name, text) => createRaw(await load(name, text));
+  await assert.rejects(full('a.csv', '   \n\n'), /Dosya boş/);
+  await assert.rejects(full('a.csv', 'Ad;Soyad\n'), /veri satırı yok/);
+  await assert.rejects(load('a.json', '{"a": [1, 2,'), /JSON dosyası okunamadı/);
+  for (const [text, cols, rows] of [['Şehir\nİstanbul\nAnkara\n', 1, 2], ['Tarih;Bölge;Ciro\n01.06.2026;Ege;1.250,50\n', 3, 1], ['Ad;Şehir\nAli;İzmir\nAyşe;Ankara\n', 2, 2]]) {
+    const raw = createRaw(await load('a.csv', text));
+    assert.equal(raw.columns.length, cols);
+    assert.equal(raw.rows.length, rows);
+  }
+});

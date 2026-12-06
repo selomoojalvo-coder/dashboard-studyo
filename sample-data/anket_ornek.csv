@@ -1,0 +1,1201 @@
+﻿Katılımcı No;Şehir;Yaş Grubu;Cinsiyet;Departman;Memnuniyet (1-5);Tavsiye Puanı (0-10);Ücret Memnuniyeti (1-5);Yönetici Desteği (1-5);Uzaktan Çalışma;Kıdem (yıl);Yorum
+K-0001;Ankara;25-34;Kadın;Finans;2;4;1;2;Hayır;16,8;Ekip uyumu güçlü
+K-0002;İstanbul;18-24;Kadın;Satış;3;7;2;3;Hayır;5,5;
+K-0003;İstanbul;35-44;Kadın;Finans;4;7;3;3;Hayır;13,5;Ekip uyumu güçlü
+K-0004;Kayseri;35-44;Erkek;Müşteri Hizmetleri;4;7;3;5;Evet;4,1;Eğitim imkânı az
+K-0005;Bursa;18-24;Erkek;Pazarlama;5;9;4;4;Hayır;15,0;İletişim daha iyi olabilir
+K-0006;Bursa;18-24;Erkek;Satış;4;9;2;3;Hayır;4,8;
+K-0007;Bursa;55+;Kadın;Müşteri Hizmetleri;2;3;2;2;Evet;14,5;Ücretler düşük
+K-0008;Antalya;35-44;Kadın;Müşteri Hizmetleri;3;7;2;4;Hayır;6,1;
+K-0009;Eskişehir;45-54;Erkek;Pazarlama;4;8;5;4;Evet;10,8;Ekip uyumu güçlü
+K-0010;İstanbul;25-34;Erkek;Operasyon;2;4;2;3;Evet;3,1;Esnek çalışma çok iyi
+K-0011;Bursa;18-24;Kadın;İnsan Kaynakları;3;6;2;4;Evet;11,8;Ekip uyumu güçlü
+K-0012;Bursa;45-54;Erkek;Bilgi İşlem;4;9;3;3;Evet;17,1;Ekip uyumu güçlü
+K-0013;İstanbul;35-44;Erkek;Operasyon;2;3;1;2;Evet;17,4;Yönetim ilgili
+K-0014;Bursa;18-24;Erkek;İnsan Kaynakları;;7;4;5;Hayır;3,7;Ücretler düşük
+K-0015;Ankara;45-54;Kadın;İnsan Kaynakları;3;6;2;2;Hayır;0,0;Esnek çalışma çok iyi
+K-0016;İzmir;18-24;Erkek;Müşteri Hizmetleri;3;5;3;3;Hayır;2,2;İletişim daha iyi olabilir
+K-0017;İzmir;35-44;Erkek;Satış;3;7;1;2;Hayır;9,3;İletişim daha iyi olabilir
+K-0018;İzmir;35-44;Kadın;Operasyon;3;5;3;4;Hayır;10,8;İletişim daha iyi olabilir
+K-0019;İstanbul;25-34;Erkek;Operasyon;3;6;1;3;Evet;4,1;
+K-0020;İstanbul;25-34;Kadın;Bilgi İşlem;3;5;2;4;Evet;0,6;Yönetim ilgili
+K-0021;İzmir;25-34;Kadın;İnsan Kaynakları;4;7;3;3;Evet;1,6;Ekip uyumu güçlü
+K-0022;Ankara;35-44;Erkek;Satış;5;9;4;5;Evet;10,0;
+K-0023;İstanbul;45-54;Kadın;Operasyon;2;3;1;3;Hayır;2,0;
+K-0024;Bursa;35-44;Belirtmek istemiyor;Finans;3;7;2;4;Hayır;13,2;Ekip uyumu güçlü
+K-0025;İstanbul;18-24;Kadın;Pazarlama;4;7;4;4;Hayır;12,3;İletişim daha iyi olabilir
+K-0026;Ankara;25-34;Kadın;Bilgi İşlem;4;7;4;3;Evet;9,8;Esnek çalışma çok iyi
+K-0027;İzmir;25-34;Kadın;Finans;5;10;4;4;Evet;0,2;
+K-0028;İzmir;18-24;Belirtmek istemiyor;Müşteri Hizmetleri;3;7;2;2;Hayır;10,3;
+K-0029;Antalya;25-34;Kadın;Finans;3;6;3;2;Hayır;13,2;Esnek çalışma çok iyi
+K-0030;Ankara;35-44;Erkek;Satış;4;7;3;4;Hayır;6,0;
+K-0031;Trabzon;18-24;Erkek;Müşteri Hizmetleri;3;5;1;3;Evet;11,7;Esnek çalışma çok iyi
+K-0032;Ankara;55+;Erkek;Bilgi İşlem;4;7;3;5;Hayır;13,7;
+K-0033;İzmir;35-44;Erkek;Müşteri Hizmetleri;2;3;2;2;Hayır;3,8;
+K-0034;İzmir;25-34;Erkek;Müşteri Hizmetleri;2;3;2;2;Hayır;9,7;
+K-0035;Ankara;45-54;Erkek;Bilgi İşlem;4;7;4;4;Evet;6,5;Ücretler düşük
+K-0036;İstanbul;25-34;Kadın;Bilgi İşlem;4;9;4;4;Hayır;16,5;Ekip uyumu güçlü
+K-0037;Bursa;25-34;Erkek;Finans;3;6;3;4;Hayır;16,6;
+K-0038;Ankara;18-24;Kadın;Müşteri Hizmetleri;3;7;3;3;Evet;8,7;Esnek çalışma çok iyi
+K-0039;Antalya;25-34;Kadın;Müşteri Hizmetleri;2;5;2;3;Evet;4,1;Eğitim imkânı az
+K-0040;Ankara;35-44;Erkek;Satış;3;5;3;2;Hayır;6,3;Yönetim ilgili
+K-0041;İzmir;35-44;Erkek;Bilgi İşlem;4;8;4;5;Hayır;1,4;
+K-0042;İstanbul;35-44;Kadın;Satış;3;7;2;2;Evet;16,3;Esnek çalışma çok iyi
+K-0043;Eskişehir;35-44;Kadın;Satış;3;5;3;3;Evet;5,2;Esnek çalışma çok iyi
+K-0044;İstanbul;25-34;Erkek;Pazarlama;4;8;3;5;Hayır;7,0;
+K-0045;İstanbul;35-44;Erkek;Müşteri Hizmetleri;2;3;2;2;Hayır;7,4;İletişim daha iyi olabilir
+K-0046;Ankara;35-44;Belirtmek istemiyor;İnsan Kaynakları;3;7;3;3;Hayır;0,1;
+K-0047;Bursa;25-34;Belirtmek istemiyor;Müşteri Hizmetleri;3;7;3;3;Evet;3,1;Yönetim ilgili
+K-0048;Ankara;35-44;Erkek;Satış;4;9;3;3;Hayır;1,8;
+K-0049;İstanbul;25-34;Erkek;Bilgi İşlem;5;10;5;5;Evet;9,7;
+K-0050;İzmir;25-34;Erkek;Satış;;8;3;3;Hayır;17,5;Esnek çalışma çok iyi
+K-0051;İstanbul;25-34;Belirtmek istemiyor;Finans;3;5;2;3;Hayır;9,2;Yönetim ilgili
+K-0052;İstanbul;25-34;Erkek;Operasyon;2;4;1;1;Hayır;11,4;İletişim daha iyi olabilir
+K-0053;Eskişehir;35-44;Erkek;Pazarlama;5;10;5;4;Evet;6,9;İletişim daha iyi olabilir
+K-0054;Bursa;25-34;Erkek;Finans;4;7;3;4;Hayır;5,7;Ekip uyumu güçlü
+K-0055;İzmir;25-34;Erkek;Pazarlama;4;9;3;5;Evet;13,1;Yönetim ilgili
+K-0056;İstanbul;35-44;Erkek;Pazarlama;3;7;2;4;Hayır;0,8;Esnek çalışma çok iyi
+K-0057;İstanbul;35-44;Erkek;Finans;3;5;3;4;Evet;16,6;
+K-0058;İstanbul;35-44;Erkek;Satış;3;6;3;2;Hayır;5,9;İletişim daha iyi olabilir
+K-0059;Bursa;55+;Erkek;Müşteri Hizmetleri;2;3;1;3;Hayır;12,6;
+K-0060;İstanbul;35-44;Erkek;İnsan Kaynakları;4;7;4;4;Evet;9,4;
+K-0061;İstanbul;18-24;Erkek;İnsan Kaynakları;4;8;3;5;Hayır;12,1;İletişim daha iyi olabilir
+K-0062;İstanbul;55+;Erkek;Satış;4;7;2;3;Hayır;1,7;
+K-0063;İstanbul;35-44;Erkek;Finans;2;5;2;3;Hayır;3,8;Ekip uyumu güçlü
+K-0064;İzmir;25-34;Erkek;Finans;4;8;4;4;Evet;5,2;
+K-0065;İstanbul;18-24;Kadın;Operasyon;2;3;1;2;Hayır;16,5;Ekip uyumu güçlü
+K-0066;İstanbul;25-34;Erkek;Müşteri Hizmetleri;2;5;2;3;Hayır;2,9;Eğitim imkânı az
+K-0067;Kayseri;25-34;Kadın;İnsan Kaynakları;4;9;5;4;Evet;12,3;Ekip uyumu güçlü
+K-0068;İstanbul;25-34;Kadın;Müşteri Hizmetleri;2;5;2;3;Hayır;6,2;Ekip uyumu güçlü
+K-0069;Trabzon;25-34;Erkek;Müşteri Hizmetleri;3;5;2;4;Evet;11,4;Ücretler düşük
+K-0070;İzmir;35-44;Kadın;Bilgi İşlem;4;8;3;3;Hayır;14,0;İletişim daha iyi olabilir
+K-0071;Bursa;35-44;Erkek;Operasyon;2;5;2;3;Hayır;15,7;
+K-0072;Ankara;25-34;Erkek;Bilgi İşlem;3;6;3;3;Hayır;10,0;Esnek çalışma çok iyi
+K-0073;İstanbul;45-54;Kadın;Finans;3;5;3;3;Hayır;9,1;İletişim daha iyi olabilir
+K-0074;İzmir;35-44;Kadın;Finans;4;8;3;5;Evet;6,4;
+K-0075;İstanbul;35-44;Erkek;Bilgi İşlem;4;7;4;4;Evet;9,7;
+K-0076;Bursa;45-54;Erkek;Müşteri Hizmetleri;3;6;2;3;Evet;12,3;
+K-0077;İstanbul;35-44;Erkek;Bilgi İşlem;4;7;3;5;Hayır;15,5;
+K-0078;İstanbul;35-44;Erkek;İnsan Kaynakları;4;8;2;4;Evet;7,6;Yönetim ilgili
+K-0079;Ankara;25-34;Erkek;Müşteri Hizmetleri;3;5;3;4;Hayır;12,1;Eğitim imkânı az
+K-0080;İstanbul;25-34;Kadın;Pazarlama;4;8;3;5;Evet;2,6;
+K-0081;Antalya;35-44;Erkek;Operasyon;3;5;3;2;Hayır;8,8;Ekip uyumu güçlü
+K-0082;İstanbul;25-34;Kadın;Finans;2;5;1;3;Hayır;13,3;
+K-0083;Trabzon;25-34;Erkek;İnsan Kaynakları;4;8;4;3;Hayır;3,4;
+K-0084;İzmir;25-34;Erkek;İnsan Kaynakları;3;7;2;2;Evet;16,9;Yönetim ilgili
+K-0085;Ankara;35-44;Erkek;Bilgi İşlem;5;10;4;4;Hayır;1,3;
+K-0086;İstanbul;25-34;Kadın;İnsan Kaynakları;3;5;3;3;Hayır;9,9;
+K-0087;Bursa;25-34;Erkek;Satış;3;6;1;2;Evet;8,8;
+K-0088;İzmir;35-44;Kadın;Pazarlama;4;8;4;5;Hayır;10,7;
+K-0089;İstanbul;45-54;Kadın;İnsan Kaynakları;4;9;3;4;Hayır;14,9;
+K-0090;İzmir;25-34;Erkek;Bilgi İşlem;4;9;5;5;Evet;6,3;Esnek çalışma çok iyi
+K-0091;İstanbul;25-34;Kadın;Operasyon;3;5;1;3;Hayır;9,2;
+K-0092;İstanbul;35-44;Kadın;Finans;3;6;2;3;Hayır;10,4;
+K-0093;İzmir;35-44;Kadın;Pazarlama;5;10;5;5;Evet;10,7;
+K-0094;Ankara;45-54;Erkek;Müşteri Hizmetleri;2;4;2;2;Evet;8,5;Ücretler düşük
+K-0095;Kayseri;18-24;Erkek;Finans;2;5;2;2;Hayır;17,1;
+K-0096;İzmir;35-44;Kadın;Satış;4;7;4;4;Hayır;16,7;
+K-0097;Ankara;25-34;Erkek;Pazarlama;4;9;2;4;Hayır;11,3;
+K-0098;Antalya;25-34;Kadın;Bilgi İşlem;5;10;4;5;Hayır;17,2;
+K-0099;Bursa;35-44;Kadın;İnsan Kaynakları;5;9;3;5;Evet;13,3;
+K-0100;Bursa;35-44;Erkek;Müşteri Hizmetleri;2;3;1;3;Hayır;16,4;Eğitim imkânı az
+K-0101;İstanbul;25-34;Kadın;Operasyon;4;7;3;4;Hayır;13,7;Ekip uyumu güçlü
+K-0102;İstanbul;35-44;Kadın;Bilgi İşlem;5;10;3;5;Hayır;2,1;Ücretler düşük
+K-0103;İstanbul;35-44;Erkek;Satış;3;6;3;3;Hayır;0,9;Esnek çalışma çok iyi
+K-0104;Eskişehir;25-34;Erkek;Operasyon;3;7;2;3;Hayır;2,5;Ekip uyumu güçlü
+K-0105;Bursa;18-24;Kadın;Operasyon;3;5;1;3;Evet;8,7;İletişim daha iyi olabilir
+K-0106;İzmir;25-34;Kadın;Müşteri Hizmetleri;4;8;3;4;Evet;11,3;
+K-0107;Bursa;45-54;Kadın;Satış;3;7;2;2;Hayır;13,7;
+K-0108;İstanbul;55+;Belirtmek istemiyor;Müşteri Hizmetleri;3;6;2;3;Hayır;16,3;İletişim daha iyi olabilir
+K-0109;İstanbul;25-34;Erkek;Finans;4;7;3;5;Hayır;3,4;
+K-0110;Bursa;35-44;Kadın;Bilgi İşlem;4;8;3;5;Evet;16,9;
+K-0111;Antalya;25-34;Kadın;İnsan Kaynakları;3;7;2;3;Hayır;14,9;İletişim daha iyi olabilir
+K-0112;İstanbul;25-34;Kadın;Finans;3;6;2;2;Evet;0,8;
+K-0113;İstanbul;45-54;Erkek;Müşteri Hizmetleri;3;7;2;2;Evet;4,5;İletişim daha iyi olabilir
+K-0114;Ankara;25-34;Kadın;Bilgi İşlem;3;6;3;3;Hayır;0,8;Yönetim ilgili
+K-0115;Bursa;25-34;Kadın;Bilgi İşlem;5;10;4;5;Evet;8,9;Ücretler düşük
+K-0116;İstanbul;25-34;Kadın;İnsan Kaynakları;3;7;2;3;Evet;11,3;Esnek çalışma çok iyi
+K-0117;İstanbul;25-34;Erkek;Operasyon;4;9;3;4;Evet;3,9;Esnek çalışma çok iyi
+K-0118;Ankara;35-44;Kadın;Müşteri Hizmetleri;2;4;2;3;Hayır;11,1;Ücretler düşük
+K-0119;İzmir;25-34;Erkek;Müşteri Hizmetleri;2;4;1;3;Evet;14,4;Eğitim imkânı az
+K-0120;Kayseri;25-34;Kadın;Satış;3;6;2;3;Hayır;2,6;Eğitim imkânı az
+K-0121;İstanbul;18-24;Kadın;Operasyon;2;3;1;2;Hayır;17,9;
+K-0122;Bursa;45-54;Erkek;Pazarlama;3;5;3;2;Evet;11,5;Yönetim ilgili
+K-0123;Antalya;35-44;Kadın;Operasyon;4;8;2;4;Hayır;6,7;Ekip uyumu güçlü
+K-0124;Bursa;25-34;Kadın;Satış;3;6;3;3;Hayır;3,8;
+K-0125;İstanbul;25-34;Belirtmek istemiyor;Finans;3;6;2;2;Hayır;13,7;Ekip uyumu güçlü
+K-0126;Kayseri;35-44;Kadın;Pazarlama;4;7;4;4;Evet;16,9;Ücretler düşük
+K-0127;Ankara;25-34;Erkek;Satış;4;9;4;4;Evet;17,1;Ekip uyumu güçlü
+K-0128;Ankara;35-44;Erkek;İnsan Kaynakları;5;10;4;5;Evet;4,9;
+K-0129;Bursa;25-34;Erkek;Finans;3;5;3;3;Hayır;3,3;
+K-0130;İzmir;25-34;Kadın;İnsan Kaynakları;3;5;3;4;Hayır;10,9;Ekip uyumu güçlü
+K-0131;Kayseri;18-24;Erkek;Satış;3;6;3;4;Evet;1,4;İletişim daha iyi olabilir
+K-0132;İstanbul;35-44;Erkek;İnsan Kaynakları;3;7;3;4;Hayır;13,7;Esnek çalışma çok iyi
+K-0133;İstanbul;55+;Erkek;Satış;3;7;3;2;Hayır;8,6;
+K-0134;Bursa;45-54;Erkek;Satış;3;6;2;3;Hayır;9,3;
+K-0135;İstanbul;18-24;Kadın;İnsan Kaynakları;4;7;4;4;Evet;2,9;Ekip uyumu güçlü
+K-0136;İstanbul;25-34;Kadın;İnsan Kaynakları;4;8;3;4;Hayır;11,1;
+K-0137;Eskişehir;45-54;Erkek;Satış;4;7;4;5;Hayır;8,9;Ekip uyumu güçlü
+K-0138;Ankara;35-44;Kadın;Satış;4;8;3;5;Hayır;9,4;
+K-0139;İstanbul;35-44;Erkek;Finans;5;10;4;5;Evet;14,2;Yönetim ilgili
+K-0140;İzmir;25-34;Kadın;Pazarlama;4;7;3;4;Evet;3,0;İletişim daha iyi olabilir
+K-0141;Antalya;35-44;Kadın;Bilgi İşlem;4;9;5;4;Hayır;13,5;Ekip uyumu güçlü
+K-0142;İzmir;18-24;Kadın;Finans;4;7;3;4;Evet;9,8;Ücretler düşük
+K-0143;Bursa;45-54;Erkek;İnsan Kaynakları;4;8;3;5;Hayır;9,6;
+K-0144;İstanbul;25-34;Kadın;Finans;4;8;3;3;Evet;13,9;Esnek çalışma çok iyi
+K-0145;Ankara;25-34;Erkek;Finans;3;6;2;4;Hayır;4,2;İletişim daha iyi olabilir
+K-0146;İstanbul;25-34;Kadın;İnsan Kaynakları;4;9;4;5;Hayır;0,2;Yönetim ilgili
+K-0147;İstanbul;45-54;Erkek;Müşteri Hizmetleri;2;3;1;2;Hayır;17,3;Ücretler düşük
+K-0148;İstanbul;25-34;Erkek;Müşteri Hizmetleri;2;5;2;1;Hayır;0,9;Ücretler düşük
+K-0149;Ankara;25-34;Erkek;İnsan Kaynakları;4;7;3;5;Evet;10,0;Ücretler düşük
+K-0150;İzmir;25-34;Belirtmek istemiyor;Finans;5;9;4;5;Evet;3,9;
+K-0151;İzmir;45-54;Erkek;Satış;3;6;2;3;Evet;12,6;İletişim daha iyi olabilir
+K-0152;İstanbul;55+;Erkek;Operasyon;3;5;2;3;Hayır;14,5;Eğitim imkânı az
+K-0153;İstanbul;45-54;Erkek;Finans;3;6;3;4;Hayır;3,3;
+K-0154;İstanbul;25-34;Erkek;Pazarlama;4;9;4;4;Evet;3,1;Esnek çalışma çok iyi
+K-0155;İstanbul;25-34;Erkek;Satış;4;8;4;4;Hayır;0,6;İletişim daha iyi olabilir
+K-0156;İzmir;35-44;Erkek;Pazarlama;4;8;4;4;Evet;1,4;
+K-0157;Bursa;35-44;Kadın;Bilgi İşlem;4;7;4;5;Evet;0,9;Eğitim imkânı az
+K-0158;Ankara;35-44;Erkek;Müşteri Hizmetleri;4;8;4;4;Evet;10,8;İletişim daha iyi olabilir
+K-0159;İstanbul;55+;Erkek;Müşteri Hizmetleri;3;5;3;4;Evet;10,8;
+K-0160;Bursa;45-54;Kadın;Finans;4;7;3;4;Hayır;9,4;İletişim daha iyi olabilir
+K-0161;İstanbul;35-44;Kadın;Pazarlama;4;7;4;4;Evet;12,3;
+K-0162;Trabzon;35-44;Erkek;Finans;3;5;3;2;Hayır;1,7;Ekip uyumu güçlü
+K-0163;İstanbul;45-54;Belirtmek istemiyor;Pazarlama;4;8;3;5;Hayır;11,4;Esnek çalışma çok iyi
+K-0164;İstanbul;35-44;Erkek;Satış;4;9;3;5;Hayır;6,7;Ücretler düşük
+K-0165;İstanbul;55+;Kadın;Pazarlama;3;7;3;4;Evet;1,3;İletişim daha iyi olabilir
+K-0166;Bursa;25-34;Erkek;Bilgi İşlem;3;6;3;2;Hayır;15,7;Ücretler düşük
+K-0167;İstanbul;25-34;Erkek;Bilgi İşlem;3;7;3;3;Evet;12,1;
+K-0168;Bursa;35-44;Kadın;İnsan Kaynakları;3;7;2;4;Evet;7,9;Esnek çalışma çok iyi
+K-0169;İzmir;35-44;Kadın;Satış;4;8;2;3;Evet;4,9;Ücretler düşük
+K-0170;Ankara;18-24;Erkek;Pazarlama;5;10;5;4;Evet;13,8;
+K-0171;Ankara;35-44;Kadın;Pazarlama;4;8;2;4;Hayır;14,0;Yönetim ilgili
+K-0172;İstanbul;35-44;Erkek;İnsan Kaynakları;4;7;2;4;Evet;4,1;Esnek çalışma çok iyi
+K-0173;Kayseri;35-44;Kadın;Müşteri Hizmetleri;2;3;3;2;Hayır;9,7;Yönetim ilgili
+K-0174;İstanbul;55+;Kadın;Finans;4;9;5;4;Hayır;2,6;Eğitim imkânı az
+K-0175;İstanbul;35-44;Kadın;Pazarlama;4;9;3;4;Hayır;7,7;
+K-0176;Trabzon;25-34;Kadın;Satış;3;6;2;3;Hayır;13,5;
+K-0177;Ankara;18-24;Erkek;Bilgi İşlem;4;7;4;5;Evet;5,2;
+K-0178;İstanbul;25-34;Erkek;İnsan Kaynakları;5;9;4;5;Evet;6,9;Yönetim ilgili
+K-0179;Bursa;35-44;Erkek;Pazarlama;3;6;2;3;Evet;10,4;Ekip uyumu güçlü
+K-0180;Trabzon;45-54;Belirtmek istemiyor;İnsan Kaynakları;5;9;5;5;Evet;3,9;
+K-0181;İstanbul;45-54;Kadın;Müşteri Hizmetleri;3;7;3;2;Hayır;5,6;
+K-0182;Kayseri;45-54;Erkek;İnsan Kaynakları;;8;4;5;Evet;6,7;Yönetim ilgili
+K-0183;Eskişehir;18-24;Erkek;Müşteri Hizmetleri;3;6;2;2;Hayır;13,9;
+K-0184;İzmir;35-44;Kadın;Pazarlama;4;8;3;4;Evet;13,2;Yönetim ilgili
+K-0185;İstanbul;18-24;Kadın;Satış;3;5;2;3;Evet;0,9;Eğitim imkânı az
+K-0186;Kayseri;18-24;Kadın;Finans;;7;3;4;Evet;5,6;Ekip uyumu güçlü
+K-0187;Ankara;35-44;Kadın;Bilgi İşlem;4;7;3;4;Hayır;14,4;
+K-0188;Ankara;25-34;Kadın;Finans;3;7;2;4;Hayır;6,4;Ekip uyumu güçlü
+K-0189;Ankara;45-54;Erkek;Operasyon;4;8;2;4;Evet;10,0;Esnek çalışma çok iyi
+K-0190;Kayseri;25-34;Erkek;Pazarlama;4;7;3;3;Hayır;6,1;Eğitim imkânı az
+K-0191;İstanbul;18-24;Kadın;Müşteri Hizmetleri;2;5;2;3;Hayır;11,0;Esnek çalışma çok iyi
+K-0192;İstanbul;35-44;Kadın;İnsan Kaynakları;4;9;3;4;Hayır;13,3;İletişim daha iyi olabilir
+K-0193;İzmir;18-24;Kadın;Müşteri Hizmetleri;3;7;1;2;Hayır;12,5;Ücretler düşük
+K-0194;Ankara;25-34;Erkek;Müşteri Hizmetleri;2;5;1;3;Evet;16,8;
+K-0195;Trabzon;18-24;Erkek;Bilgi İşlem;5;10;4;5;Evet;8,2;
+K-0196;İzmir;35-44;Kadın;Satış;3;5;3;3;Evet;3,5;Yönetim ilgili
+K-0197;Trabzon;18-24;Kadın;Satış;4;9;4;3;Evet;10,5;
+K-0198;İstanbul;25-34;Kadın;İnsan Kaynakları;3;6;2;2;Hayır;1,2;Eğitim imkânı az
+K-0199;Kayseri;35-44;Erkek;İnsan Kaynakları;4;9;3;4;Evet;11,4;Esnek çalışma çok iyi
+K-0200;Bursa;18-24;Erkek;Operasyon;2;5;2;3;Hayır;11,4;Yönetim ilgili
+K-0201;İstanbul;25-34;Kadın;Pazarlama;3;6;2;3;Hayır;1,9;İletişim daha iyi olabilir
+K-0202;Trabzon;45-54;Erkek;Operasyon;2;5;1;2;Evet;2,8;Yönetim ilgili
+K-0203;İstanbul;25-34;Erkek;Pazarlama;4;9;3;4;Hayır;0,3;
+K-0204;İzmir;35-44;Kadın;Operasyon;3;7;2;3;Hayır;15,4;Esnek çalışma çok iyi
+K-0205;Bursa;25-34;Kadın;Bilgi İşlem;3;5;2;4;Hayır;10,7;
+K-0206;Kayseri;18-24;Kadın;Bilgi İşlem;3;7;2;3;Hayır;2,6;Ücretler düşük
+K-0207;İzmir;18-24;Kadın;Finans;;9;2;4;Hayır;4,3;
+K-0208;Ankara;25-34;Erkek;Satış;3;5;3;4;Evet;8,9;Yönetim ilgili
+K-0209;İstanbul;45-54;Erkek;Bilgi İşlem;4;7;3;3;Hayır;13,8;
+K-0210;İstanbul;18-24;Erkek;Bilgi İşlem;4;7;2;4;Hayır;7,1;Ücretler düşük
+K-0211;Ankara;25-34;Kadın;Satış;5;9;3;4;Evet;2,6;Ücretler düşük
+K-0212;Bursa;35-44;Erkek;Bilgi İşlem;4;8;4;4;Evet;16,0;Ekip uyumu güçlü
+K-0213;Kayseri;25-34;Erkek;Operasyon;3;7;3;3;Hayır;7,4;Eğitim imkânı az
+K-0214;Bursa;25-34;Kadın;Finans;5;10;4;5;Evet;13,1;
+K-0215;Antalya;25-34;Kadın;Bilgi İşlem;4;7;3;4;Hayır;16,1;Eğitim imkânı az
+K-0216;İzmir;35-44;Erkek;Bilgi İşlem;3;7;3;3;Evet;2,2;Esnek çalışma çok iyi
+K-0217;Bursa;35-44;Kadın;Bilgi İşlem;4;8;4;4;Evet;6,2;Eğitim imkânı az
+K-0218;İstanbul;25-34;Kadın;Finans;3;5;3;4;Evet;16,8;Esnek çalışma çok iyi
+K-0219;İstanbul;25-34;Kadın;Müşteri Hizmetleri;3;6;3;4;Hayır;5,2;Ekip uyumu güçlü
+K-0220;Ankara;25-34;Kadın;Satış;4;8;4;4;Evet;4,9;Esnek çalışma çok iyi
+K-0221;Antalya;35-44;Kadın;İnsan Kaynakları;4;8;3;4;Hayır;6,7;Esnek çalışma çok iyi
+K-0222;Bursa;18-24;Kadın;Müşteri Hizmetleri;2;3;1;2;Hayır;4,3;Yönetim ilgili
+K-0223;İzmir;35-44;Erkek;Pazarlama;4;8;2;4;Hayır;7,6;
+K-0224;Ankara;35-44;Erkek;Pazarlama;3;6;3;3;Evet;6,6;İletişim daha iyi olabilir
+K-0225;İstanbul;25-34;Kadın;Bilgi İşlem;4;7;4;5;Hayır;4,4;Ücretler düşük
+K-0226;İstanbul;18-24;Erkek;Satış;3;6;2;3;Hayır;15,0;Yönetim ilgili
+K-0227;Antalya;25-34;Erkek;Finans;3;5;1;3;Evet;14,9;
+K-0228;İzmir;35-44;Erkek;Bilgi İşlem;4;8;4;4;Hayır;14,1;
+K-0229;İstanbul;25-34;Kadın;Müşteri Hizmetleri;3;5;3;4;Hayır;11,9;Eğitim imkânı az
+K-0230;İstanbul;45-54;Erkek;Finans;3;7;3;4;Hayır;12,5;
+K-0231;İstanbul;25-34;Kadın;Müşteri Hizmetleri;3;6;3;4;Hayır;6,7;Ekip uyumu güçlü
+K-0232;Eskişehir;45-54;Erkek;İnsan Kaynakları;5;9;5;4;Evet;8,4;Ekip uyumu güçlü
+K-0233;Ankara;35-44;Erkek;Bilgi İşlem;4;8;2;4;Evet;6,6;İletişim daha iyi olabilir
+K-0234;İstanbul;25-34;Kadın;Pazarlama;3;5;3;3;Evet;11,1;Eğitim imkânı az
+K-0235;İstanbul;35-44;Erkek;Finans;4;8;4;3;Evet;10,6;
+K-0236;Antalya;18-24;Erkek;Müşteri Hizmetleri;4;8;3;3;Hayır;13,8;
+K-0237;İzmir;25-34;Kadın;Pazarlama;3;5;3;3;Hayır;16,2;
+K-0238;Ankara;25-34;Kadın;Satış;4;8;3;5;Evet;1,0;Eğitim imkânı az
+K-0239;İstanbul;35-44;Erkek;Operasyon;3;7;2;3;Evet;15,3;
+K-0240;İstanbul;55+;Kadın;İnsan Kaynakları;5;10;4;4;Evet;2,3;Ücretler düşük
+K-0241;İzmir;25-34;Kadın;Bilgi İşlem;5;10;4;5;Hayır;2,5;İletişim daha iyi olabilir
+K-0242;Antalya;35-44;Erkek;Finans;3;5;2;3;Evet;7,9;İletişim daha iyi olabilir
+K-0243;İzmir;35-44;Erkek;Müşteri Hizmetleri;3;6;2;3;Evet;4,8;Ücretler düşük
+K-0244;İstanbul;45-54;Kadın;Müşteri Hizmetleri;3;7;2;3;Hayır;1,1;
+K-0245;İstanbul;35-44;Kadın;Müşteri Hizmetleri;2;4;1;2;Hayır;1,4;Eğitim imkânı az
+K-0246;İstanbul;35-44;Erkek;Pazarlama;3;5;2;3;Evet;11,8;Ekip uyumu güçlü
+K-0247;Ankara;55+;Erkek;İnsan Kaynakları;4;9;4;5;Evet;9,9;
+K-0248;Bursa;35-44;Erkek;Müşteri Hizmetleri;4;8;3;4;Evet;14,0;
+K-0249;İzmir;25-34;Erkek;Operasyon;3;6;2;4;Evet;0,8;
+K-0250;Ankara;25-34;Erkek;Operasyon;4;9;4;5;Evet;9,6;Eğitim imkânı az
+K-0251;İstanbul;35-44;Erkek;Müşteri Hizmetleri;3;7;2;3;Evet;13,7;Ekip uyumu güçlü
+K-0252;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;6;2;3;Hayır;14,1;
+K-0253;Trabzon;35-44;Kadın;Pazarlama;4;8;2;3;Evet;18,0;Eğitim imkânı az
+K-0254;İstanbul;45-54;Kadın;Satış;3;5;2;3;Evet;3,4;
+K-0255;Bursa;18-24;Kadın;Müşteri Hizmetleri;2;4;2;3;Hayır;12,8;İletişim daha iyi olabilir
+K-0256;Ankara;35-44;Belirtmek istemiyor;İnsan Kaynakları;3;6;2;4;Hayır;9,7;
+K-0257;İzmir;35-44;Erkek;Pazarlama;3;5;4;3;Hayır;6,2;
+K-0258;Antalya;35-44;Erkek;Finans;4;7;3;5;Evet;2,1;
+K-0259;İstanbul;18-24;Kadın;İnsan Kaynakları;4;7;4;3;Evet;6,0;
+K-0260;İstanbul;25-34;Erkek;Pazarlama;3;5;3;2;Hayır;14,3;İletişim daha iyi olabilir
+K-0261;İstanbul;25-34;Belirtmek istemiyor;Satış;3;6;2;3;Hayır;1,5;
+K-0262;Ankara;35-44;Kadın;Operasyon;2;4;2;3;Hayır;4,6;Yönetim ilgili
+K-0263;İzmir;55+;Erkek;Finans;2;4;1;3;Hayır;16,8;İletişim daha iyi olabilir
+K-0264;İstanbul;35-44;Kadın;Bilgi İşlem;5;9;5;5;Evet;16,5;Ekip uyumu güçlü
+K-0265;Kayseri;25-34;Kadın;Satış;4;7;3;4;Hayır;13,7;
+K-0266;İstanbul;25-34;Erkek;İnsan Kaynakları;4;8;3;3;Hayır;6,0;Eğitim imkânı az
+K-0267;Antalya;35-44;Kadın;İnsan Kaynakları;5;9;3;5;Hayır;10,2;
+K-0268;İstanbul;18-24;Erkek;Müşteri Hizmetleri;3;6;3;2;Hayır;8,4;Esnek çalışma çok iyi
+K-0269;Ankara;25-34;Erkek;Pazarlama;4;9;2;3;Hayır;10,6;Esnek çalışma çok iyi
+K-0270;İstanbul;45-54;Kadın;Müşteri Hizmetleri;4;7;3;5;Evet;2,0;Yönetim ilgili
+K-0271;İstanbul;25-34;Kadın;Pazarlama;3;7;2;3;Hayır;16,8;Ücretler düşük
+K-0272;Bursa;55+;Erkek;Pazarlama;3;6;2;3;Hayır;3,2;Ücretler düşük
+K-0273;İstanbul;55+;Kadın;Müşteri Hizmetleri;4;7;4;5;Evet;3,2;
+K-0274;Antalya;25-34;Erkek;Bilgi İşlem;4;8;3;4;Evet;6,6;Esnek çalışma çok iyi
+K-0275;İstanbul;45-54;Kadın;Pazarlama;4;9;4;3;Hayır;8,2;Esnek çalışma çok iyi
+K-0276;Eskişehir;18-24;Kadın;Pazarlama;3;5;3;2;Hayır;16,8;
+K-0277;Kayseri;35-44;Belirtmek istemiyor;Operasyon;2;4;2;2;Hayır;9,5;Yönetim ilgili
+K-0278;Ankara;55+;Kadın;Pazarlama;3;5;1;3;Hayır;4,1;Eğitim imkânı az
+K-0279;Bursa;35-44;Erkek;Pazarlama;4;8;3;4;Evet;13,7;
+K-0280;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;6;2;4;Evet;12,1;Ekip uyumu güçlü
+K-0281;Bursa;25-34;Erkek;Müşteri Hizmetleri;3;6;2;4;Evet;11,6;Yönetim ilgili
+K-0282;Ankara;18-24;Kadın;Müşteri Hizmetleri;2;3;1;2;Evet;7,4;
+K-0283;İstanbul;25-34;Erkek;Satış;3;7;2;3;Hayır;16,3;
+K-0284;Trabzon;35-44;Erkek;Pazarlama;4;9;4;5;Hayır;5,4;
+K-0285;İzmir;45-54;Kadın;Bilgi İşlem;4;7;4;4;Hayır;15,3;İletişim daha iyi olabilir
+K-0286;İstanbul;35-44;Erkek;Satış;3;5;3;3;Evet;8,0;
+K-0287;İzmir;45-54;Kadın;İnsan Kaynakları;4;9;3;4;Evet;15,1;
+K-0288;İzmir;25-34;Erkek;Müşteri Hizmetleri;2;4;2;2;Evet;2,4;
+K-0289;İstanbul;25-34;Erkek;Bilgi İşlem;3;7;3;3;Hayır;10,3;
+K-0290;Ankara;18-24;Kadın;İnsan Kaynakları;4;8;4;4;Evet;9,3;Yönetim ilgili
+K-0291;Bursa;45-54;Kadın;Operasyon;3;6;1;4;Hayır;4,0;Ücretler düşük
+K-0292;İstanbul;35-44;Erkek;Operasyon;3;5;3;3;Hayır;6,1;
+K-0293;İstanbul;25-34;Erkek;Pazarlama;3;5;3;3;Hayır;10,6;İletişim daha iyi olabilir
+K-0294;Kayseri;25-34;Erkek;Finans;4;9;3;4;Evet;17,9;
+K-0295;Ankara;55+;Kadın;Satış;4;7;4;4;Hayır;5,7;Eğitim imkânı az
+K-0296;Ankara;25-34;Kadın;Müşteri Hizmetleri;3;6;3;2;Evet;11,3;Ekip uyumu güçlü
+K-0297;İzmir;18-24;Erkek;İnsan Kaynakları;3;6;3;4;Hayır;16,6;İletişim daha iyi olabilir
+K-0298;İstanbul;55+;Kadın;Satış;4;7;2;4;Hayır;17,4;
+K-0299;İstanbul;25-34;Kadın;Finans;4;9;2;4;Hayır;2,8;Eğitim imkânı az
+K-0300;Ankara;25-34;Kadın;Satış;4;7;3;5;Evet;10,2;
+K-0301;Bursa;25-34;Erkek;Operasyon;2;5;1;1;Hayır;5,4;İletişim daha iyi olabilir
+K-0302;İstanbul;18-24;Kadın;Operasyon;3;6;3;3;Evet;0,8;Ücretler düşük
+K-0303;İstanbul;35-44;Kadın;İnsan Kaynakları;4;8;3;5;Hayır;7,0;İletişim daha iyi olabilir
+K-0304;İstanbul;25-34;Belirtmek istemiyor;Operasyon;2;3;2;2;Evet;15,4;Esnek çalışma çok iyi
+K-0305;Ankara;25-34;Kadın;Müşteri Hizmetleri;2;4;1;3;Hayır;7,6;
+K-0306;Trabzon;25-34;Erkek;Bilgi İşlem;4;9;2;4;Evet;3,8;
+K-0307;İstanbul;18-24;Belirtmek istemiyor;İnsan Kaynakları;5;10;5;5;Hayır;4,4;Yönetim ilgili
+K-0308;Bursa;35-44;Kadın;Bilgi İşlem;5;10;5;4;Hayır;12,8;
+K-0309;İzmir;25-34;Erkek;Finans;3;7;3;4;Hayır;16,6;Eğitim imkânı az
+K-0310;Bursa;35-44;Kadın;İnsan Kaynakları;4;9;2;4;Evet;1,3;Eğitim imkânı az
+K-0311;Eskişehir;25-34;Erkek;Pazarlama;3;6;2;4;Hayır;7,0;İletişim daha iyi olabilir
+K-0312;Antalya;25-34;Erkek;İnsan Kaynakları;5;10;4;5;Hayır;14,0;Esnek çalışma çok iyi
+K-0313;Ankara;55+;Kadın;Müşteri Hizmetleri;2;3;1;2;Hayır;14,3;Esnek çalışma çok iyi
+K-0314;İzmir;45-54;Erkek;Pazarlama;3;6;1;2;Hayır;9,5;Eğitim imkânı az
+K-0315;İstanbul;55+;Erkek;Operasyon;3;5;3;4;Hayır;12,2;
+K-0316;Bursa;55+;Erkek;Müşteri Hizmetleri;2;5;1;3;Hayır;14,6;Ücretler düşük
+K-0317;Antalya;25-34;Erkek;İnsan Kaynakları;5;9;4;4;Evet;10,7;
+K-0318;İstanbul;35-44;Erkek;Operasyon;3;5;1;2;Hayır;16,7;
+K-0319;İstanbul;35-44;Kadın;Satış;2;3;2;3;Hayır;13,6;
+K-0320;Ankara;25-34;Erkek;Bilgi İşlem;4;9;3;4;Hayır;9,5;
+K-0321;Ankara;35-44;Erkek;Pazarlama;3;7;2;4;Hayır;16,8;Eğitim imkânı az
+K-0322;İzmir;55+;Kadın;İnsan Kaynakları;3;6;3;3;Hayır;6,1;Eğitim imkânı az
+K-0323;Bursa;25-34;Kadın;Operasyon;3;7;3;2;Evet;17,8;Esnek çalışma çok iyi
+K-0324;Kayseri;18-24;Kadın;İnsan Kaynakları;4;7;3;4;Evet;4,2;İletişim daha iyi olabilir
+K-0325;İstanbul;25-34;Kadın;Bilgi İşlem;3;7;3;3;Evet;17,4;
+K-0326;İzmir;55+;Kadın;Pazarlama;3;7;1;3;Hayır;4,0;
+K-0327;İstanbul;25-34;Kadın;Müşteri Hizmetleri;3;5;2;4;Evet;2,3;Ücretler düşük
+K-0328;Bursa;25-34;Kadın;Satış;5;10;4;5;Evet;8,8;
+K-0329;İstanbul;45-54;Kadın;Bilgi İşlem;4;8;4;4;Evet;1,4;Ücretler düşük
+K-0330;Ankara;25-34;Erkek;Finans;4;9;4;5;Evet;3,7;İletişim daha iyi olabilir
+K-0331;İzmir;35-44;Erkek;Finans;5;10;4;5;Evet;12,9;Yönetim ilgili
+K-0332;İstanbul;35-44;Kadın;Müşteri Hizmetleri;2;4;2;2;Evet;2,6;Yönetim ilgili
+K-0333;İstanbul;55+;Erkek;Finans;3;5;1;3;Evet;2,9;Eğitim imkânı az
+K-0334;Antalya;55+;Kadın;İnsan Kaynakları;4;7;4;5;Hayır;6,0;Ekip uyumu güçlü
+K-0335;Ankara;35-44;Kadın;Pazarlama;5;9;4;5;Hayır;17,7;
+K-0336;İzmir;45-54;Erkek;İnsan Kaynakları;5;10;5;5;Evet;6,0;Esnek çalışma çok iyi
+K-0337;İstanbul;25-34;Erkek;Bilgi İşlem;4;9;2;5;Hayır;13,6;
+K-0338;Antalya;35-44;Kadın;Pazarlama;4;7;2;4;Evet;6,2;Ücretler düşük
+K-0339;İstanbul;25-34;Erkek;Bilgi İşlem;3;7;1;2;Hayır;7,1;Yönetim ilgili
+K-0340;Eskişehir;18-24;Belirtmek istemiyor;Pazarlama;4;7;4;5;Hayır;10,3;Esnek çalışma çok iyi
+K-0341;İstanbul;35-44;Kadın;Bilgi İşlem;4;8;3;4;Evet;3,2;İletişim daha iyi olabilir
+K-0342;Kayseri;25-34;Kadın;Bilgi İşlem;4;8;4;4;Evet;1,6;Ücretler düşük
+K-0343;Antalya;35-44;Erkek;Bilgi İşlem;5;10;4;5;Hayır;8,7;Ücretler düşük
+K-0344;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;5;2;4;Hayır;9,2;
+K-0345;İzmir;25-34;Kadın;İnsan Kaynakları;5;10;4;5;Hayır;13,1;Yönetim ilgili
+K-0346;İstanbul;35-44;Erkek;Pazarlama;5;10;3;5;Hayır;4,7;İletişim daha iyi olabilir
+K-0347;İstanbul;25-34;Kadın;Bilgi İşlem;3;6;2;4;Evet;14,9;
+K-0348;Ankara;45-54;Erkek;Satış;4;8;4;5;Hayır;3,1;Yönetim ilgili
+K-0349;Ankara;35-44;Kadın;Finans;3;7;1;3;Hayır;10,3;
+K-0350;Trabzon;25-34;Erkek;Bilgi İşlem;4;9;3;4;Hayır;1,7;Yönetim ilgili
+K-0351;Bursa;25-34;Erkek;Pazarlama;3;6;3;3;Evet;8,3;İletişim daha iyi olabilir
+K-0352;Ankara;45-54;Erkek;Satış;3;6;2;2;Hayır;8,7;
+K-0353;İstanbul;35-44;Erkek;Finans;4;8;3;4;Hayır;5,0;İletişim daha iyi olabilir
+K-0354;İstanbul;35-44;Kadın;Pazarlama;3;7;2;3;Hayır;7,8;Ücretler düşük
+K-0355;İzmir;18-24;Erkek;Finans;3;7;2;3;Hayır;8,9;İletişim daha iyi olabilir
+K-0356;İstanbul;45-54;Kadın;Satış;4;8;3;4;Evet;5,6;Ekip uyumu güçlü
+K-0357;İstanbul;25-34;Kadın;Bilgi İşlem;4;9;4;4;Evet;17,3;Ücretler düşük
+K-0358;İzmir;35-44;Erkek;İnsan Kaynakları;4;7;4;4;Evet;9,6;
+K-0359;İstanbul;18-24;Erkek;Müşteri Hizmetleri;2;5;1;2;Evet;1,8;Eğitim imkânı az
+K-0360;Ankara;45-54;Kadın;Pazarlama;3;7;3;4;Evet;8,8;Ücretler düşük
+K-0361;İstanbul;25-34;Erkek;İnsan Kaynakları;3;5;2;2;Hayır;10,7;Ücretler düşük
+K-0362;Eskişehir;25-34;Belirtmek istemiyor;Finans;3;5;2;3;Evet;9,5;Ekip uyumu güçlü
+K-0363;Bursa;35-44;Erkek;Satış;4;9;4;5;Hayır;4,1;Esnek çalışma çok iyi
+K-0364;İstanbul;25-34;Kadın;Satış;3;6;2;3;Hayır;6,8;Eğitim imkânı az
+K-0365;Antalya;35-44;Kadın;Müşteri Hizmetleri;3;6;2;4;Hayır;2,6;
+K-0366;İstanbul;18-24;Erkek;Satış;4;9;4;4;Evet;5,4;
+K-0367;İstanbul;25-34;Erkek;Satış;3;6;2;2;Hayır;16,4;
+K-0368;İstanbul;25-34;Kadın;Satış;2;5;3;2;Hayır;2,4;
+K-0369;İstanbul;55+;Erkek;Müşteri Hizmetleri;4;7;2;3;Evet;15,0;Eğitim imkânı az
+K-0370;Bursa;18-24;Erkek;Operasyon;4;7;3;3;Evet;3,7;Eğitim imkânı az
+K-0371;İstanbul;18-24;Kadın;Satış;5;10;5;5;Evet;6,6;Ekip uyumu güçlü
+K-0372;İstanbul;25-34;Kadın;Finans;4;7;3;4;Hayır;8,7;Yönetim ilgili
+K-0373;Bursa;35-44;Erkek;Bilgi İşlem;4;7;2;4;Hayır;4,7;
+K-0374;Ankara;35-44;Kadın;Operasyon;2;3;2;3;Evet;9,5;Ekip uyumu güçlü
+K-0375;İstanbul;18-24;Erkek;Satış;3;7;2;2;Evet;13,2;Ekip uyumu güçlü
+K-0376;İstanbul;25-34;Kadın;İnsan Kaynakları;4;9;2;4;Hayır;8,6;Ekip uyumu güçlü
+K-0377;Kayseri;45-54;Erkek;Müşteri Hizmetleri;3;6;3;3;Hayır;2,7;
+K-0378;İzmir;35-44;Erkek;Pazarlama;3;7;2;2;Hayır;13,4;Eğitim imkânı az
+K-0379;Ankara;25-34;Erkek;Finans;3;6;2;4;Evet;9,5;Eğitim imkânı az
+K-0380;Antalya;45-54;Erkek;Operasyon;3;5;3;3;Hayır;1,4;
+K-0381;İzmir;25-34;Kadın;Satış;3;5;2;3;Evet;12,6;
+K-0382;Ankara;25-34;Kadın;Operasyon;3;5;2;4;Evet;0,4;Esnek çalışma çok iyi
+K-0383;Ankara;35-44;Kadın;Satış;3;5;2;2;Hayır;13,0;
+K-0384;Bursa;25-34;Erkek;Pazarlama;3;6;2;3;Evet;17,1;Ekip uyumu güçlü
+K-0385;Ankara;25-34;Erkek;Satış;3;7;2;3;Hayır;12,6;Esnek çalışma çok iyi
+K-0386;İstanbul;35-44;Kadın;Satış;3;7;3;4;Evet;1,2;
+K-0387;Ankara;45-54;Erkek;İnsan Kaynakları;4;9;3;4;Evet;11,6;
+K-0388;İstanbul;25-34;Erkek;Bilgi İşlem;4;7;3;5;Evet;0,8;
+K-0389;İzmir;25-34;Kadın;Finans;4;7;3;5;Evet;14,0;
+K-0390;İstanbul;25-34;Kadın;Müşteri Hizmetleri;3;5;2;3;Evet;9,5;Esnek çalışma çok iyi
+K-0391;Kayseri;18-24;Kadın;İnsan Kaynakları;4;9;3;4;Evet;3,2;Esnek çalışma çok iyi
+K-0392;Antalya;25-34;Erkek;Satış;4;9;3;4;Hayır;10,5;Esnek çalışma çok iyi
+K-0393;İstanbul;25-34;Erkek;Satış;4;7;2;4;Evet;4,5;Esnek çalışma çok iyi
+K-0394;Eskişehir;45-54;Kadın;İnsan Kaynakları;3;7;3;3;Hayır;12,9;
+K-0395;Antalya;25-34;Erkek;İnsan Kaynakları;4;8;4;4;Hayır;11,0;İletişim daha iyi olabilir
+K-0396;İstanbul;55+;Kadın;İnsan Kaynakları;3;6;2;3;Evet;9,5;Ücretler düşük
+K-0397;İstanbul;35-44;Kadın;Bilgi İşlem;4;8;3;4;Evet;0,6;Yönetim ilgili
+K-0398;İstanbul;35-44;Kadın;Pazarlama;5;9;4;4;Hayır;0,9;
+K-0399;Antalya;18-24;Kadın;İnsan Kaynakları;5;10;5;5;Evet;6,9;Esnek çalışma çok iyi
+K-0400;İzmir;25-34;Erkek;Finans;4;8;2;4;Evet;17,3;Esnek çalışma çok iyi
+K-0401;Kayseri;45-54;Kadın;Finans;2;4;1;2;Hayır;15,9;Ekip uyumu güçlü
+K-0402;İstanbul;25-34;Kadın;Pazarlama;4;8;3;3;Hayır;13,8;
+K-0403;İstanbul;25-34;Erkek;Pazarlama;3;5;2;4;Hayır;2,7;
+K-0404;Ankara;45-54;Kadın;Pazarlama;4;7;3;5;Hayır;4,9;İletişim daha iyi olabilir
+K-0405;İstanbul;25-34;Erkek;Bilgi İşlem;4;8;4;4;Hayır;13,6;Yönetim ilgili
+K-0406;İzmir;35-44;Erkek;Operasyon;3;6;2;2;Hayır;15,0;
+K-0407;Ankara;45-54;Erkek;Pazarlama;5;9;4;5;Hayır;12,9;Eğitim imkânı az
+K-0408;İstanbul;55+;Kadın;Bilgi İşlem;5;9;4;5;Hayır;15,1;
+K-0409;İzmir;25-34;Erkek;Finans;4;7;4;5;Hayır;0,5;
+K-0410;Kayseri;35-44;Erkek;Operasyon;4;9;2;4;Evet;14,0;Ekip uyumu güçlü
+K-0411;Trabzon;35-44;Erkek;İnsan Kaynakları;5;10;5;5;Hayır;2,6;Eğitim imkânı az
+K-0412;İstanbul;55+;Kadın;Bilgi İşlem;4;7;4;5;Hayır;7,0;
+K-0413;İstanbul;25-34;Erkek;İnsan Kaynakları;3;7;3;4;Hayır;7,7;
+K-0414;İstanbul;25-34;Erkek;Bilgi İşlem;4;7;4;4;Hayır;12,5;Esnek çalışma çok iyi
+K-0415;İstanbul;45-54;Erkek;Satış;3;5;3;4;Evet;17,3;Yönetim ilgili
+K-0416;İstanbul;18-24;Kadın;Finans;4;9;4;4;Evet;2,8;
+K-0417;Ankara;35-44;Erkek;Finans;4;8;4;4;Hayır;17,9;
+K-0418;İstanbul;25-34;Kadın;Operasyon;4;7;2;3;Evet;17,8;Eğitim imkânı az
+K-0419;Trabzon;25-34;Erkek;Satış;5;9;4;5;Evet;14,0;Ücretler düşük
+K-0420;İzmir;25-34;Erkek;Müşteri Hizmetleri;3;7;1;3;Evet;1,0;
+K-0421;İstanbul;35-44;Kadın;Pazarlama;3;5;2;3;Evet;10,6;İletişim daha iyi olabilir
+K-0422;Ankara;25-34;Kadın;Operasyon;2;3;1;1;Hayır;0,2;Ekip uyumu güçlü
+K-0423;İstanbul;25-34;Kadın;Pazarlama;3;7;3;4;Hayır;4,4;
+K-0424;Ankara;25-34;Kadın;Bilgi İşlem;4;7;3;4;Hayır;1,6;
+K-0425;Ankara;25-34;Kadın;Satış;4;7;3;4;Hayır;0,7;Eğitim imkânı az
+K-0426;Eskişehir;25-34;Erkek;Finans;4;8;3;5;Hayır;11,5;Ekip uyumu güçlü
+K-0427;Eskişehir;18-24;Kadın;Satış;3;7;1;3;Evet;7,9;Ekip uyumu güçlü
+K-0428;İstanbul;25-34;Erkek;Pazarlama;5;10;3;5;Hayır;2,0;Esnek çalışma çok iyi
+K-0429;İstanbul;55+;Erkek;Satış;5;10;4;5;Evet;5,6;
+K-0430;Ankara;35-44;Erkek;İnsan Kaynakları;5;10;5;5;Evet;12,2;Ekip uyumu güçlü
+K-0431;İstanbul;18-24;Belirtmek istemiyor;Finans;3;6;1;2;Evet;14,2;İletişim daha iyi olabilir
+K-0432;İstanbul;45-54;Erkek;Pazarlama;3;6;2;4;Hayır;10,2;Esnek çalışma çok iyi
+K-0433;Antalya;35-44;Erkek;Bilgi İşlem;4;9;3;3;Evet;1,4;Esnek çalışma çok iyi
+K-0434;İzmir;35-44;Erkek;Bilgi İşlem;4;9;4;5;Hayır;3,9;Ücretler düşük
+K-0435;Antalya;45-54;Erkek;Finans;4;8;3;4;Hayır;8,0;Ücretler düşük
+K-0436;İzmir;35-44;Erkek;Operasyon;2;5;1;2;Hayır;3,5;
+K-0437;Eskişehir;45-54;Kadın;Müşteri Hizmetleri;2;3;2;3;Evet;10,5;Ekip uyumu güçlü
+K-0438;İzmir;35-44;Erkek;Pazarlama;4;9;3;5;Evet;12,1;
+K-0439;Ankara;35-44;Kadın;Finans;5;9;4;5;Evet;3,9;Ücretler düşük
+K-0440;İstanbul;55+;Kadın;Pazarlama;4;8;4;5;Hayır;6,0;
+K-0441;Bursa;35-44;Erkek;Bilgi İşlem;3;7;3;3;Hayır;17,7;Ücretler düşük
+K-0442;İzmir;18-24;Belirtmek istemiyor;Müşteri Hizmetleri;3;5;3;2;Hayır;10,9;
+K-0443;Antalya;25-34;Belirtmek istemiyor;Pazarlama;5;10;4;5;Hayır;8,9;
+K-0444;Trabzon;35-44;Kadın;Finans;4;8;2;5;Hayır;7,5;Ekip uyumu güçlü
+K-0445;İstanbul;25-34;Kadın;Finans;4;8;5;4;Hayır;3,5;İletişim daha iyi olabilir
+K-0446;İstanbul;55+;Kadın;Satış;2;5;2;2;Hayır;2,1;
+K-0447;İzmir;45-54;Erkek;İnsan Kaynakları;4;9;3;4;Hayır;17,3;
+K-0448;İstanbul;35-44;Kadın;Bilgi İşlem;3;7;3;4;Evet;4,2;Eğitim imkânı az
+K-0449;Trabzon;25-34;Erkek;İnsan Kaynakları;4;9;3;5;Evet;2,8;Esnek çalışma çok iyi
+K-0450;İstanbul;35-44;Kadın;Finans;3;7;2;4;Evet;13,7;
+K-0451;Ankara;25-34;Kadın;Müşteri Hizmetleri;4;7;3;4;Evet;17,5;
+K-0452;Antalya;45-54;Erkek;Operasyon;3;7;2;4;Hayır;16,7;Ücretler düşük
+K-0453;Eskişehir;25-34;Kadın;Operasyon;4;9;2;3;Hayır;7,2;Ekip uyumu güçlü
+K-0454;Ankara;55+;Erkek;Satış;3;5;2;4;Evet;16,1;
+K-0455;Antalya;18-24;Kadın;Müşteri Hizmetleri;3;7;2;3;Evet;10,9;
+K-0456;İzmir;25-34;Kadın;Satış;4;7;2;3;Evet;9,7;Ücretler düşük
+K-0457;İzmir;45-54;Kadın;Operasyon;2;3;1;3;Hayır;8,8;
+K-0458;Antalya;35-44;Erkek;Operasyon;3;7;3;3;Hayır;2,0;İletişim daha iyi olabilir
+K-0459;İzmir;45-54;Kadın;Müşteri Hizmetleri;4;8;2;3;Hayır;16,0;
+K-0460;Antalya;55+;Erkek;Bilgi İşlem;5;10;4;4;Hayır;16,9;
+K-0461;Antalya;18-24;Erkek;Satış;4;7;4;4;Evet;10,2;İletişim daha iyi olabilir
+K-0462;İstanbul;45-54;Kadın;Pazarlama;3;7;2;4;Hayır;14,2;
+K-0463;İstanbul;55+;Kadın;İnsan Kaynakları;4;7;4;5;Hayır;14,3;Eğitim imkânı az
+K-0464;İzmir;18-24;Erkek;İnsan Kaynakları;4;8;5;4;Hayır;15,9;Ücretler düşük
+K-0465;Ankara;35-44;Kadın;İnsan Kaynakları;4;8;3;5;Evet;7,9;
+K-0466;İstanbul;18-24;Kadın;İnsan Kaynakları;3;5;1;2;Hayır;3,6;İletişim daha iyi olabilir
+K-0467;Bursa;25-34;Kadın;Finans;4;9;4;3;Hayır;14,7;Eğitim imkânı az
+K-0468;Antalya;25-34;Erkek;Finans;3;5;2;4;Evet;4,4;İletişim daha iyi olabilir
+K-0469;Antalya;25-34;Erkek;Satış;2;3;1;3;Hayır;12,4;
+K-0470;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;7;2;3;Hayır;6,1;Esnek çalışma çok iyi
+K-0471;Ankara;35-44;Erkek;Bilgi İşlem;;9;3;4;Hayır;1,6;Esnek çalışma çok iyi
+K-0472;Antalya;45-54;Erkek;Satış;3;7;2;2;Hayır;14,3;Ücretler düşük
+K-0473;İstanbul;25-34;Erkek;Pazarlama;4;9;3;4;Hayır;1,7;
+K-0474;Antalya;35-44;Erkek;Finans;3;7;3;3;Hayır;5,6;Ücretler düşük
+K-0475;İstanbul;25-34;Kadın;Finans;3;6;2;2;Evet;17,4;
+K-0476;İstanbul;25-34;Erkek;Pazarlama;4;7;4;4;Hayır;8,7;Ekip uyumu güçlü
+K-0477;İzmir;35-44;Erkek;Pazarlama;4;7;4;3;Evet;10,4;Ücretler düşük
+K-0478;İstanbul;35-44;Erkek;Müşteri Hizmetleri;3;7;3;5;Evet;11,1;
+K-0479;Ankara;25-34;Erkek;Pazarlama;3;7;3;4;Hayır;0,6;Ücretler düşük
+K-0480;İstanbul;25-34;Kadın;Pazarlama;4;9;3;4;Evet;10,7;Ekip uyumu güçlü
+K-0481;Eskişehir;35-44;Erkek;Bilgi İşlem;4;9;3;4;Hayır;8,0;Ücretler düşük
+K-0482;İzmir;25-34;Kadın;Satış;4;8;4;4;Hayır;5,5;
+K-0483;Antalya;25-34;Kadın;İnsan Kaynakları;4;7;4;5;Evet;5,2;Yönetim ilgili
+K-0484;İzmir;25-34;Erkek;Müşteri Hizmetleri;3;6;2;3;Evet;11,4;Ekip uyumu güçlü
+K-0485;İzmir;35-44;Kadın;Finans;5;10;5;4;Evet;0,5;Yönetim ilgili
+K-0486;Ankara;25-34;Kadın;Müşteri Hizmetleri;3;5;2;3;Evet;6,4;
+K-0487;Antalya;25-34;Kadın;Pazarlama;5;10;4;5;Hayır;8,0;Ücretler düşük
+K-0488;Ankara;35-44;Kadın;İnsan Kaynakları;4;9;2;5;Hayır;6,2;Yönetim ilgili
+K-0489;Bursa;25-34;Kadın;Finans;4;7;3;3;Evet;17,6;
+K-0490;Ankara;18-24;Erkek;Satış;3;5;4;3;Hayır;5,9;Eğitim imkânı az
+K-0491;İstanbul;35-44;Kadın;Müşteri Hizmetleri;3;6;4;4;Hayır;9,2;
+K-0492;İstanbul;35-44;Erkek;Müşteri Hizmetleri;2;4;2;3;Evet;8,2;İletişim daha iyi olabilir
+K-0493;İstanbul;25-34;Erkek;Satış;3;5;3;4;Evet;5,4;
+K-0494;İstanbul;18-24;Kadın;Satış;4;8;3;5;Hayır;0,8;
+K-0495;İstanbul;35-44;Erkek;Müşteri Hizmetleri;3;6;1;4;Hayır;15,2;
+K-0496;İzmir;35-44;Erkek;Pazarlama;3;5;3;4;Hayır;16,8;
+K-0497;Ankara;18-24;Erkek;Müşteri Hizmetleri;2;5;1;1;Hayır;9,7;
+K-0498;Kayseri;25-34;Kadın;Müşteri Hizmetleri;3;7;4;4;Hayır;2,0;
+K-0499;Ankara;45-54;Erkek;Operasyon;3;5;2;3;Evet;2,0;İletişim daha iyi olabilir
+K-0500;Ankara;25-34;Kadın;Bilgi İşlem;3;6;2;4;Hayır;9,7;Esnek çalışma çok iyi
+K-0501;İstanbul;25-34;Kadın;Bilgi İşlem;3;5;3;2;Hayır;5,1;Ücretler düşük
+K-0502;Kayseri;25-34;Erkek;Müşteri Hizmetleri;3;7;3;4;Hayır;9,6;Ücretler düşük
+K-0503;İstanbul;35-44;Kadın;Operasyon;4;9;3;3;Hayır;8,9;İletişim daha iyi olabilir
+K-0504;İstanbul;18-24;Kadın;Satış;4;9;3;4;Hayır;10,2;İletişim daha iyi olabilir
+K-0505;Eskişehir;35-44;Kadın;Bilgi İşlem;4;8;4;5;Evet;9,9;Ücretler düşük
+K-0506;Eskişehir;18-24;Kadın;Finans;4;7;5;4;Hayır;9,8;Yönetim ilgili
+K-0507;Ankara;18-24;Erkek;İnsan Kaynakları;4;8;4;4;Evet;10,4;Esnek çalışma çok iyi
+K-0508;Ankara;45-54;Kadın;Satış;3;6;3;3;Hayır;13,1;Yönetim ilgili
+K-0509;Kayseri;35-44;Kadın;Satış;4;9;3;5;Evet;8,8;
+K-0510;İstanbul;35-44;Kadın;Pazarlama;3;7;1;2;Hayır;9,3;Eğitim imkânı az
+K-0511;İstanbul;35-44;Kadın;Pazarlama;4;8;2;4;Hayır;4,4;Esnek çalışma çok iyi
+K-0512;İstanbul;25-34;Erkek;Bilgi İşlem;5;10;5;5;Evet;17,6;İletişim daha iyi olabilir
+K-0513;İzmir;45-54;Kadın;Bilgi İşlem;5;10;4;4;Evet;8,9;Eğitim imkânı az
+K-0514;Ankara;45-54;Erkek;Satış;3;5;4;3;Evet;14,7;İletişim daha iyi olabilir
+K-0515;İstanbul;18-24;Erkek;Operasyon;4;7;3;4;Evet;2,0;
+K-0516;İstanbul;35-44;Kadın;Finans;3;5;2;4;Hayır;9,5;
+K-0517;Ankara;45-54;Kadın;Operasyon;3;5;3;4;Hayır;12,0;Ücretler düşük
+K-0518;İzmir;35-44;Kadın;Bilgi İşlem;3;5;2;3;Evet;14,2;Ücretler düşük
+K-0519;Ankara;55+;Erkek;Bilgi İşlem;3;6;2;3;Hayır;4,1;Ücretler düşük
+K-0520;Bursa;45-54;Erkek;Pazarlama;4;8;4;5;Hayır;16,4;Esnek çalışma çok iyi
+K-0521;İzmir;25-34;Kadın;Satış;4;9;3;5;Evet;16,5;Esnek çalışma çok iyi
+K-0522;İzmir;45-54;Erkek;İnsan Kaynakları;4;8;4;5;Evet;16,5;İletişim daha iyi olabilir
+K-0523;İstanbul;45-54;Erkek;Bilgi İşlem;4;7;4;5;Hayır;15,2;Eğitim imkânı az
+K-0524;İstanbul;25-34;Kadın;Bilgi İşlem;4;8;2;4;Hayır;12,0;Esnek çalışma çok iyi
+K-0525;İstanbul;45-54;Erkek;Satış;4;8;5;4;Evet;2,4;Yönetim ilgili
+K-0526;İstanbul;35-44;Kadın;İnsan Kaynakları;4;8;3;4;Hayır;4,5;
+K-0527;İzmir;35-44;Erkek;Müşteri Hizmetleri;3;6;4;3;Hayır;9,3;
+K-0528;İzmir;45-54;Kadın;Satış;3;7;2;3;Hayır;6,7;Ekip uyumu güçlü
+K-0529;İstanbul;35-44;Erkek;Satış;3;7;4;4;Evet;1,8;Esnek çalışma çok iyi
+K-0530;Antalya;25-34;Kadın;Satış;3;7;3;3;Evet;12,1;
+K-0531;İstanbul;55+;Kadın;Bilgi İşlem;;8;4;4;Hayır;5,3;Ekip uyumu güçlü
+K-0532;İzmir;35-44;Erkek;Satış;3;7;1;2;Hayır;10,5;
+K-0533;İstanbul;35-44;Kadın;Müşteri Hizmetleri;4;9;3;3;Evet;17,3;İletişim daha iyi olabilir
+K-0534;Ankara;35-44;Kadın;Finans;;7;3;3;Hayır;3,1;Esnek çalışma çok iyi
+K-0535;İstanbul;25-34;Kadın;Operasyon;2;4;2;2;Hayır;17,0;Esnek çalışma çok iyi
+K-0536;İstanbul;45-54;Erkek;Satış;2;3;3;3;Hayır;11,0;Eğitim imkânı az
+K-0537;Ankara;45-54;Kadın;Satış;5;9;5;5;Evet;4,2;
+K-0538;İstanbul;35-44;Kadın;Bilgi İşlem;4;9;3;4;Evet;8,8;Ekip uyumu güçlü
+K-0539;İstanbul;45-54;Kadın;Müşteri Hizmetleri;4;9;4;4;Evet;11,8;Esnek çalışma çok iyi
+K-0540;Antalya;25-34;Kadın;Operasyon;2;3;3;3;Evet;2,9;Yönetim ilgili
+K-0541;Kayseri;35-44;Erkek;Operasyon;3;7;2;4;Hayır;7,5;Esnek çalışma çok iyi
+K-0542;Ankara;25-34;Kadın;Bilgi İşlem;4;8;3;5;Hayır;8,2;Esnek çalışma çok iyi
+K-0543;Bursa;18-24;Belirtmek istemiyor;Müşteri Hizmetleri;2;4;1;2;Hayır;12,3;Ekip uyumu güçlü
+K-0544;İstanbul;55+;Kadın;Satış;3;7;4;4;Evet;17,9;Eğitim imkânı az
+K-0545;Bursa;35-44;Kadın;Pazarlama;5;10;4;5;Evet;9,0;Esnek çalışma çok iyi
+K-0546;Bursa;25-34;Erkek;Bilgi İşlem;3;6;1;3;Hayır;14,9;
+K-0547;İstanbul;45-54;Kadın;Müşteri Hizmetleri;4;8;4;5;Evet;14,3;
+K-0548;İzmir;55+;Kadın;Müşteri Hizmetleri;3;7;3;3;Evet;2,5;Ücretler düşük
+K-0549;Antalya;35-44;Kadın;Finans;4;9;2;3;Evet;14,2;Yönetim ilgili
+K-0550;İstanbul;18-24;Kadın;Pazarlama;4;7;4;4;Hayır;4,5;Ekip uyumu güçlü
+K-0551;İstanbul;45-54;Kadın;İnsan Kaynakları;;7;2;3;Evet;14,1;
+K-0552;İstanbul;45-54;Kadın;Pazarlama;4;8;4;5;Evet;7,5;Ekip uyumu güçlü
+K-0553;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;7;2;4;Evet;8,7;Ekip uyumu güçlü
+K-0554;İstanbul;35-44;Kadın;Operasyon;3;7;3;3;Hayır;15,9;Yönetim ilgili
+K-0555;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;5;3;2;Hayır;5,1;
+K-0556;Ankara;55+;Kadın;Operasyon;2;3;1;2;Hayır;16,0;Esnek çalışma çok iyi
+K-0557;İzmir;35-44;Kadın;Pazarlama;4;7;4;4;Evet;16,1;Eğitim imkânı az
+K-0558;Kayseri;25-34;Kadın;Finans;3;6;2;2;Hayır;12,4;
+K-0559;İstanbul;25-34;Erkek;Operasyon;3;5;1;3;Hayır;12,2;Yönetim ilgili
+K-0560;İstanbul;18-24;Erkek;İnsan Kaynakları;3;7;3;3;Hayır;2,8;Eğitim imkânı az
+K-0561;İstanbul;35-44;Kadın;Satış;3;6;2;4;Evet;10,4;Ücretler düşük
+K-0562;İzmir;25-34;Erkek;Müşteri Hizmetleri;2;4;2;2;Hayır;5,3;İletişim daha iyi olabilir
+K-0563;İstanbul;55+;Kadın;İnsan Kaynakları;4;8;4;4;Hayır;6,1;Eğitim imkânı az
+K-0564;Trabzon;35-44;Kadın;Bilgi İşlem;4;9;3;4;Evet;3,5;
+K-0565;İstanbul;25-34;Kadın;Müşteri Hizmetleri;4;7;3;4;Evet;16,3;
+K-0566;Eskişehir;25-34;Erkek;Satış;4;7;4;4;Hayır;6,6;İletişim daha iyi olabilir
+K-0567;İstanbul;35-44;Kadın;Müşteri Hizmetleri;3;7;3;4;Hayır;7,6;Ücretler düşük
+K-0568;İstanbul;25-34;Erkek;Operasyon;3;5;2;2;Evet;6,2;Ekip uyumu güçlü
+K-0569;Ankara;45-54;Erkek;Bilgi İşlem;4;9;2;4;Hayır;5,6;İletişim daha iyi olabilir
+K-0570;İstanbul;45-54;Kadın;Finans;3;7;3;3;Hayır;12,9;
+K-0571;İstanbul;35-44;Kadın;Operasyon;4;8;4;3;Evet;8,7;
+K-0572;İstanbul;35-44;Kadın;Pazarlama;4;8;3;4;Hayır;3,8;Esnek çalışma çok iyi
+K-0573;Trabzon;35-44;Kadın;Pazarlama;4;7;4;3;Hayır;13,0;
+K-0574;Eskişehir;18-24;Erkek;Müşteri Hizmetleri;3;7;2;4;Hayır;7,3;Eğitim imkânı az
+K-0575;Antalya;45-54;Erkek;Operasyon;4;8;3;4;Hayır;17,5;Eğitim imkânı az
+K-0576;İzmir;25-34;Erkek;Operasyon;2;5;1;3;Hayır;12,6;
+K-0577;Ankara;25-34;Kadın;Satış;3;7;1;3;Hayır;9,9;İletişim daha iyi olabilir
+K-0578;İstanbul;45-54;Kadın;Müşteri Hizmetleri;2;4;2;1;Hayır;11,1;Yönetim ilgili
+K-0579;Eskişehir;55+;Erkek;Finans;4;8;4;4;Evet;6,3;İletişim daha iyi olabilir
+K-0580;Bursa;25-34;Erkek;Operasyon;3;7;2;3;Evet;15,5;Ekip uyumu güçlü
+K-0581;İstanbul;18-24;Erkek;Pazarlama;5;10;4;5;Evet;10,9;İletişim daha iyi olabilir
+K-0582;Ankara;35-44;Kadın;Bilgi İşlem;3;7;3;4;Evet;13,6;Esnek çalışma çok iyi
+K-0583;Ankara;25-34;Belirtmek istemiyor;Pazarlama;3;5;3;4;Hayır;6,6;Ekip uyumu güçlü
+K-0584;İstanbul;35-44;Erkek;Satış;3;7;3;3;Hayır;8,3;
+K-0585;İstanbul;25-34;Erkek;Pazarlama;4;9;3;5;Hayır;6,8;
+K-0586;Ankara;45-54;Kadın;Bilgi İşlem;4;8;3;4;Hayır;14,5;Yönetim ilgili
+K-0587;İzmir;25-34;Kadın;İnsan Kaynakları;4;7;4;4;Evet;1,1;Ücretler düşük
+K-0588;İstanbul;25-34;Kadın;Satış;3;5;2;3;Hayır;13,5;
+K-0589;Kayseri;25-34;Kadın;Operasyon;3;7;2;3;Evet;7,1;
+K-0590;İstanbul;35-44;Erkek;İnsan Kaynakları;4;8;3;5;Hayır;8,6;Esnek çalışma çok iyi
+K-0591;Bursa;25-34;Kadın;Satış;4;9;4;4;Hayır;9,7;Esnek çalışma çok iyi
+K-0592;İzmir;25-34;Kadın;İnsan Kaynakları;3;5;2;2;Hayır;4,8;Esnek çalışma çok iyi
+K-0593;Antalya;35-44;Kadın;Finans;4;9;4;3;Evet;13,6;Eğitim imkânı az
+K-0594;Ankara;18-24;Kadın;Müşteri Hizmetleri;3;6;3;3;Evet;6,6;İletişim daha iyi olabilir
+K-0595;İstanbul;45-54;Belirtmek istemiyor;Bilgi İşlem;4;7;3;4;Hayır;5,5;
+K-0596;Eskişehir;35-44;Erkek;Satış;5;10;4;5;Evet;5,7;
+K-0597;Ankara;25-34;Kadın;Bilgi İşlem;5;9;4;5;Evet;4,8;Ücretler düşük
+K-0598;Eskişehir;55+;Kadın;Bilgi İşlem;4;7;4;5;Hayır;14,6;Ekip uyumu güçlü
+K-0599;Antalya;25-34;Erkek;Satış;4;9;3;4;Hayır;17,5;Esnek çalışma çok iyi
+K-0600;Ankara;25-34;Erkek;Satış;3;6;2;3;Hayır;1,4;Esnek çalışma çok iyi
+K-0601;İstanbul;25-34;Kadın;Satış;2;5;3;3;Hayır;11,1;
+K-0602;Ankara;45-54;Kadın;Finans;4;8;4;4;Hayır;4,8;Ücretler düşük
+K-0603;İstanbul;45-54;Kadın;Pazarlama;3;6;3;4;Hayır;9,3;
+K-0604;Bursa;18-24;Kadın;Satış;4;7;2;5;Hayır;16,6;Yönetim ilgili
+K-0605;Antalya;35-44;Kadın;Bilgi İşlem;4;7;4;4;Hayır;16,8;İletişim daha iyi olabilir
+K-0606;İstanbul;25-34;Kadın;İnsan Kaynakları;3;6;2;4;Evet;10,4;İletişim daha iyi olabilir
+K-0607;Ankara;25-34;Erkek;Operasyon;3;7;3;4;Evet;3,0;Eğitim imkânı az
+K-0608;İstanbul;45-54;Erkek;Pazarlama;3;5;3;4;Evet;3,4;
+K-0609;Trabzon;35-44;Kadın;Operasyon;2;5;1;2;Hayır;1,6;
+K-0610;Antalya;25-34;Erkek;Operasyon;4;9;4;5;Evet;12,4;
+K-0611;Kayseri;25-34;Kadın;Satış;4;9;3;4;Evet;10,4;Ekip uyumu güçlü
+K-0612;İstanbul;45-54;Erkek;İnsan Kaynakları;4;8;5;4;Evet;13,8;Yönetim ilgili
+K-0613;Trabzon;18-24;Erkek;Finans;4;8;3;5;Evet;9,5;Yönetim ilgili
+K-0614;Bursa;55+;Kadın;Müşteri Hizmetleri;2;4;2;2;Evet;1,9;İletişim daha iyi olabilir
+K-0615;Bursa;45-54;Erkek;Satış;4;7;3;3;Evet;7,1;Ekip uyumu güçlü
+K-0616;İstanbul;35-44;Erkek;Satış;4;8;4;4;Hayır;4,1;Ücretler düşük
+K-0617;İstanbul;18-24;Kadın;Müşteri Hizmetleri;3;6;3;5;Evet;7,3;Yönetim ilgili
+K-0618;Trabzon;55+;Erkek;Satış;4;9;4;3;Evet;3,2;Yönetim ilgili
+K-0619;İstanbul;25-34;Erkek;Operasyon;3;7;1;3;Hayır;13,0;
+K-0620;Bursa;25-34;Kadın;Operasyon;;7;2;4;Hayır;3,0;
+K-0621;İzmir;35-44;Erkek;Operasyon;3;7;3;3;Hayır;4,8;Ekip uyumu güçlü
+K-0622;İstanbul;35-44;Kadın;Müşteri Hizmetleri;2;4;2;2;Hayır;11,0;Ekip uyumu güçlü
+K-0623;Bursa;45-54;Erkek;Müşteri Hizmetleri;2;4;2;3;Hayır;10,3;
+K-0624;Ankara;25-34;Kadın;Pazarlama;3;7;1;2;Hayır;11,0;
+K-0625;İzmir;25-34;Kadın;Satış;4;8;4;4;Evet;2,1;
+K-0626;İzmir;45-54;Kadın;Bilgi İşlem;;10;4;5;Evet;17,0;Ekip uyumu güçlü
+K-0627;Antalya;25-34;Erkek;Müşteri Hizmetleri;3;6;3;4;Hayır;8,4;Eğitim imkânı az
+K-0628;İstanbul;45-54;Kadın;Operasyon;3;5;2;3;Hayır;10,9;
+K-0629;İstanbul;25-34;Kadın;Pazarlama;4;8;2;4;Evet;0,4;Yönetim ilgili
+K-0630;Bursa;25-34;Erkek;Operasyon;3;6;3;3;Evet;7,5;Yönetim ilgili
+K-0631;Bursa;35-44;Erkek;Bilgi İşlem;4;8;4;5;Evet;5,8;İletişim daha iyi olabilir
+K-0632;İstanbul;45-54;Erkek;Müşteri Hizmetleri;2;3;1;1;Hayır;2,9;
+K-0633;İstanbul;18-24;Kadın;Pazarlama;5;10;4;4;Hayır;14,9;Yönetim ilgili
+K-0634;Kayseri;25-34;Erkek;Satış;4;9;4;4;Evet;1,7;Esnek çalışma çok iyi
+K-0635;Antalya;25-34;Kadın;Operasyon;3;7;2;3;Hayır;9,5;Ücretler düşük
+K-0636;Ankara;35-44;Kadın;Finans;4;7;3;5;Hayır;0,1;
+K-0637;İstanbul;35-44;Erkek;Müşteri Hizmetleri;2;3;1;1;Evet;0,2;Yönetim ilgili
+K-0638;Bursa;25-34;Erkek;Operasyon;3;6;2;4;Evet;3,6;
+K-0639;İstanbul;45-54;Erkek;Finans;4;9;4;4;Hayır;9,6;
+K-0640;İstanbul;25-34;Kadın;Finans;4;8;3;5;Evet;2,4;
+K-0641;Ankara;45-54;Erkek;Bilgi İşlem;5;10;3;4;Hayır;12,2;Ekip uyumu güçlü
+K-0642;İstanbul;45-54;Kadın;İnsan Kaynakları;3;7;2;4;Evet;11,2;
+K-0643;İzmir;35-44;Kadın;Operasyon;3;6;2;4;Evet;16,6;Yönetim ilgili
+K-0644;İstanbul;18-24;Erkek;Finans;3;7;4;4;Hayır;14,2;
+K-0645;Kayseri;25-34;Kadın;Müşteri Hizmetleri;3;6;2;3;Evet;12,4;Eğitim imkânı az
+K-0646;İstanbul;18-24;Kadın;Pazarlama;4;7;4;4;Hayır;0,4;
+K-0647;İstanbul;35-44;Erkek;İnsan Kaynakları;5;10;3;4;Evet;7,4;Eğitim imkânı az
+K-0648;İzmir;45-54;Belirtmek istemiyor;Bilgi İşlem;3;6;3;3;Hayır;8,6;Esnek çalışma çok iyi
+K-0649;Ankara;35-44;Erkek;Müşteri Hizmetleri;3;7;3;3;Evet;5,7;Ekip uyumu güçlü
+K-0650;Bursa;45-54;Erkek;Finans;4;7;3;3;Evet;16,2;Eğitim imkânı az
+K-0651;İstanbul;35-44;Kadın;Bilgi İşlem;4;9;4;4;Hayır;2,7;
+K-0652;Bursa;25-34;Erkek;Müşteri Hizmetleri;3;7;3;4;Hayır;3,3;
+K-0653;Kayseri;55+;Kadın;Finans;3;6;2;4;Evet;17,0;
+K-0654;Kayseri;25-34;Erkek;Operasyon;2;5;2;3;Hayır;5,4;Ekip uyumu güçlü
+K-0655;İzmir;25-34;Erkek;İnsan Kaynakları;5;10;5;5;Hayır;10,7;Ekip uyumu güçlü
+K-0656;Trabzon;18-24;Erkek;Operasyon;3;5;3;3;Hayır;5,8;İletişim daha iyi olabilir
+K-0657;İstanbul;25-34;Kadın;Bilgi İşlem;3;6;2;3;Evet;2,3;Ücretler düşük
+K-0658;Trabzon;25-34;Kadın;Müşteri Hizmetleri;3;5;3;2;Evet;9,5;Esnek çalışma çok iyi
+K-0659;Bursa;35-44;Erkek;Finans;3;6;2;3;Hayır;14,2;
+K-0660;Ankara;25-34;Belirtmek istemiyor;Finans;4;9;4;4;Hayır;6,3;Ekip uyumu güçlü
+K-0661;İzmir;25-34;Erkek;Bilgi İşlem;3;7;1;3;Hayır;9,9;
+K-0662;İstanbul;35-44;Erkek;Satış;3;6;2;4;Evet;4,8;İletişim daha iyi olabilir
+K-0663;Kayseri;25-34;Kadın;İnsan Kaynakları;4;9;4;4;Hayır;13,0;
+K-0664;İstanbul;25-34;Kadın;Satış;4;9;4;3;Evet;17,3;
+K-0665;İstanbul;18-24;Belirtmek istemiyor;Bilgi İşlem;4;7;3;4;Hayır;7,7;Esnek çalışma çok iyi
+K-0666;Ankara;25-34;Erkek;Pazarlama;4;7;3;4;Evet;11,0;Eğitim imkânı az
+K-0667;İzmir;18-24;Erkek;İnsan Kaynakları;4;8;3;5;Hayır;13,7;Esnek çalışma çok iyi
+K-0668;Antalya;35-44;Kadın;Operasyon;2;3;2;2;Hayır;11,4;Ekip uyumu güçlü
+K-0669;İstanbul;35-44;Erkek;Finans;4;9;3;3;Evet;8,5;
+K-0670;İzmir;55+;Erkek;İnsan Kaynakları;4;7;3;3;Evet;12,9;Yönetim ilgili
+K-0671;İstanbul;55+;Kadın;Müşteri Hizmetleri;3;7;3;4;Evet;1,9;
+K-0672;Ankara;35-44;Erkek;Pazarlama;3;7;3;4;Evet;11,2;
+K-0673;Kayseri;25-34;Kadın;Pazarlama;3;5;3;4;Hayır;11,0;
+K-0674;İstanbul;35-44;Kadın;Operasyon;4;8;2;4;Hayır;18,0;
+K-0675;Ankara;35-44;Kadın;Satış;3;7;3;3;Hayır;1,1;
+K-0676;İstanbul;25-34;Kadın;İnsan Kaynakları;;7;2;3;Hayır;5,4;Yönetim ilgili
+K-0677;Kayseri;45-54;Kadın;Müşteri Hizmetleri;3;7;3;2;Evet;0,2;
+K-0678;Trabzon;55+;Erkek;Finans;4;9;4;5;Hayır;11,4;Esnek çalışma çok iyi
+K-0679;Ankara;45-54;Kadın;Satış;;7;5;4;Evet;3,0;İletişim daha iyi olabilir
+K-0680;İstanbul;25-34;Erkek;Müşteri Hizmetleri;2;3;2;2;Evet;1,4;Eğitim imkânı az
+K-0681;İstanbul;45-54;Belirtmek istemiyor;Finans;4;7;3;3;Hayır;0,3;Eğitim imkânı az
+K-0682;Bursa;25-34;Erkek;Finans;4;7;4;3;Hayır;1,6;Ücretler düşük
+K-0683;İstanbul;35-44;Kadın;İnsan Kaynakları;4;7;4;5;Hayır;9,5;
+K-0684;Ankara;25-34;Kadın;Operasyon;4;7;2;4;Hayır;1,7;Ücretler düşük
+K-0685;Ankara;18-24;Erkek;Satış;5;9;5;5;Evet;9,8;Eğitim imkânı az
+K-0686;Eskişehir;35-44;Kadın;Bilgi İşlem;4;8;4;5;Evet;11,8;Esnek çalışma çok iyi
+K-0687;Kayseri;25-34;Belirtmek istemiyor;Müşteri Hizmetleri;2;3;2;3;Evet;13,6;
+K-0688;İstanbul;35-44;Erkek;İnsan Kaynakları;3;6;2;3;Evet;2,9;Yönetim ilgili
+K-0689;İstanbul;35-44;Erkek;Satış;4;9;4;4;Hayır;0,1;Yönetim ilgili
+K-0690;İstanbul;25-34;Kadın;İnsan Kaynakları;4;8;2;4;Evet;9,7;İletişim daha iyi olabilir
+K-0691;İstanbul;35-44;Kadın;Satış;4;8;3;4;Hayır;2,0;Ekip uyumu güçlü
+K-0692;Antalya;18-24;Erkek;Bilgi İşlem;5;10;4;5;Hayır;17,4;
+K-0693;Bursa;35-44;Erkek;Müşteri Hizmetleri;2;3;2;3;Hayır;12,4;Esnek çalışma çok iyi
+K-0694;İstanbul;25-34;Erkek;Bilgi İşlem;3;7;2;3;Hayır;1,5;Ekip uyumu güçlü
+K-0695;Eskişehir;35-44;Erkek;Satış;3;5;3;3;Hayır;8,3;Eğitim imkânı az
+K-0696;Eskişehir;25-34;Kadın;Operasyon;3;6;3;4;Evet;3,3;Yönetim ilgili
+K-0697;İstanbul;25-34;Erkek;Pazarlama;3;5;3;3;Hayır;14,5;İletişim daha iyi olabilir
+K-0698;İzmir;25-34;Kadın;Pazarlama;4;8;2;3;Hayır;1,1;
+K-0699;Trabzon;25-34;Erkek;Müşteri Hizmetleri;3;6;2;3;Hayır;16,3;Yönetim ilgili
+K-0700;İstanbul;35-44;Erkek;İnsan Kaynakları;5;9;4;4;Evet;16,8;Eğitim imkânı az
+K-0701;İzmir;25-34;Kadın;Pazarlama;3;5;2;3;Hayır;15,9;Yönetim ilgili
+K-0702;Antalya;35-44;Kadın;Pazarlama;4;9;3;5;Hayır;17,6;İletişim daha iyi olabilir
+K-0703;Eskişehir;25-34;Kadın;Bilgi İşlem;4;9;4;4;Evet;17,8;
+K-0704;İstanbul;35-44;Erkek;Bilgi İşlem;4;8;4;5;Hayır;12,9;Yönetim ilgili
+K-0705;Bursa;35-44;Kadın;Satış;3;6;2;2;Hayır;4,3;Ekip uyumu güçlü
+K-0706;Bursa;55+;Kadın;Bilgi İşlem;4;7;4;5;Evet;7,5;
+K-0707;İstanbul;25-34;Erkek;İnsan Kaynakları;5;10;4;4;Evet;6,7;İletişim daha iyi olabilir
+K-0708;İstanbul;25-34;Erkek;Operasyon;;9;2;4;Hayır;7,7;
+K-0709;İstanbul;45-54;Kadın;Müşteri Hizmetleri;2;3;2;2;Hayır;12,4;Esnek çalışma çok iyi
+K-0710;İstanbul;25-34;Erkek;Operasyon;4;8;2;4;Evet;10,6;İletişim daha iyi olabilir
+K-0711;İstanbul;35-44;Erkek;Müşteri Hizmetleri;2;3;2;3;Evet;8,8;Ücretler düşük
+K-0712;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;6;1;2;Hayır;15,8;Ücretler düşük
+K-0713;Ankara;45-54;Kadın;Satış;4;9;4;4;Hayır;4,0;Esnek çalışma çok iyi
+K-0714;Eskişehir;18-24;Kadın;Operasyon;3;6;4;4;Evet;14,6;İletişim daha iyi olabilir
+K-0715;Ankara;35-44;Kadın;Bilgi İşlem;5;10;3;4;Hayır;12,5;Ücretler düşük
+K-0716;Ankara;35-44;Kadın;İnsan Kaynakları;3;7;2;4;Evet;9,8;Esnek çalışma çok iyi
+K-0717;İstanbul;45-54;Kadın;Bilgi İşlem;5;10;3;4;Hayır;1,6;
+K-0718;İstanbul;25-34;Erkek;Satış;4;7;4;4;Hayır;2,8;
+K-0719;Eskişehir;25-34;Erkek;Operasyon;3;6;3;3;Hayır;12,0;Eğitim imkânı az
+K-0720;Ankara;35-44;Erkek;Müşteri Hizmetleri;2;5;3;3;Evet;12,5;Eğitim imkânı az
+K-0721;İstanbul;35-44;Kadın;Bilgi İşlem;3;7;3;4;Hayır;10,1;Yönetim ilgili
+K-0722;İzmir;18-24;Erkek;Finans;5;9;5;5;Evet;0,5;
+K-0723;Kayseri;35-44;Erkek;Satış;4;9;3;4;Evet;10,4;
+K-0724;İstanbul;25-34;Kadın;Operasyon;4;7;4;4;Evet;1,8;Ücretler düşük
+K-0725;Trabzon;45-54;Erkek;Finans;3;5;1;2;Hayır;15,9;Esnek çalışma çok iyi
+K-0726;İzmir;25-34;Kadın;Satış;4;9;3;3;Evet;11,4;
+K-0727;Ankara;35-44;Kadın;Müşteri Hizmetleri;;5;2;2;Evet;4,8;İletişim daha iyi olabilir
+K-0728;İstanbul;25-34;Kadın;Finans;3;7;4;3;Evet;1,7;Ücretler düşük
+K-0729;İzmir;18-24;Erkek;Müşteri Hizmetleri;3;7;3;3;Evet;5,4;Ücretler düşük
+K-0730;Ankara;25-34;Erkek;Müşteri Hizmetleri;3;6;2;4;Evet;6,6;
+K-0731;Ankara;25-34;Kadın;Pazarlama;4;7;3;5;Hayır;13,1;
+K-0732;Bursa;25-34;Kadın;Satış;3;6;3;3;Evet;13,7;
+K-0733;İstanbul;45-54;Erkek;İnsan Kaynakları;5;10;5;5;Evet;14,5;
+K-0734;Ankara;55+;Erkek;Finans;4;9;4;4;Hayır;13,5;Eğitim imkânı az
+K-0735;İzmir;55+;Kadın;Müşteri Hizmetleri;3;5;1;2;Evet;0,7;Ekip uyumu güçlü
+K-0736;Eskişehir;25-34;Belirtmek istemiyor;İnsan Kaynakları;4;9;3;4;Hayır;3,8;Ekip uyumu güçlü
+K-0737;İstanbul;25-34;Kadın;Pazarlama;4;9;2;4;Evet;8,2;Yönetim ilgili
+K-0738;Ankara;35-44;Kadın;İnsan Kaynakları;3;7;3;3;Hayır;16,2;İletişim daha iyi olabilir
+K-0739;İstanbul;25-34;Erkek;Bilgi İşlem;4;8;4;5;Evet;8,5;
+K-0740;İstanbul;25-34;Kadın;Pazarlama;4;7;4;4;Hayır;6,0;Ücretler düşük
+K-0741;İstanbul;18-24;Kadın;Finans;3;5;2;3;Evet;8,5;
+K-0742;İstanbul;18-24;Erkek;Müşteri Hizmetleri;2;4;2;3;Evet;6,4;
+K-0743;Antalya;35-44;Kadın;Müşteri Hizmetleri;2;3;3;2;Hayır;15,7;Ücretler düşük
+K-0744;İzmir;45-54;Kadın;İnsan Kaynakları;5;9;3;5;Hayır;10,1;Ekip uyumu güçlü
+K-0745;İzmir;35-44;Erkek;Pazarlama;5;10;3;4;Hayır;4,5;Ücretler düşük
+K-0746;İstanbul;45-54;Kadın;Operasyon;2;4;3;3;Hayır;7,1;Ücretler düşük
+K-0747;Ankara;18-24;Erkek;İnsan Kaynakları;3;5;2;3;Hayır;9,2;
+K-0748;İstanbul;25-34;Kadın;Bilgi İşlem;4;9;4;4;Evet;14,4;Ücretler düşük
+K-0749;Ankara;35-44;Erkek;Pazarlama;5;10;5;5;Evet;8,5;
+K-0750;Ankara;18-24;Erkek;İnsan Kaynakları;5;10;5;5;Evet;5,7;Esnek çalışma çok iyi
+K-0751;İzmir;45-54;Kadın;Satış;;8;3;4;Evet;6,2;Ekip uyumu güçlü
+K-0752;İstanbul;55+;Kadın;Müşteri Hizmetleri;3;5;2;4;Evet;2,5;
+K-0753;İstanbul;25-34;Erkek;İnsan Kaynakları;3;5;3;4;Hayır;8,4;İletişim daha iyi olabilir
+K-0754;Ankara;25-34;Kadın;Finans;5;10;5;5;Evet;12,9;Yönetim ilgili
+K-0755;İstanbul;35-44;Erkek;Pazarlama;3;7;2;3;Evet;10,1;
+K-0756;İstanbul;35-44;Kadın;Operasyon;2;4;3;3;Evet;15,0;Ekip uyumu güçlü
+K-0757;İstanbul;35-44;Erkek;Finans;3;6;2;3;Evet;9,0;
+K-0758;Antalya;45-54;Erkek;Pazarlama;3;7;3;4;Hayır;0,6;İletişim daha iyi olabilir
+K-0759;İstanbul;18-24;Kadın;Müşteri Hizmetleri;3;6;3;2;Hayır;9,8;
+K-0760;Antalya;35-44;Kadın;Operasyon;2;3;2;3;Hayır;2,3;
+K-0761;Bursa;25-34;Erkek;Operasyon;3;5;3;3;Hayır;1,1;Yönetim ilgili
+K-0762;Eskişehir;25-34;Erkek;Bilgi İşlem;3;7;3;4;Hayır;6,2;Ücretler düşük
+K-0763;İstanbul;45-54;Kadın;Müşteri Hizmetleri;3;7;3;4;Hayır;3,6;
+K-0764;İstanbul;25-34;Erkek;Müşteri Hizmetleri;2;3;1;2;Hayır;6,8;Eğitim imkânı az
+K-0765;Ankara;45-54;Kadın;Finans;4;8;4;5;Evet;1,5;Ücretler düşük
+K-0766;Bursa;25-34;Kadın;İnsan Kaynakları;5;9;3;5;Evet;12,1;
+K-0767;Antalya;25-34;Erkek;Finans;3;6;3;3;Evet;0,1;
+K-0768;Trabzon;25-34;Erkek;Pazarlama;3;6;3;3;Hayır;6,2;
+K-0769;İstanbul;45-54;Kadın;İnsan Kaynakları;4;8;4;5;Hayır;1,3;Ücretler düşük
+K-0770;İstanbul;35-44;Erkek;Bilgi İşlem;5;10;4;5;Evet;8,3;Ücretler düşük
+K-0771;Ankara;25-34;Kadın;Pazarlama;3;5;3;3;Hayır;11,9;
+K-0772;İstanbul;25-34;Kadın;Satış;3;6;1;3;Hayır;14,5;Ücretler düşük
+K-0773;Eskişehir;18-24;Kadın;Satış;3;5;2;3;Hayır;0,3;Ekip uyumu güçlü
+K-0774;İstanbul;35-44;Erkek;İnsan Kaynakları;5;10;3;5;Evet;11,6;Yönetim ilgili
+K-0775;İzmir;35-44;Erkek;Satış;3;5;3;4;Evet;13,7;Esnek çalışma çok iyi
+K-0776;Bursa;25-34;Kadın;Pazarlama;3;7;3;3;Hayır;2,3;Ekip uyumu güçlü
+K-0777;İzmir;45-54;Erkek;Finans;3;5;3;2;Evet;12,5;Ücretler düşük
+K-0778;Antalya;25-34;Kadın;Finans;3;6;3;4;Hayır;6,9;
+K-0779;İzmir;35-44;Kadın;İnsan Kaynakları;3;7;2;4;Evet;5,4;Ekip uyumu güçlü
+K-0780;İstanbul;35-44;Erkek;Finans;5;10;5;5;Evet;10,4;Esnek çalışma çok iyi
+K-0781;İstanbul;25-34;Kadın;Operasyon;3;5;1;2;Hayır;0,8;Ücretler düşük
+K-0782;Ankara;18-24;Erkek;Bilgi İşlem;4;7;4;5;Hayır;10,1;
+K-0783;Antalya;35-44;Erkek;Satış;4;9;4;5;Evet;6,8;Ekip uyumu güçlü
+K-0784;İstanbul;35-44;Kadın;Satış;3;5;3;4;Hayır;15,4;Eğitim imkânı az
+K-0785;Trabzon;25-34;Kadın;Operasyon;3;7;2;4;Hayır;15,6;
+K-0786;Bursa;35-44;Erkek;Satış;3;7;4;3;Hayır;3,7;Eğitim imkânı az
+K-0787;İzmir;45-54;Kadın;Bilgi İşlem;5;10;5;4;Evet;10,0;
+K-0788;İzmir;45-54;Erkek;Müşteri Hizmetleri;2;5;1;2;Evet;15,9;Yönetim ilgili
+K-0789;Antalya;45-54;Erkek;Bilgi İşlem;5;10;4;4;Hayır;8,9;Esnek çalışma çok iyi
+K-0790;İstanbul;25-34;Kadın;Pazarlama;3;5;3;4;Hayır;11,9;Ekip uyumu güçlü
+K-0791;Eskişehir;25-34;Kadın;Pazarlama;4;7;4;5;Evet;14,3;
+K-0792;İstanbul;35-44;Erkek;Müşteri Hizmetleri;3;5;3;3;Evet;10,8;Ekip uyumu güçlü
+K-0793;Ankara;45-54;Kadın;Satış;4;7;3;5;Evet;14,5;
+K-0794;Ankara;35-44;Kadın;Finans;4;8;3;5;Hayır;12,1;Ücretler düşük
+K-0795;İstanbul;35-44;Erkek;Bilgi İşlem;4;7;4;5;Hayır;1,5;Ekip uyumu güçlü
+K-0796;Ankara;25-34;Kadın;Operasyon;4;7;3;5;Hayır;11,4;Esnek çalışma çok iyi
+K-0797;İstanbul;35-44;Erkek;Finans;3;5;2;3;Hayır;9,9;Yönetim ilgili
+K-0798;Eskişehir;45-54;Erkek;Müşteri Hizmetleri;4;9;3;4;Evet;17,4;İletişim daha iyi olabilir
+K-0799;İzmir;35-44;Erkek;Satış;4;7;2;4;Hayır;12,3;Ücretler düşük
+K-0800;Kayseri;35-44;Kadın;Operasyon;3;7;2;3;Evet;11,0;Eğitim imkânı az
+K-0801;Ankara;35-44;Kadın;Pazarlama;3;7;3;4;Evet;15,8;Esnek çalışma çok iyi
+K-0802;Kayseri;35-44;Kadın;Finans;3;5;3;4;Evet;11,1;Esnek çalışma çok iyi
+K-0803;İstanbul;25-34;Kadın;Bilgi İşlem;3;6;3;3;Evet;15,7;Ekip uyumu güçlü
+K-0804;İstanbul;25-34;Kadın;Finans;2;3;2;3;Hayır;10,8;Ücretler düşük
+K-0805;Bursa;55+;Kadın;Finans;2;4;2;3;Hayır;0,2;Esnek çalışma çok iyi
+K-0806;İstanbul;25-34;Erkek;Müşteri Hizmetleri;4;7;3;4;Evet;0,6;
+K-0807;İstanbul;25-34;Erkek;Pazarlama;4;7;4;4;Hayır;4,3;Ekip uyumu güçlü
+K-0808;İzmir;35-44;Erkek;Bilgi İşlem;3;6;1;2;Hayır;3,7;Ücretler düşük
+K-0809;Antalya;25-34;Kadın;Operasyon;3;5;2;4;Evet;8,8;Esnek çalışma çok iyi
+K-0810;İzmir;25-34;Kadın;Bilgi İşlem;5;10;3;5;Hayır;5,5;
+K-0811;İstanbul;45-54;Belirtmek istemiyor;Müşteri Hizmetleri;3;5;3;4;Evet;6,7;Ekip uyumu güçlü
+K-0812;İzmir;45-54;Kadın;Operasyon;4;9;3;4;Hayır;9,2;Yönetim ilgili
+K-0813;İstanbul;25-34;Erkek;Satış;4;7;4;4;Evet;17,5;Ekip uyumu güçlü
+K-0814;Ankara;25-34;Erkek;Bilgi İşlem;4;8;3;5;Hayır;3,3;
+K-0815;Antalya;45-54;Kadın;Operasyon;4;7;4;5;Evet;15,6;Ekip uyumu güçlü
+K-0816;İstanbul;25-34;Erkek;Finans;3;6;3;3;Hayır;12,9;
+K-0817;Ankara;25-34;Kadın;Satış;3;7;2;4;Evet;16,6;
+K-0818;Ankara;45-54;Belirtmek istemiyor;İnsan Kaynakları;4;8;3;4;Evet;0,1;İletişim daha iyi olabilir
+K-0819;İstanbul;35-44;Kadın;Pazarlama;5;9;3;5;Hayır;5,3;
+K-0820;Eskişehir;35-44;Kadın;İnsan Kaynakları;5;10;3;5;Evet;13,7;Ekip uyumu güçlü
+K-0821;Eskişehir;35-44;Erkek;İnsan Kaynakları;4;9;3;5;Evet;2,0;Ekip uyumu güçlü
+K-0822;İstanbul;35-44;Kadın;Finans;4;9;3;5;Hayır;9,9;Yönetim ilgili
+K-0823;Trabzon;45-54;Kadın;İnsan Kaynakları;5;10;3;5;Hayır;7,0;Ücretler düşük
+K-0824;Bursa;35-44;Erkek;Satış;3;5;3;4;Evet;2,6;Ekip uyumu güçlü
+K-0825;İstanbul;35-44;Kadın;Finans;4;9;3;5;Evet;5,9;Ekip uyumu güçlü
+K-0826;İstanbul;35-44;Erkek;İnsan Kaynakları;;6;3;3;Evet;3,6;Yönetim ilgili
+K-0827;İstanbul;45-54;Kadın;Satış;4;9;3;4;Evet;10,9;Ücretler düşük
+K-0828;İstanbul;35-44;Kadın;İnsan Kaynakları;4;7;4;4;Hayır;0,9;Yönetim ilgili
+K-0829;İstanbul;55+;Erkek;Pazarlama;5;10;4;5;Evet;4,1;Eğitim imkânı az
+K-0830;İstanbul;45-54;Erkek;Pazarlama;3;5;3;4;Hayır;0,1;
+K-0831;Trabzon;35-44;Erkek;Satış;4;8;3;4;Hayır;13,7;Eğitim imkânı az
+K-0832;İstanbul;35-44;Erkek;Müşteri Hizmetleri;3;7;4;3;Hayır;9,6;
+K-0833;Trabzon;25-34;Kadın;Satış;3;6;3;3;Hayır;13,8;Ücretler düşük
+K-0834;Kayseri;35-44;Kadın;Operasyon;3;7;2;4;Evet;15,8;Yönetim ilgili
+K-0835;İstanbul;55+;Erkek;Finans;3;7;3;2;Hayır;9,3;
+K-0836;İstanbul;35-44;Erkek;Pazarlama;3;6;3;3;Evet;14,8;Yönetim ilgili
+K-0837;Trabzon;45-54;Kadın;Müşteri Hizmetleri;4;7;3;4;Evet;10,3;Ücretler düşük
+K-0838;Ankara;25-34;Kadın;Müşteri Hizmetleri;4;9;4;5;Evet;16,3;İletişim daha iyi olabilir
+K-0839;İstanbul;45-54;Kadın;Finans;3;7;3;3;Hayır;15,6;
+K-0840;Ankara;25-34;Erkek;Müşteri Hizmetleri;3;6;3;3;Hayır;11,2;
+K-0841;Bursa;45-54;Kadın;Finans;4;7;4;5;Hayır;6,7;
+K-0842;Bursa;25-34;Erkek;Müşteri Hizmetleri;3;7;2;3;Hayır;14,3;Yönetim ilgili
+K-0843;İzmir;35-44;Erkek;Finans;4;8;3;3;Evet;5,6;Ücretler düşük
+K-0844;Antalya;18-24;Kadın;Operasyon;3;6;4;4;Evet;7,1;Esnek çalışma çok iyi
+K-0845;İstanbul;35-44;Erkek;Pazarlama;4;9;3;3;Hayır;4,9;Ekip uyumu güçlü
+K-0846;İstanbul;25-34;Kadın;İnsan Kaynakları;4;9;4;5;Evet;6,4;Ekip uyumu güçlü
+K-0847;Ankara;45-54;Kadın;Pazarlama;4;9;4;3;Hayır;8,1;
+K-0848;Bursa;25-34;Kadın;Bilgi İşlem;4;8;3;5;Hayır;3,7;Esnek çalışma çok iyi
+K-0849;Kayseri;35-44;Kadın;Bilgi İşlem;5;9;4;5;Hayır;11,2;Eğitim imkânı az
+K-0850;Bursa;45-54;Kadın;Satış;3;6;2;3;Hayır;1,4;Ekip uyumu güçlü
+K-0851;İstanbul;18-24;Erkek;Finans;4;7;3;5;Hayır;10,3;
+K-0852;İstanbul;25-34;Belirtmek istemiyor;Satış;4;8;3;3;Evet;8,6;
+K-0853;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;7;2;3;Hayır;13,0;Ücretler düşük
+K-0854;İstanbul;18-24;Erkek;İnsan Kaynakları;3;5;2;3;Hayır;9,3;İletişim daha iyi olabilir
+K-0855;Ankara;45-54;Kadın;Finans;4;9;3;4;Evet;11,2;İletişim daha iyi olabilir
+K-0856;İstanbul;25-34;Kadın;Pazarlama;4;7;4;4;Hayır;2,8;Ücretler düşük
+K-0857;İstanbul;45-54;Belirtmek istemiyor;Operasyon;3;5;1;4;Evet;10,9;Ekip uyumu güçlü
+K-0858;İstanbul;55+;Erkek;Müşteri Hizmetleri;3;6;3;4;Hayır;4,3;Esnek çalışma çok iyi
+K-0859;Trabzon;45-54;Kadın;İnsan Kaynakları;4;8;3;3;Hayır;6,6;
+K-0860;İstanbul;55+;Erkek;Pazarlama;3;7;2;2;Hayır;12,4;Eğitim imkânı az
+K-0861;İzmir;25-34;Erkek;Pazarlama;4;8;4;5;Hayır;3,6;Esnek çalışma çok iyi
+K-0862;İstanbul;45-54;Erkek;Satış;3;5;2;4;Evet;14,9;Ekip uyumu güçlü
+K-0863;Ankara;45-54;Kadın;İnsan Kaynakları;4;7;3;5;Evet;4,8;İletişim daha iyi olabilir
+K-0864;Ankara;45-54;Kadın;Operasyon;3;6;2;3;Evet;16,8;
+K-0865;Trabzon;25-34;Kadın;Müşteri Hizmetleri;3;7;3;4;Evet;16,1;Ekip uyumu güçlü
+K-0866;İstanbul;25-34;Kadın;Pazarlama;5;10;4;5;Hayır;2,2;
+K-0867;Ankara;35-44;Kadın;Bilgi İşlem;4;9;4;4;Hayır;2,9;Eğitim imkânı az
+K-0868;Antalya;55+;Erkek;İnsan Kaynakları;3;6;4;4;Hayır;14,4;Yönetim ilgili
+K-0869;İstanbul;25-34;Belirtmek istemiyor;İnsan Kaynakları;4;9;4;4;Hayır;8,1;
+K-0870;İstanbul;25-34;Erkek;Bilgi İşlem;3;7;3;3;Hayır;16,7;
+K-0871;İstanbul;45-54;Erkek;İnsan Kaynakları;3;6;2;5;Evet;5,2;Ekip uyumu güçlü
+K-0872;Ankara;35-44;Erkek;Satış;4;9;4;5;Hayır;14,9;
+K-0873;Trabzon;25-34;Erkek;Bilgi İşlem;5;10;5;5;Hayır;16,9;
+K-0874;İstanbul;25-34;Kadın;Satış;4;8;4;5;Hayır;17,3;Esnek çalışma çok iyi
+K-0875;Ankara;25-34;Erkek;Müşteri Hizmetleri;2;4;1;3;Hayır;10,8;Ekip uyumu güçlü
+K-0876;İstanbul;35-44;Erkek;Satış;3;5;2;3;Hayır;13,1;Eğitim imkânı az
+K-0877;İstanbul;35-44;Kadın;Pazarlama;4;9;3;5;Hayır;2,0;
+K-0878;İzmir;45-54;Kadın;Satış;4;9;3;5;Hayır;16,9;Ücretler düşük
+K-0879;İstanbul;25-34;Kadın;Finans;3;6;2;3;Evet;3,9;
+K-0880;Trabzon;35-44;Erkek;Bilgi İşlem;5;10;5;4;Evet;0,2;
+K-0881;İstanbul;25-34;Kadın;Operasyon;2;3;2;3;Hayır;14,2;Ekip uyumu güçlü
+K-0882;Ankara;35-44;Kadın;İnsan Kaynakları;4;8;4;3;Hayır;12,1;İletişim daha iyi olabilir
+K-0883;İzmir;45-54;Erkek;Müşteri Hizmetleri;1;1;1;2;Hayır;8,1;Eğitim imkânı az
+K-0884;İzmir;25-34;Erkek;Pazarlama;3;5;4;3;Hayır;3,3;Ekip uyumu güçlü
+K-0885;İstanbul;35-44;Kadın;Finans;4;8;3;4;Evet;2,5;Esnek çalışma çok iyi
+K-0886;İstanbul;45-54;Erkek;Satış;3;7;1;4;Hayır;7,8;
+K-0887;Ankara;35-44;Erkek;Bilgi İşlem;4;8;4;4;Hayır;15,4;
+K-0888;İzmir;25-34;Kadın;İnsan Kaynakları;4;9;3;4;Hayır;14,2;Eğitim imkânı az
+K-0889;İstanbul;25-34;Erkek;Satış;3;5;3;3;Evet;1,6;
+K-0890;Trabzon;25-34;Erkek;Operasyon;3;7;2;3;Evet;17,5;Eğitim imkânı az
+K-0891;İstanbul;25-34;Erkek;Pazarlama;3;7;3;4;Hayır;5,2;
+K-0892;İstanbul;35-44;Erkek;İnsan Kaynakları;5;10;4;4;Evet;3,5;Esnek çalışma çok iyi
+K-0893;İstanbul;55+;Kadın;Finans;4;8;3;4;Evet;14,1;
+K-0894;İstanbul;25-34;Kadın;Finans;3;6;2;4;Hayır;1,6;Esnek çalışma çok iyi
+K-0895;Antalya;25-34;Kadın;Bilgi İşlem;4;7;4;3;Evet;4,7;
+K-0896;İstanbul;45-54;Kadın;Operasyon;3;5;3;4;Hayır;13,8;İletişim daha iyi olabilir
+K-0897;İstanbul;35-44;Erkek;Pazarlama;5;10;4;5;Evet;12,5;
+K-0898;Trabzon;35-44;Erkek;Müşteri Hizmetleri;2;5;3;3;Evet;10,6;
+K-0899;İstanbul;45-54;Erkek;Müşteri Hizmetleri;3;6;2;3;Hayır;13,3;
+K-0900;İstanbul;35-44;Kadın;Bilgi İşlem;5;10;4;5;Evet;2,2;Yönetim ilgili
+K-0901;Ankara;45-54;Erkek;Müşteri Hizmetleri;3;7;3;4;Evet;16,5;Eğitim imkânı az
+K-0902;Eskişehir;25-34;Erkek;Satış;3;7;3;3;Evet;14,7;
+K-0903;Kayseri;35-44;Erkek;Finans;3;6;3;4;Evet;7,0;Ekip uyumu güçlü
+K-0904;İstanbul;25-34;Erkek;Bilgi İşlem;3;6;2;4;Hayır;8,5;Ücretler düşük
+K-0905;İstanbul;18-24;Erkek;Finans;2;3;2;3;Hayır;5,8;Yönetim ilgili
+K-0906;İzmir;25-34;Erkek;Bilgi İşlem;3;6;3;4;Hayır;9,1;Eğitim imkânı az
+K-0907;İstanbul;18-24;Erkek;Satış;3;6;2;4;Evet;7,8;İletişim daha iyi olabilir
+K-0908;İstanbul;35-44;Erkek;Satış;4;7;2;4;Hayır;7,8;Ekip uyumu güçlü
+K-0909;İstanbul;25-34;Erkek;Operasyon;3;5;1;2;Evet;9,9;Esnek çalışma çok iyi
+K-0910;Ankara;18-24;Erkek;Pazarlama;3;6;3;3;Hayır;2,3;İletişim daha iyi olabilir
+K-0911;İstanbul;25-34;Erkek;Operasyon;2;3;1;2;Hayır;9,3;Ücretler düşük
+K-0912;Ankara;35-44;Erkek;Bilgi İşlem;3;5;2;2;Hayır;3,6;Eğitim imkânı az
+K-0913;İstanbul;25-34;Erkek;Pazarlama;4;7;3;4;Evet;8,6;Esnek çalışma çok iyi
+K-0914;İzmir;25-34;Kadın;Pazarlama;4;7;3;3;Hayır;7,9;
+K-0915;İstanbul;45-54;Kadın;Pazarlama;4;9;3;5;Hayır;10,6;Eğitim imkânı az
+K-0916;Ankara;45-54;Erkek;İnsan Kaynakları;5;9;4;5;Hayır;9,2;Eğitim imkânı az
+K-0917;İstanbul;35-44;Kadın;Pazarlama;;9;3;5;Hayır;6,5;Ekip uyumu güçlü
+K-0918;Kayseri;45-54;Kadın;İnsan Kaynakları;5;10;3;5;Hayır;14,9;
+K-0919;Bursa;35-44;Erkek;Finans;4;8;4;5;Evet;7,4;Ücretler düşük
+K-0920;Ankara;35-44;Kadın;Operasyon;3;5;3;2;Evet;17,9;Esnek çalışma çok iyi
+K-0921;Antalya;25-34;Kadın;Finans;4;8;3;3;Hayır;0,6;Yönetim ilgili
+K-0922;İstanbul;25-34;Kadın;Müşteri Hizmetleri;2;4;2;3;Evet;8,5;
+K-0923;İstanbul;35-44;Erkek;İnsan Kaynakları;5;9;3;5;Evet;16,3;İletişim daha iyi olabilir
+K-0924;İzmir;35-44;Erkek;Satış;4;8;4;4;Evet;3,6;
+K-0925;İstanbul;18-24;Kadın;İnsan Kaynakları;3;5;3;3;Hayır;9,6;
+K-0926;Trabzon;45-54;Erkek;Pazarlama;5;10;4;4;Evet;7,8;Esnek çalışma çok iyi
+K-0927;İstanbul;25-34;Erkek;Operasyon;3;7;4;3;Evet;10,7;Ücretler düşük
+K-0928;Antalya;45-54;Erkek;Operasyon;3;6;2;4;Hayır;2,7;
+K-0929;Ankara;55+;Kadın;İnsan Kaynakları;3;5;2;3;Hayır;3,7;Yönetim ilgili
+K-0930;İstanbul;25-34;Kadın;İnsan Kaynakları;4;9;3;4;Hayır;2,9;
+K-0931;Bursa;55+;Erkek;Müşteri Hizmetleri;3;6;3;2;Evet;9,8;Yönetim ilgili
+K-0932;İstanbul;18-24;Erkek;Finans;4;9;4;3;Hayır;7,5;Eğitim imkânı az
+K-0933;İzmir;18-24;Belirtmek istemiyor;Operasyon;2;4;2;2;Hayır;13,4;Ekip uyumu güçlü
+K-0934;Trabzon;25-34;Kadın;Bilgi İşlem;4;9;3;4;Evet;4,0;Eğitim imkânı az
+K-0935;Ankara;45-54;Erkek;Bilgi İşlem;3;7;2;3;Hayır;13,2;Eğitim imkânı az
+K-0936;İstanbul;25-34;Kadın;Müşteri Hizmetleri;3;7;3;2;Hayır;16,0;Yönetim ilgili
+K-0937;Ankara;35-44;Kadın;Finans;3;6;3;3;Evet;4,9;
+K-0938;İstanbul;18-24;Erkek;Satış;3;5;3;4;Evet;15,8;Ekip uyumu güçlü
+K-0939;Kayseri;35-44;Erkek;Finans;3;5;1;2;Hayır;13,4;
+K-0940;Ankara;55+;Kadın;Pazarlama;5;10;5;5;Hayır;11,2;
+K-0941;İzmir;25-34;Erkek;Finans;3;6;3;3;Evet;14,8;Ekip uyumu güçlü
+K-0942;İstanbul;25-34;Kadın;İnsan Kaynakları;4;7;5;5;Evet;3,9;Ekip uyumu güçlü
+K-0943;Eskişehir;35-44;Kadın;Operasyon;3;6;4;4;Hayır;8,5;Ekip uyumu güçlü
+K-0944;Eskişehir;35-44;Kadın;Pazarlama;4;8;5;4;Hayır;2,6;Esnek çalışma çok iyi
+K-0945;Eskişehir;25-34;Kadın;Müşteri Hizmetleri;2;4;1;2;Hayır;3,4;Ekip uyumu güçlü
+K-0946;Trabzon;25-34;Erkek;Pazarlama;3;5;2;2;Hayır;15,9;Esnek çalışma çok iyi
+K-0947;İstanbul;45-54;Erkek;Bilgi İşlem;3;6;1;2;Hayır;9,4;
+K-0948;İstanbul;35-44;Erkek;Müşteri Hizmetleri;1;2;1;2;Hayır;17,6;
+K-0949;Trabzon;35-44;Erkek;Bilgi İşlem;3;6;3;4;Hayır;1,7;Ücretler düşük
+K-0950;İstanbul;45-54;Kadın;Bilgi İşlem;4;8;2;4;Hayır;3,4;Yönetim ilgili
+K-0951;İstanbul;18-24;Erkek;Pazarlama;4;8;3;5;Evet;8,0;Eğitim imkânı az
+K-0952;İzmir;45-54;Kadın;Pazarlama;4;7;4;5;Evet;6,6;Eğitim imkânı az
+K-0953;Antalya;25-34;Erkek;İnsan Kaynakları;4;9;3;4;Hayır;10,1;Ücretler düşük
+K-0954;İstanbul;45-54;Kadın;Satış;3;5;1;3;Evet;8,4;
+K-0955;İstanbul;55+;Erkek;Pazarlama;4;8;4;4;Evet;14,9;Yönetim ilgili
+K-0956;Antalya;25-34;Belirtmek istemiyor;Müşteri Hizmetleri;2;5;1;2;Hayır;0,7;Ekip uyumu güçlü
+K-0957;İzmir;45-54;Kadın;İnsan Kaynakları;5;10;4;5;Evet;6,0;
+K-0958;Ankara;45-54;Erkek;Pazarlama;;7;3;5;Evet;0,0;
+K-0959;Ankara;25-34;Erkek;Finans;3;6;3;3;Hayır;16,6;Eğitim imkânı az
+K-0960;Kayseri;25-34;Kadın;Operasyon;3;5;3;2;Hayır;14,2;Eğitim imkânı az
+K-0961;İstanbul;35-44;Kadın;Bilgi İşlem;4;9;4;4;Hayır;0,1;
+K-0962;İstanbul;35-44;Erkek;Operasyon;3;5;2;3;Hayır;6,8;Ekip uyumu güçlü
+K-0963;İstanbul;35-44;Erkek;Finans;4;9;3;4;Hayır;9,0;
+K-0964;İzmir;45-54;Erkek;Satış;3;7;3;3;Evet;15,7;Ekip uyumu güçlü
+K-0965;İstanbul;25-34;Kadın;Finans;2;4;2;2;Hayır;3,7;Ücretler düşük
+K-0966;İzmir;25-34;Kadın;Finans;3;6;2;4;Evet;16,2;İletişim daha iyi olabilir
+K-0967;Trabzon;55+;Kadın;Bilgi İşlem;4;8;2;5;Evet;17,9;İletişim daha iyi olabilir
+K-0968;İzmir;35-44;Kadın;Satış;3;7;2;4;Evet;15,9;İletişim daha iyi olabilir
+K-0969;İzmir;35-44;Kadın;Operasyon;4;9;4;4;Hayır;12,0;
+K-0970;İzmir;45-54;Erkek;İnsan Kaynakları;5;9;5;5;Evet;11,6;Eğitim imkânı az
+K-0971;Ankara;45-54;Erkek;Satış;3;7;2;3;Hayır;8,1;
+K-0972;İzmir;35-44;Kadın;Bilgi İşlem;4;9;3;4;Evet;16,9;
+K-0973;Trabzon;18-24;Erkek;Müşteri Hizmetleri;2;5;1;2;Hayır;11,0;Eğitim imkânı az
+K-0974;İzmir;45-54;Erkek;Operasyon;3;5;2;4;Evet;1,5;Ücretler düşük
+K-0975;İstanbul;25-34;Kadın;Finans;3;6;3;3;Hayır;9,6;
+K-0976;İzmir;25-34;Kadın;Pazarlama;5;10;4;4;Evet;6,3;Esnek çalışma çok iyi
+K-0977;İstanbul;18-24;Erkek;Pazarlama;5;9;5;5;Hayır;3,4;
+K-0978;İstanbul;35-44;Erkek;Satış;3;6;2;4;Evet;4,1;Ücretler düşük
+K-0979;İzmir;25-34;Kadın;Operasyon;4;9;4;5;Evet;5,7;Yönetim ilgili
+K-0980;İstanbul;18-24;Erkek;Müşteri Hizmetleri;3;6;3;2;Evet;7,2;Eğitim imkânı az
+K-0981;Kayseri;45-54;Kadın;Operasyon;3;7;2;4;Hayır;8,9;Eğitim imkânı az
+K-0982;Eskişehir;45-54;Kadın;İnsan Kaynakları;3;5;3;4;Hayır;7,7;Ekip uyumu güçlü
+K-0983;Ankara;18-24;Kadın;Finans;3;5;2;4;Evet;1,7;
+K-0984;Bursa;25-34;Kadın;Bilgi İşlem;5;10;4;5;Hayır;5,8;Yönetim ilgili
+K-0985;İstanbul;18-24;Kadın;Operasyon;3;6;4;4;Hayır;5,5;Yönetim ilgili
+K-0986;İstanbul;18-24;Kadın;Pazarlama;5;10;4;4;Evet;11,8;Ekip uyumu güçlü
+K-0987;İstanbul;25-34;Kadın;Bilgi İşlem;4;9;2;4;Hayır;12,7;Eğitim imkânı az
+K-0988;Ankara;35-44;Erkek;Bilgi İşlem;3;7;3;3;Hayır;16,1;Ekip uyumu güçlü
+K-0989;Ankara;35-44;Kadın;Finans;5;9;4;5;Evet;8,7;Yönetim ilgili
+K-0990;İstanbul;45-54;Kadın;Satış;4;9;3;4;Hayır;14,6;Yönetim ilgili
+K-0991;Ankara;45-54;Erkek;Müşteri Hizmetleri;3;5;2;2;Hayır;10,3;Eğitim imkânı az
+K-0992;İstanbul;18-24;Erkek;Finans;4;8;3;3;Evet;8,6;İletişim daha iyi olabilir
+K-0993;Trabzon;25-34;Kadın;Satış;3;5;2;4;Evet;1,1;Yönetim ilgili
+K-0994;İzmir;25-34;Kadın;Finans;3;7;2;3;Hayır;5,1;Ekip uyumu güçlü
+K-0995;Ankara;35-44;Belirtmek istemiyor;Bilgi İşlem;5;9;4;4;Evet;1,5;
+K-0996;Bursa;35-44;Kadın;Finans;3;6;3;4;Evet;17,5;Ücretler düşük
+K-0997;İzmir;25-34;Kadın;Pazarlama;5;10;5;4;Evet;13,7;
+K-0998;Ankara;18-24;Erkek;Pazarlama;5;10;5;5;Evet;8,2;
+K-0999;İstanbul;35-44;Erkek;Pazarlama;4;8;3;5;Hayır;13,6;Esnek çalışma çok iyi
+K-1000;İstanbul;18-24;Kadın;Operasyon;2;4;2;3;Evet;8,7;
+K-1001;İstanbul;25-34;Kadın;İnsan Kaynakları;4;7;2;3;Evet;13,8;
+K-1002;Ankara;25-34;Erkek;Satış;4;7;2;3;Evet;9,3;Esnek çalışma çok iyi
+K-1003;İstanbul;45-54;Kadın;Bilgi İşlem;5;10;3;4;Evet;17,3;
+K-1004;Ankara;25-34;Kadın;Finans;4;9;3;4;Hayır;12,2;
+K-1005;Kayseri;35-44;Kadın;Operasyon;2;4;1;3;Evet;9,7;
+K-1006;İstanbul;25-34;Erkek;Satış;3;6;3;4;Hayır;0,4;Ekip uyumu güçlü
+K-1007;Ankara;45-54;Erkek;Pazarlama;4;9;4;4;Hayır;16,9;Esnek çalışma çok iyi
+K-1008;Bursa;18-24;Erkek;Bilgi İşlem;3;5;3;3;Hayır;6,3;Esnek çalışma çok iyi
+K-1009;İstanbul;25-34;Kadın;Bilgi İşlem;4;7;3;4;Hayır;14,4;
+K-1010;Kayseri;45-54;Erkek;Pazarlama;4;9;4;4;Evet;10,6;Ekip uyumu güçlü
+K-1011;Bursa;45-54;Erkek;Müşteri Hizmetleri;3;7;2;2;Evet;10,0;Eğitim imkânı az
+K-1012;Ankara;18-24;Kadın;Pazarlama;3;5;3;4;Evet;8,0;Ücretler düşük
+K-1013;Bursa;35-44;Kadın;Operasyon;3;5;2;3;Hayır;5,4;
+K-1014;İstanbul;25-34;Kadın;Operasyon;2;5;2;4;Hayır;5,2;
+K-1015;İstanbul;25-34;Kadın;Operasyon;3;5;4;3;Evet;17,4;
+K-1016;İzmir;18-24;Kadın;Operasyon;2;3;2;3;Hayır;1,8;Eğitim imkânı az
+K-1017;Antalya;25-34;Erkek;Satış;4;8;4;5;Evet;15,4;İletişim daha iyi olabilir
+K-1018;İstanbul;25-34;Erkek;İnsan Kaynakları;4;7;3;5;Evet;11,0;İletişim daha iyi olabilir
+K-1019;İstanbul;45-54;Erkek;Operasyon;3;7;2;3;Hayır;16,0;Yönetim ilgili
+K-1020;İzmir;45-54;Kadın;Operasyon;3;6;2;4;Evet;8,4;Yönetim ilgili
+K-1021;İstanbul;35-44;Erkek;Pazarlama;3;7;3;3;Evet;0,0;Ekip uyumu güçlü
+K-1022;Ankara;25-34;Kadın;Operasyon;3;7;2;3;Evet;8,8;Ücretler düşük
+K-1023;İstanbul;35-44;Erkek;Müşteri Hizmetleri;3;7;2;2;Hayır;16,5;Ücretler düşük
+K-1024;İstanbul;55+;Erkek;İnsan Kaynakları;3;7;3;4;Hayır;9,8;
+K-1025;İstanbul;55+;Kadın;Müşteri Hizmetleri;4;9;3;4;Hayır;15,2;Yönetim ilgili
+K-1026;İstanbul;25-34;Belirtmek istemiyor;Müşteri Hizmetleri;2;3;1;1;Hayır;4,2;
+K-1027;Antalya;35-44;Erkek;Bilgi İşlem;4;9;4;5;Hayır;12,8;
+K-1028;İstanbul;35-44;Kadın;Finans;3;6;3;3;Hayır;10,9;
+K-1029;Antalya;25-34;Kadın;Finans;3;7;2;3;Hayır;8,2;Ekip uyumu güçlü
+K-1030;İzmir;45-54;Kadın;Müşteri Hizmetleri;2;5;1;2;Hayır;6,4;Esnek çalışma çok iyi
+K-1031;İstanbul;25-34;Erkek;Satış;3;6;2;4;Evet;0,8;Esnek çalışma çok iyi
+K-1032;İzmir;18-24;Erkek;Bilgi İşlem;3;7;2;4;Hayır;12,3;İletişim daha iyi olabilir
+K-1033;Bursa;55+;Erkek;Satış;3;6;2;3;Evet;7,6;İletişim daha iyi olabilir
+K-1034;İstanbul;25-34;Kadın;Müşteri Hizmetleri;1;2;1;1;Hayır;9,9;Ücretler düşük
+K-1035;İstanbul;18-24;Kadın;Pazarlama;5;10;3;4;Evet;17,7;İletişim daha iyi olabilir
+K-1036;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;7;2;2;Hayır;15,6;Esnek çalışma çok iyi
+K-1037;İzmir;35-44;Kadın;Pazarlama;3;7;3;4;Hayır;9,0;Esnek çalışma çok iyi
+K-1038;İstanbul;35-44;Kadın;Pazarlama;3;6;3;3;Evet;3,0;Ücretler düşük
+K-1039;Trabzon;25-34;Kadın;Bilgi İşlem;4;8;4;4;Evet;6,5;İletişim daha iyi olabilir
+K-1040;Ankara;35-44;Erkek;İnsan Kaynakları;3;5;2;3;Hayır;11,6;Eğitim imkânı az
+K-1041;İstanbul;25-34;Kadın;İnsan Kaynakları;4;7;4;4;Hayır;11,7;
+K-1042;İstanbul;18-24;Erkek;Müşteri Hizmetleri;3;7;3;2;Evet;1,6;İletişim daha iyi olabilir
+K-1043;Kayseri;25-34;Erkek;Satış;3;7;3;3;Evet;17,3;Eğitim imkânı az
+K-1044;Antalya;18-24;Erkek;Operasyon;4;7;2;3;Hayır;3,0;Yönetim ilgili
+K-1045;Trabzon;45-54;Erkek;Finans;4;9;4;4;Hayır;11,5;İletişim daha iyi olabilir
+K-1046;Bursa;18-24;Kadın;İnsan Kaynakları;4;9;2;3;Hayır;4,0;
+K-1047;Ankara;18-24;Kadın;Satış;4;8;3;4;Hayır;17,6;Eğitim imkânı az
+K-1048;Ankara;18-24;Erkek;Finans;4;8;3;3;Evet;5,9;Esnek çalışma çok iyi
+K-1049;Antalya;25-34;Kadın;Bilgi İşlem;4;8;4;4;Evet;10,0;Eğitim imkânı az
+K-1050;Eskişehir;45-54;Erkek;Operasyon;3;6;3;3;Evet;9,1;Eğitim imkânı az
+K-1051;İstanbul;18-24;Erkek;Finans;3;7;2;4;Hayır;6,6;Esnek çalışma çok iyi
+K-1052;Ankara;35-44;Erkek;Müşteri Hizmetleri;2;4;2;3;Evet;6,8;Yönetim ilgili
+K-1053;İzmir;18-24;Kadın;Finans;4;7;3;4;Evet;4,1;Esnek çalışma çok iyi
+K-1054;Kayseri;25-34;Kadın;Satış;5;10;3;4;Evet;6,2;Esnek çalışma çok iyi
+K-1055;Antalya;45-54;Erkek;Satış;3;5;3;4;Hayır;11,0;Eğitim imkânı az
+K-1056;İzmir;25-34;Kadın;Finans;3;5;3;4;Evet;12,7;
+K-1057;Ankara;25-34;Kadın;Satış;5;10;4;4;Evet;2,5;Esnek çalışma çok iyi
+K-1058;İstanbul;35-44;Erkek;Operasyon;3;7;3;3;Evet;2,6;Esnek çalışma çok iyi
+K-1059;Ankara;45-54;Kadın;Bilgi İşlem;3;6;3;3;Hayır;13,7;Esnek çalışma çok iyi
+K-1060;İstanbul;35-44;Kadın;Operasyon;3;7;3;3;Hayır;9,0;
+K-1061;Kayseri;25-34;Erkek;Müşteri Hizmetleri;3;7;2;3;Hayır;9,8;İletişim daha iyi olabilir
+K-1062;İzmir;45-54;Erkek;Operasyon;4;9;2;4;Evet;0,7;Ekip uyumu güçlü
+K-1063;Antalya;35-44;Erkek;Satış;4;7;4;3;Evet;5,9;Ücretler düşük
+K-1064;İstanbul;25-34;Kadın;Pazarlama;3;7;2;3;Hayır;11,6;Esnek çalışma çok iyi
+K-1065;Ankara;35-44;Kadın;İnsan Kaynakları;5;10;5;5;Evet;12,2;İletişim daha iyi olabilir
+K-1066;Bursa;55+;Kadın;Bilgi İşlem;4;9;4;4;Hayır;15,1;Esnek çalışma çok iyi
+K-1067;İstanbul;25-34;Belirtmek istemiyor;Satış;3;6;3;2;Hayır;3,6;
+K-1068;Bursa;25-34;Kadın;Pazarlama;4;7;2;5;Evet;7,5;Ekip uyumu güçlü
+K-1069;İzmir;25-34;Kadın;Finans;3;6;3;4;Hayır;17,7;Ücretler düşük
+K-1070;İstanbul;25-34;Kadın;Müşteri Hizmetleri;2;5;3;3;Evet;17,1;Eğitim imkânı az
+K-1071;Bursa;55+;Kadın;İnsan Kaynakları;3;6;2;3;Evet;0,2;
+K-1072;İzmir;18-24;Erkek;Pazarlama;3;7;2;4;Evet;7,9;
+K-1073;İstanbul;25-34;Erkek;Pazarlama;4;9;3;5;Hayır;4,6;
+K-1074;Kayseri;18-24;Erkek;Pazarlama;5;10;4;5;Hayır;7,4;Yönetim ilgili
+K-1075;Ankara;25-34;Kadın;Finans;3;7;3;4;Evet;17,3;İletişim daha iyi olabilir
+K-1076;İzmir;35-44;Erkek;Operasyon;3;5;2;3;Evet;1,9;
+K-1077;Eskişehir;25-34;Erkek;Müşteri Hizmetleri;2;4;2;3;Evet;3,1;Ücretler düşük
+K-1078;Kayseri;25-34;Erkek;Bilgi İşlem;3;6;3;4;Evet;2,8;Eğitim imkânı az
+K-1079;İstanbul;45-54;Kadın;Satış;3;7;2;3;Hayır;6,1;Esnek çalışma çok iyi
+K-1080;İzmir;45-54;Kadın;Müşteri Hizmetleri;3;5;3;3;Hayır;12,3;Esnek çalışma çok iyi
+K-1081;Bursa;35-44;Kadın;İnsan Kaynakları;4;7;4;4;Evet;13,3;Ekip uyumu güçlü
+K-1082;Trabzon;25-34;Kadın;İnsan Kaynakları;4;9;4;3;Evet;13,2;Ücretler düşük
+K-1083;Eskişehir;45-54;Kadın;Finans;3;7;3;3;Hayır;14,1;Yönetim ilgili
+K-1084;Antalya;35-44;Kadın;Finans;3;6;3;3;Evet;14,0;Yönetim ilgili
+K-1085;Antalya;25-34;Kadın;Pazarlama;4;8;4;4;Hayır;4,6;Yönetim ilgili
+K-1086;İstanbul;18-24;Erkek;İnsan Kaynakları;4;7;2;3;Hayır;16,9;Yönetim ilgili
+K-1087;İstanbul;35-44;Erkek;Finans;3;5;3;3;Hayır;1,9;Ücretler düşük
+K-1088;Ankara;45-54;Kadın;Finans;3;6;1;2;Hayır;12,6;Eğitim imkânı az
+K-1089;İstanbul;45-54;Kadın;Operasyon;2;5;2;2;Hayır;10,9;Ücretler düşük
+K-1090;İzmir;35-44;Erkek;Operasyon;3;6;2;4;Evet;14,8;Eğitim imkânı az
+K-1091;Kayseri;25-34;Erkek;Operasyon;3;7;2;4;Hayır;9,4;
+K-1092;Antalya;35-44;Belirtmek istemiyor;Bilgi İşlem;3;6;4;4;Hayır;2,8;Eğitim imkânı az
+K-1093;İstanbul;25-34;Erkek;İnsan Kaynakları;4;8;4;5;Hayır;3,8;Esnek çalışma çok iyi
+K-1094;Antalya;55+;Kadın;İnsan Kaynakları;4;8;3;4;Hayır;14,6;Ekip uyumu güçlü
+K-1095;İstanbul;35-44;Erkek;Müşteri Hizmetleri;;5;3;2;Hayır;5,8;İletişim daha iyi olabilir
+K-1096;Trabzon;25-34;Erkek;Satış;4;7;3;3;Evet;0,4;Ekip uyumu güçlü
+K-1097;İstanbul;25-34;Erkek;Finans;4;8;4;5;Hayır;1,4;Eğitim imkânı az
+K-1098;İstanbul;25-34;Erkek;Müşteri Hizmetleri;3;7;3;3;Evet;10,7;
+K-1099;İstanbul;45-54;Erkek;Bilgi İşlem;;8;4;5;Evet;16,5;
+K-1100;Antalya;25-34;Erkek;Operasyon;3;5;3;4;Hayır;9,4;İletişim daha iyi olabilir
+K-1101;İstanbul;55+;Erkek;Bilgi İşlem;4;7;3;4;Evet;11,6;Esnek çalışma çok iyi
+K-1102;Antalya;18-24;Erkek;Pazarlama;5;10;5;5;Evet;12,1;Yönetim ilgili
+K-1103;İzmir;35-44;Kadın;Satış;4;7;3;4;Evet;2,8;Eğitim imkânı az
+K-1104;Trabzon;55+;Erkek;Müşteri Hizmetleri;3;5;3;3;Hayır;1,1;
+K-1105;İstanbul;35-44;Erkek;Satış;3;7;3;4;Evet;16,2;
+K-1106;Antalya;35-44;Kadın;Operasyon;3;6;3;4;Hayır;13,1;Esnek çalışma çok iyi
+K-1107;Trabzon;25-34;Kadın;Pazarlama;4;7;4;4;Hayır;15,2;Ekip uyumu güçlü
+K-1108;Kayseri;25-34;Erkek;Operasyon;4;8;3;5;Evet;7,8;İletişim daha iyi olabilir
+K-1109;İzmir;25-34;Erkek;Finans;4;8;3;4;Evet;6,1;Ekip uyumu güçlü
+K-1110;Eskişehir;45-54;Erkek;İnsan Kaynakları;4;8;5;4;Hayır;7,5;
+K-1111;Ankara;25-34;Kadın;Operasyon;3;6;3;3;Evet;8,2;İletişim daha iyi olabilir
+K-1112;Eskişehir;18-24;Kadın;Satış;3;6;3;4;Hayır;16,6;Yönetim ilgili
+K-1113;Ankara;25-34;Erkek;İnsan Kaynakları;4;9;4;5;Hayır;12,0;Ücretler düşük
+K-1114;Ankara;45-54;Kadın;İnsan Kaynakları;;8;4;4;Hayır;3,8;
+K-1115;İstanbul;35-44;Kadın;İnsan Kaynakları;4;7;4;4;Hayır;11,0;
+K-1116;Ankara;45-54;Kadın;Müşteri Hizmetleri;2;4;2;1;Hayır;9,6;Ücretler düşük
+K-1117;Trabzon;25-34;Kadın;Müşteri Hizmetleri;2;4;1;2;Hayır;6,0;
+K-1118;Ankara;25-34;Kadın;Pazarlama;5;10;5;5;Hayır;6,5;Yönetim ilgili
+K-1119;İstanbul;25-34;Erkek;Bilgi İşlem;4;9;4;5;Hayır;14,6;Ücretler düşük
+K-1120;Ankara;25-34;Erkek;Operasyon;2;5;2;2;Hayır;17,7;Eğitim imkânı az
+K-1121;Ankara;35-44;Kadın;İnsan Kaynakları;3;5;3;3;Hayır;11,9;
+K-1122;Ankara;18-24;Kadın;Satış;5;9;3;5;Evet;11,3;Ücretler düşük
+K-1123;Ankara;45-54;Kadın;Pazarlama;4;9;4;3;Hayır;13,6;Esnek çalışma çok iyi
+K-1124;Ankara;18-24;Belirtmek istemiyor;Pazarlama;5;9;4;4;Hayır;9,8;Ekip uyumu güçlü
+K-1125;Ankara;25-34;Kadın;Operasyon;4;7;2;3;Evet;4,8;Ekip uyumu güçlü
+K-1126;İstanbul;25-34;Erkek;Finans;5;10;4;4;Evet;3,7;Esnek çalışma çok iyi
+K-1127;İstanbul;35-44;Erkek;Satış;4;9;3;4;Hayır;5,7;Yönetim ilgili
+K-1128;Antalya;45-54;Kadın;Müşteri Hizmetleri;3;7;2;3;Evet;2,5;Eğitim imkânı az
+K-1129;İstanbul;25-34;Erkek;Operasyon;2;4;2;3;Hayır;9,4;
+K-1130;Bursa;25-34;Erkek;Bilgi İşlem;4;8;2;4;Evet;4,5;
+K-1131;Bursa;55+;Kadın;Pazarlama;4;7;2;4;Hayır;15,0;Yönetim ilgili
+K-1132;Antalya;25-34;Belirtmek istemiyor;Operasyon;3;7;2;5;Evet;10,0;Esnek çalışma çok iyi
+K-1133;İstanbul;18-24;Erkek;Satış;4;8;2;5;Hayır;15,8;
+K-1134;İzmir;45-54;Kadın;Pazarlama;4;9;2;3;Evet;0,6;Ekip uyumu güçlü
+K-1135;Ankara;25-34;Erkek;Satış;4;8;4;3;Evet;4,5;Yönetim ilgili
+K-1136;İstanbul;45-54;Kadın;Satış;4;9;3;4;Hayır;15,6;Ekip uyumu güçlü
+K-1137;İstanbul;25-34;Kadın;İnsan Kaynakları;3;6;3;4;Hayır;4,2;Yönetim ilgili
+K-1138;Kayseri;25-34;Kadın;Operasyon;3;6;4;4;Evet;5,2;Eğitim imkânı az
+K-1139;İstanbul;35-44;Kadın;Finans;3;7;2;4;Evet;3,8;Ekip uyumu güçlü
+K-1140;İstanbul;35-44;Erkek;Satış;3;7;2;3;Evet;10,8;
+K-1141;Eskişehir;25-34;Erkek;Müşteri Hizmetleri;2;4;1;2;Hayır;11,9;Esnek çalışma çok iyi
+K-1142;Eskişehir;18-24;Erkek;Finans;4;8;2;5;Evet;16,6;İletişim daha iyi olabilir
+K-1143;İzmir;45-54;Kadın;Satış;3;5;3;4;Evet;15,3;Yönetim ilgili
+K-1144;Bursa;18-24;Kadın;Finans;;5;2;3;Hayır;9,1;
+K-1145;İzmir;25-34;Kadın;İnsan Kaynakları;5;9;4;5;Hayır;12,2;Eğitim imkânı az
+K-1146;Ankara;45-54;Kadın;Pazarlama;3;5;2;2;Hayır;9,0;
+K-1147;Eskişehir;35-44;Erkek;Finans;4;7;3;3;Hayır;5,7;
+K-1148;Trabzon;18-24;Erkek;Bilgi İşlem;3;6;3;3;Evet;2,7;
+K-1149;İstanbul;25-34;Erkek;Finans;4;7;3;5;Hayır;7,7;Ekip uyumu güçlü
+K-1150;İstanbul;18-24;Kadın;Satış;3;5;3;4;Hayır;3,6;Ekip uyumu güçlü
+K-1151;İstanbul;35-44;Erkek;Bilgi İşlem;4;9;4;4;Evet;6,6;Yönetim ilgili
+K-1152;İstanbul;25-34;Kadın;Finans;3;5;3;3;Evet;16,3;İletişim daha iyi olabilir
+K-1153;İzmir;25-34;Erkek;Pazarlama;4;8;4;4;Evet;13,0;Esnek çalışma çok iyi
+K-1154;İzmir;45-54;Belirtmek istemiyor;İnsan Kaynakları;5;10;4;5;Evet;9,7;
+K-1155;Antalya;35-44;Erkek;Pazarlama;4;7;3;5;Evet;1,5;
+K-1156;İstanbul;18-24;Erkek;Bilgi İşlem;4;9;4;4;Hayır;17,6;İletişim daha iyi olabilir
+K-1157;İstanbul;25-34;Erkek;Bilgi İşlem;4;9;2;3;Hayır;0,8;Esnek çalışma çok iyi
+K-1158;İstanbul;25-34;Erkek;Operasyon;;4;2;2;Evet;9,8;Eğitim imkânı az
+K-1159;İzmir;25-34;Erkek;Finans;3;6;1;3;Hayır;5,9;Ücretler düşük
+K-1160;Bursa;25-34;Erkek;Operasyon;3;5;2;2;Evet;15,9;Ekip uyumu güçlü
+K-1161;İstanbul;35-44;Erkek;Finans;4;8;4;4;Hayır;5,2;Esnek çalışma çok iyi
+K-1162;İzmir;25-34;Erkek;Bilgi İşlem;3;5;2;3;Hayır;16,9;Eğitim imkânı az
+K-1163;Antalya;25-34;Kadın;Pazarlama;4;7;4;4;Hayır;13,4;Eğitim imkânı az
+K-1164;İzmir;25-34;Kadın;Pazarlama;4;8;4;4;Hayır;16,6;
+K-1165;Eskişehir;25-34;Erkek;Satış;3;5;3;4;Hayır;8,8;Ücretler düşük
+K-1166;İstanbul;18-24;Erkek;Müşteri Hizmetleri;2;4;2;2;Evet;2,4;
+K-1167;İstanbul;35-44;Erkek;Operasyon;3;5;1;3;Evet;7,7;
+K-1168;İstanbul;35-44;Erkek;Operasyon;3;6;4;3;Evet;3,0;Ücretler düşük
+K-1169;Ankara;25-34;Kadın;Müşteri Hizmetleri;4;8;2;5;Evet;4,6;Yönetim ilgili
+K-1170;İstanbul;45-54;Kadın;İnsan Kaynakları;3;5;4;4;Evet;7,0;Ekip uyumu güçlü
+K-1171;İstanbul;25-34;Kadın;Satış;4;9;3;3;Evet;9,4;Esnek çalışma çok iyi
+K-1172;İzmir;25-34;Erkek;Operasyon;4;7;2;4;Hayır;8,3;Yönetim ilgili
+K-1173;İzmir;25-34;Erkek;İnsan Kaynakları;5;9;5;4;Evet;14,7;Yönetim ilgili
+K-1174;İzmir;18-24;Kadın;Pazarlama;5;10;3;5;Evet;1,8;
+K-1175;İstanbul;18-24;Kadın;Finans;;5;3;3;Hayır;4,0;
+K-1176;Antalya;35-44;Erkek;Operasyon;3;5;3;3;Evet;11,4;Esnek çalışma çok iyi
+K-1177;Ankara;35-44;Erkek;Operasyon;3;6;2;4;Hayır;0,1;Yönetim ilgili
+K-1178;Bursa;35-44;Erkek;Müşteri Hizmetleri;3;6;2;2;Hayır;9,6;Ekip uyumu güçlü
+K-1179;İstanbul;35-44;Kadın;Bilgi İşlem;4;8;3;4;Evet;12,4;
+K-1180;Ankara;35-44;Erkek;İnsan Kaynakları;4;7;2;5;Evet;3,8;Ekip uyumu güçlü
+K-1181;İstanbul;25-34;Kadın;Bilgi İşlem;5;9;4;5;Evet;5,4;
+K-1182;Ankara;25-34;Kadın;Satış;4;7;4;4;Hayır;4,1;Ekip uyumu güçlü
+K-1183;İstanbul;25-34;Kadın;İnsan Kaynakları;;5;2;2;Hayır;8,4;
+K-1184;Ankara;45-54;Erkek;Finans;3;7;2;3;Hayır;2,1;Eğitim imkânı az
+K-1185;Antalya;35-44;Kadın;Bilgi İşlem;5;10;4;4;Evet;12,3;Yönetim ilgili
+K-1186;İzmir;25-34;Kadın;Satış;3;5;1;3;Hayır;3,0;
+K-1187;Ankara;45-54;Erkek;Satış;4;7;4;4;Hayır;9,5;
+K-1188;Kayseri;25-34;Erkek;Finans;3;7;3;4;Hayır;13,8;Yönetim ilgili
+K-1189;Antalya;35-44;Kadın;Pazarlama;4;9;4;4;Hayır;12,6;İletişim daha iyi olabilir
+K-1190;İstanbul;35-44;Erkek;Operasyon;2;3;1;2;Hayır;4,5;Esnek çalışma çok iyi
+K-1191;İstanbul;25-34;Erkek;Pazarlama;3;5;2;4;Hayır;4,1;Esnek çalışma çok iyi
+K-1192;Ankara;18-24;Erkek;Pazarlama;5;9;4;4;Evet;11,1;İletişim daha iyi olabilir
+K-1193;Bursa;25-34;Erkek;Müşteri Hizmetleri;2;4;2;2;Hayır;6,9;İletişim daha iyi olabilir
+K-1194;İstanbul;25-34;Erkek;Bilgi İşlem;5;10;4;5;Hayır;17,5;
+K-1195;İstanbul;35-44;Erkek;Müşteri Hizmetleri;2;3;2;2;Evet;1,2;İletişim daha iyi olabilir
+K-1196;İzmir;45-54;Erkek;Müşteri Hizmetleri;3;6;2;2;Hayır;13,5;İletişim daha iyi olabilir
+K-1197;İstanbul;35-44;Kadın;İnsan Kaynakları;3;5;3;4;Hayır;16,0;Ekip uyumu güçlü
+K-1198;İzmir;25-34;Belirtmek istemiyor;Pazarlama;3;6;3;4;Hayır;14,0;Eğitim imkânı az
+K-1199;Ankara;45-54;Kadın;İnsan Kaynakları;4;7;3;4;Evet;15,4;İletişim daha iyi olabilir
+K-1200;Ankara;25-34;Belirtmek istemiyor;Satış;4;8;3;4;Hayır;17,0;Yönetim ilgili

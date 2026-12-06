@@ -11,6 +11,9 @@
 //   unless    the widget is used only when that slot is empty (a fallback)
 //   preview   the widget appears in the small live preview card
 //   {slot} in a title is the slot's column name; {x} / {series} the resolved field.
+//   shortBelow / short   when the time slot spans fewer days than shortBelow,
+//            `short` is merged into the widget (e.g. a monthly chart of two
+//            months turns to the automatic period); short: null leaves it out.
 // A widget whose required slot is empty is left out, and the dashboard says why.
 
 const k = (id, title, fields, extra = {}) => ({ id, type: 'kpi', title, fields, aggregation: 'sum', size: 'S', ...extra });
@@ -74,12 +77,12 @@ export const TEMPLATES = Object.freeze([
       k('tr-k2', '{measure2}', { x: '$time', y: '$measure2' }, { preview: true }),
       k('tr-k2b', 'Kayıt sayısı', { x: '$time' }, { aggregation: 'count', unless: 'measure2', preview: true }),
       k('tr-k3', 'Ortalama {measure}', { x: '$time', y: '$measure' }, { aggregation: 'avg' }),
-      k('tr-k4', 'Son çeyrek {measure}', { x: '$time', y: '$measure' }, { grain: 'quarter' }),
-      { id: 'tr-line', type: 'line', title: 'Aylık {measure} ve 3 dönem hareketli ortalama', fields: { x: '$time', y: '$measure' }, aggregation: 'sum', grain: 'month', size: 'full', options: { movingAverage: 3 }, preview: true },
-      { id: 'tr-area', type: 'area', title: '{primary} kırılımında aylık {measure}', dropLabel: 'Kategori alan grafiği', fields: { x: '$time', y: '$measure', series: '$primary' }, aggregation: 'sum', grain: 'month', seriesTopN: 5, size: 'M', options: { stack: true }, preview: true },
-      { id: 'tr-yoy', type: 'bar', title: 'Yıllara göre aylık {measure}', fields: { x: '$time', y: '$measure' }, aggregation: 'sum', compare: 'year', size: 'M' },
-      { id: 'tr-quarter', type: 'bar', title: 'Çeyreklik {measure}', fields: { x: '$time', y: '$measure' }, aggregation: 'sum', grain: 'quarter', size: 'M' },
-      { id: 'tr-heat', type: 'heatmap', title: 'Ay × {primary}: {measure}', dropLabel: 'Isı haritası', fields: { x: '$time', y: '$measure', series: '$primary' }, aggregation: 'sum', grain: 'month', size: 'M' },
+      k('tr-k4', 'Son çeyrek {measure}', { x: '$time', y: '$measure' }, { grain: 'quarter', shortBelow: 270, short: { title: 'Medyan {measure}', aggregation: 'median', grain: null } }),
+      { id: 'tr-line', type: 'line', title: 'Aylık {measure} ve 3 dönem hareketli ortalama', fields: { x: '$time', y: '$measure' }, aggregation: 'sum', grain: 'month', size: 'full', options: { movingAverage: 3 }, preview: true, shortBelow: 120, short: { title: '{measure} ve 3 dönem hareketli ortalama', grain: 'auto' } },
+      { id: 'tr-area', type: 'area', title: '{primary} kırılımında aylık {measure}', dropLabel: 'Kategori alan grafiği', fields: { x: '$time', y: '$measure', series: '$primary' }, aggregation: 'sum', grain: 'month', seriesTopN: 5, size: 'M', options: { stack: true }, preview: true, shortBelow: 120, short: { title: '{primary} kırılımında {measure}', grain: 'auto' } },
+      { id: 'tr-yoy', type: 'bar', title: 'Yıllara göre aylık {measure}', fields: { x: '$time', y: '$measure' }, aggregation: 'sum', compare: 'year', size: 'M', shortBelow: 395, short: null },
+      { id: 'tr-quarter', type: 'bar', title: 'Çeyreklik {measure}', fields: { x: '$time', y: '$measure' }, aggregation: 'sum', grain: 'quarter', size: 'M', shortBelow: 270, short: null },
+      { id: 'tr-heat', type: 'heatmap', title: 'Ay × {primary}: {measure}', dropLabel: 'Isı haritası', fields: { x: '$time', y: '$measure', series: '$primary' }, aggregation: 'sum', grain: 'month', size: 'M', shortBelow: 120, short: { title: 'Dönem × {primary}: {measure}', grain: 'auto' } },
       { id: 'tr-ins', type: 'insights', title: 'İçgörüler', fields: { x: '$time', y: '$measure', series: '$primary?', target: '$target?' }, aggregation: 'sum', size: 'full' },
     ],
   },

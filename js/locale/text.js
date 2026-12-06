@@ -3,9 +3,21 @@
 
 export const LOCALE = 'tr-TR';
 
-// Always map case with the Turkish locale (İ/i, I/ı).
+// Always map case with the Turkish locale (İ/i, I/ı). Locale-aware case
+// mapping is slow and data repeats the same few thousand words over many rows,
+// so results are kept (pure ASCII without capitals needs no mapping at all).
+const lowerCache = new Map();
+const PLAIN = /^[\x00-\x40\x5b-\x7f]*$/;
 export function lowerTR(value) {
-  return String(value ?? '').toLocaleLowerCase(LOCALE);
+  const s = String(value ?? '');
+  if (s.length < 64 && PLAIN.test(s)) return s;
+  let out = lowerCache.get(s);
+  if (out === undefined) {
+    if (lowerCache.size > 50000) lowerCache.clear();
+    out = s.toLocaleLowerCase(LOCALE);
+    lowerCache.set(s, out);
+  }
+  return out;
 }
 
 export function upperTR(value) {

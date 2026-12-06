@@ -2,11 +2,11 @@
 // drawn from the user's own clean data; the best fit carries "Önerilen".
 // Templates the data cannot support are greyed out with the reason.
 // Choosing one writes the dashboard configuration (store.dashboard) and opens step 5.
-import { el } from './dom.js?v=10.1';
-import { createWidget } from '../charts/widget.js?v=10.1';
-import { TEMPLATES, templateById } from '../templates/definitions.js?v=10.1';
-import { describeFields, mapSlots, rankTemplates, instantiate, buildDashboard, customizationsLost, dataKeyOf, SLOTS } from '../templates/mapper.js?v=10.1';
-import { formatCount } from '../locale/numbers.js?v=10.1';
+import { el } from './dom.js?v=11.0';
+import { createWidget } from '../charts/widget.js?v=11.0';
+import { TEMPLATES, templateById } from '../templates/definitions.js?v=11.0';
+import { describeFields, mapSlots, rankTemplates, instantiate, buildDashboard, customizationsLost, dataKeyOf, SLOTS } from '../templates/mapper.js?v=11.0';
+import { formatCount } from '../locale/numbers.js?v=11.0';
 
 const STEP = 3;
 
@@ -151,6 +151,7 @@ export function createTemplateView({ store, router }) {
     const usable = info.ranked.filter((x) => x.fit.ok).length;
     root.replaceChildren(
       el('p', { class: 'tpl-intro', text: `${formatCount(clean.rows.length)} satırlık temiz verinle ${formatCount(usable)} / ${formatCount(info.ranked.length)} şablon kullanılabilir. Önizlemeler senin verinden çizilir.` }),
+      ...(info.mapping?.slots?.measure ? [] : [el('p', { class: 'warn-box', role: 'note', text: 'Verinde sayısal ölçü kolonu yok; dashboard yalnızca kayıt sayılarını gösterebilir. Sayı içeren bir kolon metin olarak algılandıysa Analiz adımında tipini “Tam sayı” veya “Ondalık sayı”, rolünü “Ölçü” yap.' })]),
       slotPanel(info),
       el('div', { class: 'tpl-grid' }, info.ranked.map((entry) => card(entry, info, current))),
     );

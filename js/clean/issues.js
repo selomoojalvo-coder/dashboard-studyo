@@ -4,12 +4,12 @@
 // examples, the options and the default choice. Also builds and updates the
 // cleaning plan (user approvals). Pure module: worker and Node tests.
 
-import { typeFamily, DATE_FORM_LABELS } from '../profile/type-detect.js?v=10.1';
-import { quantileSorted } from '../profile/stats.js?v=10.1';
-import { formatCount, formatNumber, formatPercent } from '../locale/numbers.js?v=10.1';
-import { compareTR } from '../locale/text.js?v=10.1';
-import { readDateParts } from '../locale/dates.js?v=10.1';
-import { hasInvisible, stripInvisible, fixSpaces, tidy, spellingKey, isBlankCell, readCell, displayValue, showRaw } from './normalize.js?v=10.1';
+import { typeFamily, DATE_FORM_LABELS } from '../profile/type-detect.js?v=11.0';
+import { quantileSorted } from '../profile/stats.js?v=11.0';
+import { formatCount, formatNumber, formatPercent } from '../locale/numbers.js?v=11.0';
+import { compareTR } from '../locale/text.js?v=11.0';
+import { readDateParts } from '../locale/dates.js?v=11.0';
+import { hasInvisible, stripInvisible, fixSpaces, tidy, spellingKey, isBlankCell, readCell, displayValue, showRaw } from './normalize.js?v=11.0';
 
 export const CLEAN_SCHEMA = 1;
 const EXAMPLES = 3;

@@ -3,9 +3,9 @@
 // a cached older app.js cannot leave them without a worker.
 // The worker starts on first use; restart() (used to cancel a parse) terminates
 // it and the next request starts a fresh one.
-import { createWorkerClient } from './worker-client.js?v=10.1';
+import { createWorkerClient } from './worker-client.js?v=11.0';
 
-const WORKER_URL = new URL('../../workers/analysis.worker.js?v=10.1', import.meta.url);
+const WORKER_URL = new URL('../../workers/analysis.worker.js?v=11.0', import.meta.url);
 let client = null;
 
 function current() {

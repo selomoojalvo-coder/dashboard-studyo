@@ -73,6 +73,7 @@ main {
   gap: var(--s1) var(--s5);
   justify-content: space-between;
 }
+.app-footer a { color: var(--accentInk); text-underline-offset: 2px; }
 
 /* Grids (used from step 6 on) */
 .grid { display: grid; gap: var(--s3); margin-top: var(--s3); }

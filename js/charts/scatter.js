@@ -1,21 +1,35 @@
 // Scatter: fields.x and fields.y are measures; fields.size scales the dots,
 // fields.series colours them. With fields.detail, rows are grouped per value
 // of that column first (one dot per group).
-import { scatterPoints } from './aggregate.js?v=10.1';
-import { describeScatter } from './describe.js?v=10.1';
-import { baseOption, axisStyle, gridFor, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=10.1';
-import { compareTR } from '../locale/text.js?v=10.1';
+import { scatterPoints } from './aggregate.js?v=11.0';
+import { describeScatter } from './describe.js?v=11.0';
+import { baseOption, axisStyle, gridFor, colorOf, fmtFull, fmtShort, formatFor, tipRow, escapeHtml } from './common.js?v=11.0';
+import { compareTR } from '../locale/text.js?v=11.0';
+import { formatCount } from '../locale/numbers.js?v=11.0';
 
 export const kind = 'echarts';
 
+// Row-level scatters of large tables draw an even sample: tens of thousands of
+// dots are unreadable and slow on a phone. The summary (correlation) still
+// uses every point.
+export const MAX_DRAWN_POINTS = 4000;
+export function samplePoints(points, max = MAX_DRAWN_POINTS) {
+  if (points.length <= max) return points;
+  const step = points.length / max;
+  const out = new Array(max);
+  for (let i = 0; i < max; i++) out[i] = points[Math.floor(i * step)];
+  return out;
+}
+
 export function prepare(tbl, widget) {
   const f = widget.fields ?? {};
-  const points = scatterPoints(tbl, widget);
+  const all = scatterPoints(tbl, widget);
+  const points = samplePoints(all);
   const aggs = [widget.aggregation ?? 'sum'].flat();
   const grouped = Boolean(f.detail);
   const fmt = (m, i) => (m ? formatFor(tbl, { ...widget, format: undefined }, m, { aggregation: grouped ? aggs[i] ?? aggs[0] : 'sum' }) : null);
   const groups = [...new Set(points.map((p) => p.series))].sort((a, b) => (a === null ? 1 : b === null ? -1 : compareTR(a, b)));
-  return { points, groups, x: f.x, y: [f.y].flat()[0], size: f.size ?? null, detail: f.detail ?? null, series: f.series ?? null, fx: fmt(f.x, 0), fy: fmt([f.y].flat()[0], 1), fz: fmt(f.size, 2), empty: !points.length };
+  return { points, groups, x: f.x, y: [f.y].flat()[0], size: f.size ?? null, detail: f.detail ?? null, series: f.series ?? null, fx: fmt(f.x, 0), fy: fmt([f.y].flat()[0], 1), fz: fmt(f.size, 2), all, sampled: points.length < all.length, empty: !points.length };
 }
 
 export function data(model) {
@@ -27,12 +41,15 @@ export function data(model) {
   };
 }
 
-export const summary = (model) => describeScatter(model.points, { x: model.x, y: model.y });
+export const summary = (model) => {
+  const text = describeScatter(model.all ?? model.points, { x: model.x, y: model.y });
+  return model.sampled ? `${text} Grafikte ${formatCount(model.points.length)} / ${formatCount(model.all.length)} nokta (eşit aralıklı örneklem) çizildi.` : text;
+};
 
 export function option(model, ctx) {
   const ax = axisStyle(ctx);
   const sizes = model.points.map((p) => p.size).filter(Number.isFinite);
-  const zMax = sizes.length ? Math.max(...sizes) : 0;
+  const zMax = sizes.reduce((a, b) => (b > a ? b : a), 0);
   const symbolSize = (p) => (model.size && zMax > 0 && Number.isFinite(p.size) && p.size > 0 ? 8 + 30 * Math.sqrt(p.size / zMax) : ctx.touch ? 10 : 8);
   const large = model.points.length > 2000;
   const legend = model.groups.length > 1;

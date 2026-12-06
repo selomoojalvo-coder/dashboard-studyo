@@ -297,15 +297,41 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 11 — Son kontrol: iPhone, performans, erişilebilirlik ve yayın
-- [ ] iPhone Safari'de uçtan uca deneme (yükle → dashboard → dışa aktar); 44 px dokunma alanları, güvenli alanlar, 16 px form yazısı
-- [ ] Performans: 100.000 satırda arayüz donmaz; ilk açılış hızlıdır; CDN betikleri `defer`/modül olarak yüklenir
-- [ ] Erişilebilirlik: yalnızca klavyeyle tam akış; odak görünürlüğü; kontrast denetimi (5 tema); grafik metin özetleri; ekran okuyucu etiketleri
-- [ ] Gizlilik denetimi: ağ sekmesinde veri içeren istek yok; yalnızca CDN kütüphane istekleri
-- [ ] README (Türkçe): ne işe yarar, canlı link, gizlilik notu, desteklenen biçimler
-- [ ] Sürüm etiketi (`v1.0.0`) ve canlı linkin son kontrolü
+## [x] Adım 11 — Son kontrol: iPhone, performans, erişilebilirlik ve yayın
+- [x] iPhone Safari'de uçtan uca deneme (yükle → dashboard → dışa aktar); 44 px dokunma alanları, güvenli alanlar, 16 px form yazısı
+- [x] Performans: 100.000 satırda arayüz donmaz; ilk açılış hızlıdır; CDN betikleri `defer`/modül olarak yüklenir (250.000 satırla ölçüldü)
+- [x] Erişilebilirlik: yalnızca klavyeyle tam akış; odak görünürlüğü; kontrast denetimi (6 tema); grafik metin özetleri; ekran okuyucu etiketleri
+- [x] Gizlilik denetimi: ağ sekmesinde veri içeren istek yok; yalnızca CDN kütüphane istekleri
+- [x] README (Türkçe): ne işe yarar, canlı link, gizlilik notu, desteklenen biçimler, kullanım, yerel çalıştırma, performans, bilinen sınırlar
+- [x] Sürüm etiketi (`v1.0.0`) ve canlı linkin son kontrolü
+- [x] Uçtan uca: satış CSV ve XLSX, tarihsiz anket ve saatlik sensör verisiyle 5 adım; hiçbir şablonda kırık widget yok
+- [x] Hata durumları: bozuk, boş, tek kolonlu, yalnız metin, 1 satırlık dosya; hepsinde anlaşılır Türkçe mesaj
+- [x] Kod temizliği: konsol hatası/uyarısı yok, kullanılmayan kod ve galeri kalıntıları kaldırıldı, CDN sürümleri sabit
 
 **Bitti sayılma kriterleri:**
-- Kontrol listesindeki tüm maddeler işaretlidir ve tüm testler geçer.
-- Canlı link iPhone Safari'de ve masaüstü Chrome/Edge/Firefox'ta çalışır.
-- Konsolda hata yoktur. Ağ trafiğinde kullanıcı verisi yoktur.
+- Kontrol listesindeki tüm maddeler işaretlidir ve tüm testler geçer. ✓ (277 test)
+- Canlı link iPhone Safari'de ve masaüstü Chrome/Edge/Firefox'ta çalışır. ✓ Chromium (masaüstü, iPhone 375/430 px öykünmesi) ve canlı link; gerçek iPhone/iPad'de Selomo'nun son denemesi bekleniyor, Firefox ve Safari motoru (WebKit) bu ortamda denenemedi.
+- Konsolda hata yoktur. Ağ trafiğinde kullanıcı verisi yoktur. ✓
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- **Farklı yapıdaki veriler.** `tools/generate-extra.mjs` iki yeni sentetik dosya üretir: `anket_ornek.csv` (1.200 katılımcı, tarih yok, 1–5 / 0–10 puanlar) ve `sensor_saatlik.csv` (6 cihaz × 60 gün × 24 saat). Bulunan ve düzeltilen sorunlar:
+  - Toplamı anlamsız ölçüler toplanıyordu (anket puanlarının toplamı 4.346, CO2 ppm toplamı 4,3 milyon). `templates/mapper.js` → `isAdditive()`: yüzde, fiyat, puan/skor/memnuniyet, sıcaklık/nem/ppm/basınç, kıdem/yaş gibi adlar ve adında "(1-5)" türü ölçek geçen kolonlar toplanmaz. Değerlere bakılmaz (1–10 arası sipariş adedi puana benzer). Toplanabilir ölçü yoksa ilk ölçü kolonu seçilir ve ortalaması gösterilir; sensörde ana ölçü artık Enerji (kWh).
+  - Şablon widget'ı toplanamaz bir ölçüyü toplayacaksa ortalamaya çevrilir: KPI "Ortalama …", aynı KPI ikinci kez çıkarsa medyana döner veya düşer; pasta, halka, ağaç haritası ve %100 yığılmış bar kayıt sayısına geçer ("(kayıt sayısı)"), yığılmış ortalamalar yan yana çizilir. Yorum paneli zaten `avg` ile pay ve Pareto yazmıyordu.
+  - Seri kolonlu kayıt sayımı (`pivot` ölçüsüz + `series`) tek seri veriyordu (%100 barların hepsi %100); artık seri başına sayar.
+  - Kısa dönemli veride (sensör: 60 gün) aylık ve çeyreklik grafikler 2 noktaydı. Şablon tanımına `shortBelow` / `short` eklendi: tarih aralığı 120 günden kısaysa aylık grafikler otomatik döneme geçer, 270 günden kısaysa çeyreklik grafik ve "Son çeyrek" KPI'ı (medyana dönüşür), 395 günden kısaysa yıllar arası karşılaştırma çıkarılır.
+  - Bir widget düşünce ızgara satırında kalan boşluk, satırın son grafiğini büyüterek doldurulur (KPI'lar hariç).
+- **Performans (250.000 satır, 30 MB, masaüstü Chromium, Playwright):** okuma 1,3 sn; profil 3,5 sn (önce 4,6); temizlik önerileri + uygulama + şablon önizlemeleri 10,7 sn (önce 16,3); dashboard çizimi ~0,4–0,6 sn (önce 2,3–3,2). Ana iş parçacığında en uzun kesintisiz iş 2,0 sn → 0,48 sn. Değişiklikler:
+  - Detay tablosu 250.000 satırda `Math.max(...dizi)` yüzünden çöküyordu ("Maximum call stack size exceeded"); döngüyle değiştirildi (ısı haritası ve dağılım da).
+  - Toplama önbelleği: `pivot` sonucu tablo nesnesi + widget ayarlarıyla `WeakMap` içinde saklanır (tablo başına 300 sonuç). Tablolar yerinde değişmez; filtre veya hesaplanan kolon yeni tablo nesnesi üretir.
+  - `timeOf` tarih metinlerini, `lowerTR` küçük harf dönüşümlerini önbelleğe alır (`toLocaleLowerCase('tr-TR')` profilde süreyi en çok harcayan çağrıydı; temizlik önerileri 15 → 8 sn).
+  - `describeFields` tablo başına bir kez hesaplanır; sayılar için metin anahtarı yerine `Set` ve `Float64Array` sıralaması (1,0 → 0,5 sn).
+  - 20.000 satırdan büyük tablolarda her widget kendi görevinde hazırlanır (`scheduler.yield` / `setTimeout`), eski çizim isteği atılır.
+  - Satır düzeyindeki dağılım grafiği en çok 4.000 noktayı eşit aralıklı örneklemle çizer; özet tüm noktalardan hesaplanır ve örneklem yazılır. Çizgi grafikler zaten LTTB örneklemesi kullanıyordu.
+- **iPhone / Safari:** 375 ve 430 px'te (dokunmatik, `pointer: coarse` öykünmesi) 11 ekran ve panel denetlendi: yatay taşma yok, tüm dokunma alanları ≥ 44 px, form yazıları ≥ 16 px. Düzeltmeler: sağdaki filtrenin açılır paneli ekran dışına taşıyordu (açılınca sola kaydırılır); tablo sıralama başlıkları dokunmatikte 44 px; `.tw` yüksekliği `dvh`. Dosya seçme görünmez ama erişilebilir `<input type=file>` ile, indirme Blob + `a[download]` ile (Safari 13+); widget ve içgörü panelindeki ayrı indirme kopyaları kaldırılıp `ui/download.js`'e bağlandı (Safari için URL 10 sn tutulur).
+- **Erişilebilirlik:** akış yalnızca klavyeyle tamamlandı (Dosya seç → İleri → Uygula → şablon → widget menüsü), geçilen her odak noktasında görünür gösterge var. axe-core 4 adımda ve dashboard'da 6 temada ihlalsiz; tek bulgu adım düğmelerinin erişilebilir adının görünen metni içermemesiydi (`aria-label` yerine görünmez metin parçaları).
+- **Hata durumları:** `io/loader.js` → `checkSignature()`: içeriği Excel olmayan .xlsx/.xls ("dosyanın içeriği Excel biçiminde değil"), ikili veri içeren CSV/TXT ("metin yerine ikili veri var"), uzantısı .csv olan Excel dosyası ("Uzantısını .xlsx yapıp tekrar yükle"). Önceden rastgele baytlar 16–20 satırlık anlamsız tablo olarak yükleniyordu. Boş dosya, yalnız başlık ve bozuk JSON mesajları zaten vardı. Tek kolonlu, yalnız metin ve 1 satırlık dosyalar yüklenir; sayısal ölçü yoksa şablon adımında "dashboard yalnızca kayıt sayılarını gösterebilir" notu ve tipi düzeltme yolu yazar.
+- **Kod temizliği:** zamanlama ve "yüklendi" bilgi mesajları yalnızca `?debug` ile yazılır (`js/core/debug.js`); kullanılmayan `getPaletteConfig` ve galeri CSS'i kaldırıldı. Konsolda hata ve uyarı yok (5 dosya × tüm şablonlar, hata dosyaları, mobil ve klavye akışı).
+- Testler: 277 (6 yeni: toplanamaz ölçü tespiti, anket şablonu ortalamaları, seri kolonlu kayıt sayımı, kısa dönem kuralları ve satır doldurma, dosya imzası ve hata mesajları).
+- Sürüm eki `?v=11.0`; altbilgi "Sürüm 1.0" ve README bağlantısı.

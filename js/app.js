@@ -1,15 +1,16 @@
 // Entry point: starts the store, router, worker and UI.
-import { createStore } from './core/store.js?v=10.1';
-import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=10.1';
-import { workerHost } from './core/worker-host.js?v=10.1';
-import { LIBS } from './core/cdn.js?v=10.1';
-import { loadPapaParse, loadSheetJS } from './io/loader.js?v=10.1';
-import { loadECharts } from './charts/registry.js?v=10.1';
-import { loadSortable } from './ui/dnd.js?v=10.1';
-import { initTheme } from './ui/theme.js?v=10.1';
-import { mountWizard } from './ui/wizard.js?v=10.1';
-import { bindPaletteToStore } from './ui/palette-picker.js?v=10.1';
-import { initAutosave } from './ui/autosave.js?v=10.1';
+import { createStore } from './core/store.js?v=11.0';
+import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=11.0';
+import { workerHost } from './core/worker-host.js?v=11.0';
+import { LIBS } from './core/cdn.js?v=11.0';
+import { loadPapaParse, loadSheetJS } from './io/loader.js?v=11.0';
+import { loadECharts } from './charts/registry.js?v=11.0';
+import { loadSortable } from './ui/dnd.js?v=11.0';
+import { initTheme } from './ui/theme.js?v=11.0';
+import { mountWizard } from './ui/wizard.js?v=11.0';
+import { bindPaletteToStore } from './ui/palette-picker.js?v=11.0';
+import { initAutosave } from './ui/autosave.js?v=11.0';
+import { debugLog } from './core/debug.js?v=11.0';
 
 const TAG = '[Dashboard Stüdyosu]';
 
@@ -51,7 +52,7 @@ syncFromHash();
 // Worker ping/pong
 workerHost
   .request('ping', { at: Date.now() })
-  .then((reply) => console.info(`${TAG} Worker hazır (ping → pong: ${reply.pong})`))
+  .then((reply) => debugLog(`Worker hazır (ping → pong: ${reply.pong})`))
   .catch((err) => console.error(`${TAG} Worker başlatılamadı:`, err));
 
 // Verify that every pinned CDN library loads.
@@ -71,7 +72,7 @@ Promise.allSettled(checks.map(([, fn]) => fn())).then((results) => {
     if (res.status === 'fulfilled' && res.value) {
       ok++;
       const match = res.value === lib.version ? '' : ` (beklenen ${lib.version})`;
-      console.info(`${TAG} ${lib.name} ${res.value} yüklendi${match}`);
+      debugLog(`${lib.name} ${res.value} yüklendi${match}`);
     } else {
       console.error(`${TAG} ${lib.name} ${lib.version} yüklenemedi:`, res.reason ?? 'beklenen API bulunamadı');
     }

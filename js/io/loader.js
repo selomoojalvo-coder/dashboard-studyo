@@ -8,10 +8,10 @@
 //   makeUniqueNames  empty -> "Kolon N", duplicates -> "Ad (2)"
 //   buildTable       matrix + header choice -> { columns, rows, ... }
 //   createRaw        the object written (frozen) to store.raw
-import { LIBS, moduleExport } from '../core/cdn.js?v=10.1';
-import { decodeBytes, detectDelimiter, detectLineEnding, normalizeLineEndings } from './encoding.js?v=10.1';
-import { foldTR } from '../locale/text.js?v=10.1';
-import { formatBytes, formatCount } from '../locale/numbers.js?v=10.1';
+import { LIBS, moduleExport } from '../core/cdn.js?v=11.0';
+import { decodeBytes, detectDelimiter, detectLineEnding, normalizeLineEndings } from './encoding.js?v=11.0';
+import { foldTR } from '../locale/text.js?v=11.0';
+import { formatBytes, formatCount } from '../locale/numbers.js?v=11.0';
 
 // ---------- CDN libraries ----------
 
@@ -540,6 +540,45 @@ async function parseDelimitedText(text, delimiter, Papa, progress) {
 // ctx: { progress(0..1), getPapa(), getXLSX() }
 // Returns { kind: 'sheets', ... } when an Excel file has several sheets and none
 // was chosen, otherwise { kind: 'table', matrix, merges, detection, source, notes }.
+// ---------- File signatures ----------
+
+const startsWith = (bytes, sig) => sig.every((b, i) => bytes[i] === b);
+const ZIP_SIG = [0x50, 0x4b, 0x03, 0x04]; // .xlsx (a ZIP archive)
+const OLE_SIG = [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]; // .xls (BIFF in OLE)
+
+// True when the first 4 KB look like binary data rather than text: NUL bytes
+// or many control characters. UTF-16 text (with its BOM) is text.
+export function looksBinary(bytes) {
+  if ((bytes[0] === 0xff && bytes[1] === 0xfe) || (bytes[0] === 0xfe && bytes[1] === 0xff)) return false;
+  const n = Math.min(bytes.length, 4096);
+  if (!n) return false;
+  let control = 0;
+  for (let i = 0; i < n; i++) {
+    const b = bytes[i];
+    if (b === 0) return true;
+    if (b < 32 && b !== 9 && b !== 10 && b !== 13 && b !== 12) control++;
+  }
+  return control / n > 0.02;
+}
+
+// Rejects a file whose content cannot be what its extension says, with a
+// message that says what to do (before a library turns noise into rows).
+export function checkSignature(format, bytes) {
+  const zip = startsWith(bytes, ZIP_SIG);
+  const ole = startsWith(bytes, OLE_SIG);
+  const kind = FORMATS[format]?.kind;
+  if (kind === 'excel') {
+    if (zip || ole || !looksBinary(bytes)) return; // HTML / XML / text "Excel" files are left to SheetJS
+    throw new LoadError('Excel dosyası açılamadı: dosyanın içeriği Excel biçiminde değil. Dosya bozuk veya yarım inmiş olabilir; Excel’de açıp yeniden kaydetmeyi dene.', 'excel');
+  }
+  if (zip || ole) {
+    throw new LoadError(`Bu dosya metin değil, bir Excel dosyası gibi görünüyor. Uzantısını ${zip ? '.xlsx' : '.xls'} yapıp tekrar yükle veya Excel’de “CSV UTF-8” olarak kaydet.`, 'binary');
+  }
+  if (looksBinary(bytes)) {
+    throw new LoadError('Dosya okunamadı: içinde metin yerine ikili (binary) veri var. Dosya bozuk olabilir ya da CSV/TXT/JSON değildir.', 'binary');
+  }
+}
+
 export async function parseFile(payload, ctx = {}) {
   const progress = ctx.progress ?? (() => {});
   const getPapa = ctx.getPapa ?? loadPapaParse;
@@ -550,6 +589,7 @@ export async function parseFile(payload, ctx = {}) {
   if (bytes.byteLength === 0) throw new LoadError('Dosya boş (0 bayt). Başka bir dosya seç.', 'empty');
 
   const format = detectFormat(name, bytes);
+  checkSignature(format, bytes);
   const kind = FORMATS[format].kind;
   const source = { name, size: bytes.byteLength, format, formatLabel: FORMATS[format].label };
   const notes = [];

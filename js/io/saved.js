@@ -4,7 +4,7 @@
 // memory for this tab and says so (persistent: false).
 // Pure module: the storage object is passed in (localStorage in the browser,
 // a fake in Node tests).
-import { parseConfig } from './config.js?v=10.1';
+import { parseConfig } from './config.js?v=11.0';
 
 export const STORAGE_KEY = 'dashboard-studyo.dashboards';
 export const STORE_SCHEMA = 1;

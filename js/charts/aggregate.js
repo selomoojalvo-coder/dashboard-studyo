@@ -6,8 +6,8 @@
 // A table is { columns: [{ name, type, role, currency }], rows: [[...], ...] },
 // the shape of store.clean (numbers are numbers, dates ISO strings, missing null).
 
-import { compareTR, foldTR } from '../locale/text.js?v=10.1';
-import { MONTH_NAMES_TR } from '../locale/dates.js?v=10.1';
+import { compareTR, foldTR } from '../locale/text.js?v=11.0';
+import { MONTH_NAMES_TR } from '../locale/dates.js?v=11.0';
 
 export const OTHER_LABEL = 'Diğer';
 
@@ -97,10 +97,23 @@ export const GRAINS = Object.freeze([
 const SHORT_MONTHS = MONTH_NAMES_TR.map((m) => m.slice(0, 3));
 
 // ISO text ("2026-12-06", "2026-12-06T09:30:00"), Date or epoch ms -> UTC ms.
+// Parsed date strings: a column repeats a few thousand distinct dates over
+// many rows, so each string is parsed once (cleared when it grows large).
+const timeCache = new Map();
 export function timeOf(v) {
   if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v.getTime();
   if (typeof v === 'number') return Number.isFinite(v) ? v : null;
   if (typeof v !== 'string') return null;
+  let t = timeCache.get(v);
+  if (t === undefined) {
+    if (timeCache.size > 50000) timeCache.clear();
+    t = parseTime(v);
+    timeCache.set(v, t);
+  }
+  return t;
+}
+
+function parseTime(v) {
   const m = v.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/);
   if (!m) return null;
   return Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? 0), +(m[5] ?? 0), +(m[6] ?? 0));
@@ -302,7 +315,25 @@ export function applyWindow(values, categories, op, { timeX = false, grain = nul
 //   series: [{ key, name, measure, values: [number|null], other? }],
 //   rowsUsed
 // }
+// Aggregation cache: the same table (tables are never changed in place; a
+// filter or a calculated column gives a new table object) and the same widget
+// settings give the same result. Redraws on theme, palette, resize, template
+// switch and undo reuse it. Results are shared: callers must not change them.
+const pivotCache = new WeakMap();
+const PIVOT_CACHE_MAX = 300;
 export function pivot(table, widget) {
+  const f = widget.fields ?? {};
+  const key = JSON.stringify([f.x ?? null, f.y ?? null, f.series ?? null, widget.aggregation ?? null, widget.sort ?? null, widget.topN ?? null, widget.grain ?? null, widget.compare ?? null, widget.seriesTopN ?? null]);
+  let byTable = pivotCache.get(table);
+  if (!byTable) pivotCache.set(table, (byTable = new Map()));
+  if (byTable.has(key)) return byTable.get(key);
+  const out = computePivot(table, widget);
+  if (byTable.size >= PIVOT_CACHE_MAX) byTable.delete(byTable.keys().next().value);
+  byTable.set(key, out);
+  return out;
+}
+
+function computePivot(table, widget) {
   const f = widget.fields ?? {};
   const measures = [f.y].flat().filter((m) => m !== undefined && m !== null && m !== '');
   const aggs = [widget.aggregation ?? 'sum'].flat();
@@ -335,9 +366,10 @@ export function pivot(table, widget) {
   // Series keys: one per measure, or one per value of the series column.
   const seriesKeys = new Map(); // key -> { key, name, measure }
   if (sIdx < 0 && !compareYear) measures.forEach((m, k) => seriesKeys.set(String(k), { key: String(k), name: m, measure: k }));
-  // When counting rows without a measure, count the x column itself.
+  // When counting rows without a measure, count the x column itself (one
+  // series, or one per value of the series column).
   const countOnly = !measures.length;
-  if (countOnly && !compareYear) seriesKeys.set('0', { key: '0', name: 'Adet', measure: 0 });
+  if (countOnly && !compareYear && sIdx < 0) seriesKeys.set('0', { key: '0', name: 'Adet', measure: 0 });
 
   const groups = new Map();
   let rowsUsed = 0;
@@ -378,7 +410,7 @@ export function pivot(table, widget) {
     }
     g.count++;
     rowsUsed++;
-    if (countOnly) {
+    if (countOnly && sIdx < 0) {
       if (!g.values.has('0')) g.values.set('0', []);
       g.values.get('0').push(1);
       continue;
@@ -387,7 +419,7 @@ export function pivot(table, widget) {
       const sk = categoryKey(r[sIdx]);
       if (!seriesKeys.has(sk)) seriesKeys.set(sk, { key: sk, name: sk, measure: 0 });
       if (!g.values.has(sk)) g.values.set(sk, []);
-      g.values.get(sk).push(cell(r, 0));
+      g.values.get(sk).push(countOnly ? 1 : cell(r, 0));
     } else {
       yIdx.forEach((j, k) => {
         const sk = String(k);
@@ -446,7 +478,7 @@ export function pivot(table, widget) {
   const seriesValues = (s) => {
     const values = list.map((g) => {
       const vals = g.values.get(s.key);
-      if (!vals || !vals.length) return aggFor(s) === 'count' || aggFor(s) === 'distinct' ? 0 : null;
+      if (!vals || !vals.length) return countOnly || aggFor(s) === 'count' || aggFor(s) === 'distinct' ? 0 : null;
       return measureAgg(vals, s.measure);
     });
     const calc = calcCols[s.measure];

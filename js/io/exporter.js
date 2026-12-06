@@ -2,7 +2,7 @@
 // selectable date format. Step 5 added the writer used by the cleaning report;
 // step 10 adds the data export (clean / filtered data, a widget's aggregated
 // data, insights) and the file name rule. Pure module: no DOM.
-import { slugTR } from '../locale/text.js?v=10.1';
+import { slugTR } from '../locale/text.js?v=11.0';
 
 export const BOM = '\uFEFF';
 

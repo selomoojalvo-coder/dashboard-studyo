@@ -1,11 +1,11 @@
 // Wizard shell: stepper, step panel and back/next navigation.
 // Every step has its screen since step 7 (customisation comes in step 8).
-import { el } from './dom.js?v=10.1';
-import { createUploadView } from './upload.js?v=10.1';
-import { createAnalyzeView } from './analyze.js?v=10.1';
-import { createCleanView } from './clean.js?v=10.1';
-import { createTemplateView } from './templates.js?v=10.1';
-import { createDashboardView } from './dashboard.js?v=10.1';
+import { el } from './dom.js?v=11.0';
+import { createUploadView } from './upload.js?v=11.0';
+import { createAnalyzeView } from './analyze.js?v=11.0';
+import { createCleanView } from './clean.js?v=11.0';
+import { createTemplateView } from './templates.js?v=11.0';
+import { createDashboardView } from './dashboard.js?v=11.0';
 
 const STEP_INFO = {
   upload: {
@@ -59,10 +59,16 @@ export function mountWizard({ store, router, worker, stepperEl, panelEl }) {
           class: `step-btn${done ? ' done' : ''}`,
           'aria-current': i === current ? 'step' : false,
           disabled: !reachable,
-          'aria-label': `Adım ${i + 1}: ${step.label} (${status})`,
           onclick: () => router.go(i),
         },
-        [el('span', { class: 'num', 'aria-hidden': 'true', text: done ? '✓' : String(i + 1) }), el('span', { class: 'label', text: step.label })],
+        // The accessible name ("Adım 1: Yükle (kilitli)") contains the visible
+        // label word for word, so voice control can find the button by it.
+        [
+          el('span', { class: 'num', 'aria-hidden': 'true', text: done ? '✓' : String(i + 1) }),
+          el('span', { class: 'visually-hidden', text: `Adım ${i + 1}: ` }),
+          el('span', { class: 'label', text: step.label }),
+          el('span', { class: 'visually-hidden', text: ` (${status})` }),
+        ],
       );
       const li = el('li', {}, [btn]);
       return i === 0 ? [li] : [el('li', { class: 'step-sep', 'aria-hidden': 'true', text: '→' }), li];

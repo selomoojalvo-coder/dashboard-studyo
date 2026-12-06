@@ -5,7 +5,7 @@
 // measure. mapSlots() fills every slot from the clean table's column roles and
 // statistics and keeps the reason of each choice so the UI can show it.
 
-import { lowerTR, compareTR } from '../locale/text.js?v=10.1';
+import { lowerTR, compareTR } from '../locale/text.js?v=11.0';
 
 export const DASHBOARD_SCHEMA = 1;
 
@@ -39,7 +39,12 @@ export const KEYWORDS = Object.freeze({
   region: ['bolge', 'region', 'il', 'sehir', 'city', 'ulke', 'country', 'territory', 'ilce', 'mintika'],
   rep: ['temsilci', 'rep', 'satici', 'salesperson', 'personel', 'calisan', 'sorumlu', 'danisman', 'owner', 'agent', 'plasiyer'],
   // Measures whose sum means nothing (a price, a rate, an age).
-  nonAdditive: ['fiyat', 'price', 'birim', 'unit', 'oran', 'rate', 'ortalama', 'avg', 'average', 'yas', 'age', 'skor', 'score', 'puan'],
+  // Readings and scores are averaged too (temperature, humidity, a 1–5 rating).
+  nonAdditive: [
+    'fiyat', 'price', 'birim', 'unit', 'oran', 'rate', 'ortalama', 'avg', 'average', 'yas', 'age', 'skor', 'score', 'puan',
+    'sicaklik', 'temperature', 'temp', 'nem', 'humidity', 'ppm', 'basinc', 'pressure', 'memnuniyet', 'satisfaction', 'rating',
+    'derece', 'kidem', 'tenure', 'nps', 'endeks', 'index', 'seviye', 'level', 'enlem', 'boylam', 'latitude', 'longitude',
+  ],
   achievement: ['gerceklesme', 'achievement', 'attainment', 'basari'],
 });
 
@@ -48,25 +53,58 @@ export const KEYWORDS = Object.freeze({
 // Facts per usable column (role "ignore" left out): type, role, filled and
 // distinct counts, numeric sum / min / max / quartiles, and the value counts
 // of text columns. `table` is store.clean ({ columns, rows }).
+const fieldsCache = new WeakMap();
 export function describeFields(table) {
+  if (!fieldsCache.has(table)) fieldsCache.set(table, computeFields(table));
+  return fieldsCache.get(table);
+}
+
+function computeFields(table) {
   return table.columns.map((col, j) => {
     const f = { name: col.name, index: j, type: col.type, role: col.role, currency: col.currency ?? null, filled: 0, distinct: 0 };
     if (col.role === 'ignore') return { ...f, ignored: true };
+    // Numbers are counted in a Set of numbers and sorted as a typed array:
+    // turning 250 000 amounts into string keys took most of a second.
     const seen = new Map();
-    const nums = [];
+    const seenNums = new Set();
+    const buf = new Float64Array(table.rows.length);
+    let n = 0;
     for (const r of table.rows) {
       const v = r[j];
       if (isMissing(v)) continue;
       f.filled++;
+      if (typeof v === 'number') {
+        seenNums.add(v);
+        if (Number.isFinite(v)) buf[n++] = v;
+        continue;
+      }
       const key = typeof v === 'boolean' ? (v ? 'Evet' : 'Hayır') : String(v);
       seen.set(key, (seen.get(key) ?? 0) + 1);
-      if (typeof v === 'number' && Number.isFinite(v)) nums.push(v);
     }
-    f.distinct = seen.size;
+    if (seenNums.size && (col.role === 'dimension' || col.type === 'category' || col.type === 'text')) {
+      // A numeric code used as a category: its values are listed too.
+      const counts = new Map();
+      for (const r of table.rows) if (typeof r[j] === 'number') counts.set(String(r[j]), (counts.get(String(r[j])) ?? 0) + 1);
+      for (const [k, c] of counts) seen.set(k, (seen.get(k) ?? 0) + c);
+      seenNums.clear();
+    }
+    f.distinct = seen.size + seenNums.size;
+    const nums = buf.subarray(0, n);
+    if (DATE_TYPES.has(col.type) || col.role === 'time') {
+      let lo = Infinity;
+      let hi = -Infinity;
+      for (const key of seen.keys()) {
+        const t = Date.parse(key);
+        if (Number.isFinite(t)) { if (t < lo) lo = t; if (t > hi) hi = t; }
+      }
+      if (lo <= hi) f.spanDays = (hi - lo) / 864e5;
+    }
     if (NUMERIC_TYPES.has(col.type) && nums.length) {
-      nums.sort((a, b) => a - b);
+      nums.sort();
       const q = (p) => nums[Math.min(nums.length - 1, Math.floor(p * (nums.length - 1)))];
-      f.sum = nums.reduce((a, b) => a + b, 0);
+      let sum = 0;
+      for (let i = 0; i < nums.length; i++) sum += nums[i];
+      f.sum = sum;
       f.min = nums[0];
       f.max = nums[nums.length - 1];
       f.q1 = q(0.25);
@@ -78,6 +116,16 @@ export function describeFields(table) {
     }
     return f;
   }).filter((f) => !f.ignored);
+}
+
+// Whether summing a measure means something. Not for percentages, prices,
+// readings and scores (by name) or a "(1-5)" style scale in the name. Values
+// alone are not used: an order quantity of 1–10 looks just like a rating.
+export function isAdditive(f) {
+  if (!f || f.type === 'percent') return false;
+  if (nameHas(f.name, KEYWORDS.nonAdditive)) return false;
+  if (/\(\s*\d+\s*[-–/]\s*\d+\s*\)/.test(String(f.name))) return false;
+  return true;
 }
 
 const isMeasure = (f) => f.role === 'measure' && NUMERIC_TYPES.has(f.type) && Number.isFinite(f.sum);
@@ -171,7 +219,7 @@ export function mapSlots(fields, overrides = {}) {
   }
 
   const measures = fields.filter(isMeasure);
-  const additive = (f) => f.type !== 'percent' && !nameHas(f.name, KEYWORDS.target) && !nameHas(f.name, KEYWORDS.nonAdditive);
+  const additive = (f) => isAdditive(f) && !nameHas(f.name, KEYWORDS.target);
 
   if (!take('target')) {
     const t = measures.filter((f) => f.type !== 'percent' && nameHas(f.name, KEYWORDS.target)).sort((a, b) => Math.abs(b.sum) - Math.abs(a.sum))[0];
@@ -179,9 +227,14 @@ export function mapSlots(fields, overrides = {}) {
   }
   if (!take('measure')) {
     const pool = measures.filter((f) => f.name !== slots.target && f.type !== 'percent');
-    const preferred = pool.filter(additive);
-    const m = (preferred.length ? preferred : pool).sort((a, b) => Math.abs(b.sum) - Math.abs(a.sum))[0];
-    set('measure', m, m && `En büyük toplamlı ölçü (toplam ${fmtSum(m.sum)})`);
+    const preferred = pool.filter(additive).sort((a, b) => Math.abs(b.sum) - Math.abs(a.sum));
+    if (preferred.length) set('measure', preferred[0], `En büyük toplamlı ölçü (toplam ${fmtSum(preferred[0].sum)})`);
+    else {
+      // Nothing to sum (a survey, sensor readings): the first measure column,
+      // shown as an average.
+      const m = [...pool].sort((a, b) => a.index - b.index)[0];
+      set('measure', m, m && 'İlk ölçü kolonu (toplanamaz; ortalaması gösterilir)');
+    }
   }
   if (!take('measure2')) {
     const m = measures.filter((f) => !used.has(f.name) && additive(f)).sort((a, b) => Math.abs(b.sum) - Math.abs(a.sum))[0];
@@ -244,6 +297,10 @@ export function mapSlots(fields, overrides = {}) {
     }
   }
   values.columns = fields.map((f) => f.name);
+  const timeField = byName.get(slots.time);
+  if (Number.isFinite(timeField?.spanDays)) values.timeSpanDays = Math.round(timeField.spanDays);
+  // Measures whose sum means nothing: templates show their average instead.
+  values.nonAdditive = fields.filter((f) => isMeasure(f) && !isAdditive(f)).map((f) => f.name);
   const measureField = byName.get(slots.measure);
   if (measureField) values.measureFormat = measureField.type === 'currency' ? 'currency' : 'number';
   return { slots, reasons, values };
@@ -316,7 +373,18 @@ function fillText(text, mapping, fields = null) {
   });
 }
 
-const skipped = (spec, mapping) => Boolean(spec.unless) && mapping.slots[spec.unless] !== null && mapping.slots[spec.unless] !== undefined;
+const skipped = (spec, mapping) => (Boolean(spec.unless) && mapping.slots[spec.unless] !== null && mapping.slots[spec.unless] !== undefined) || shortSpan(spec, mapping) === null;
+
+// A widget spec for a short time span (see definitions.js): the spec merged with
+// `short`, null when it is left out, or the spec itself.
+function shortSpan(spec, mapping) {
+  const span = mapping.values?.timeSpanDays;
+  if (!spec.shortBelow || !Number.isFinite(span) || span >= spec.shortBelow) return spec;
+  if (spec.short === null) return null;
+  const out = { ...spec, ...spec.short };
+  for (const k of Object.keys(spec.short)) if (spec.short[k] === null) delete out[k];
+  return out;
+}
 
 function missingSlotsOf(spec, mapping) {
   const missing = [];
@@ -379,19 +447,97 @@ export function rankTemplates(templates, mapping) {
 // column names, titles filled, widgets whose slots are missing left out.
 export function instantiate(template, mapping, { preview = false } = {}) {
   const out = [];
-  for (const spec of template.widgets) {
-    if (preview && !spec.preview) continue;
-    if (skipped(spec, mapping) || missingSlotsOf(spec, mapping).length) continue;
-    const { preview: _p, dropLabel: _d, unless: _u, ...rest } = spec;
+  for (const full of template.widgets) {
+    if (preview && !full.preview) continue;
+    if (skipped(full, mapping) || missingSlotsOf(full, mapping).length) continue;
+    const spec = shortSpan(full, mapping);
+    const { preview: _p, dropLabel: _d, unless: _u, shortBelow: _sb, short: _s, ...rest } = spec;
     const fields = resolveValue(spec.fields ?? {}, mapping);
     const options = spec.options ? resolveValue(spec.options, mapping) : undefined;
     if (fields === undefined || (spec.options && options === undefined)) continue;
     const w = { ...rest, title: fillText(spec.title, mapping, fields), fields };
     if (options) w.options = options;
     if (spec.hint) w.hint = fillText(spec.hint, mapping, fields).replace(/\{[^}]+\}/g, '–');
-    out.push(w);
+    const adapted = dedupeKpi(averageInstead(w, mapping), out);
+    if (adapted) out.push(adapted);
+  }
+  return preview ? out : fillRows(out);
+}
+
+// Grid columns per widget size (12-column grid, see layout.css).
+const SIZE_COLS = { S: 3, T: 4, M: 6, W: 8, L: 9, full: 12 };
+const COLS_SIZE = Object.fromEntries(Object.entries(SIZE_COLS).map(([k, v]) => [v, k]));
+
+// When a left-out widget leaves a hole at the end of a grid row, the last
+// chart of that row grows to fill it (KPI cards keep their size).
+function fillRows(widgets) {
+  const out = widgets.map((w) => ({ ...w }));
+  let used = 0;
+  let rowEnd = -1;
+  const close = () => {
+    const last = out[rowEnd];
+    const free = 12 - used;
+    const grown = last && COLS_SIZE[(SIZE_COLS[last.size ?? 'M'] ?? 6) + free];
+    if (free > 0 && last.type !== 'kpi' && grown) last.size = grown;
+    used = 0;
+  };
+  out.forEach((w, i) => {
+    const cols = SIZE_COLS[w.size ?? 'M'] ?? 6;
+    if (used + cols > 12) close();
+    used += cols;
+    rowEnd = i;
+    if (used === 12) close();
+  });
+  if (used) close();
+  return out;
+}
+
+// Part-to-whole charts: a share of averages means nothing.
+const SHARE_TYPES = new Set(['pie', 'donut', 'treemap']);
+
+// A widget that would sum a measure whose sum means nothing (see isAdditive)
+// shows its average instead. Shares (pie, donut, treemap, 100 % bars) count
+// records instead; stacked averages are drawn side by side. A KPI that becomes
+// a copy of an earlier one turns into the median, or is left out.
+function averageInstead(w, mapping) {
+  const flat = mapping.values?.nonAdditive ?? [];
+  if (!flat.length) return w;
+  const ys = [w.fields?.y].flat().filter(Boolean);
+  const aggs = [w.aggregation ?? 'sum'].flat();
+  const aggOf = (i) => aggs[i] ?? aggs[0];
+  const hits = ys.map((y, i) => aggOf(i) === 'sum' && flat.includes(y));
+  if (!hits.some(Boolean)) return w;
+  const out = { ...w, fields: { ...w.fields }, options: w.options ? { ...w.options } : undefined };
+  if (!out.options) delete out.options;
+  const stack = w.options?.stack;
+  if (SHARE_TYPES.has(w.type) || stack === 'percent') {
+    delete out.fields.y;
+    out.aggregation = 'count';
+    out.title = `${w.title} (kayıt sayısı)`;
+    return out;
+  }
+  if (stack) {
+    delete out.options.stack;
+    if (w.type === 'area') out.type = 'line';
+  }
+  out.aggregation = Array.isArray(w.aggregation) || ys.length > 1 ? ys.map((y, i) => (hits[i] ? 'avg' : aggOf(i))) : 'avg';
+  if (w.type === 'kpi') {
+    const y = ys[0];
+    out.title = w.title === y || w.title === `Toplam ${y}` ? `Ortalama ${y}` : w.title;
   }
   return out;
+}
+
+// A KPI that repeats an earlier one (same column, aggregation and period)
+// becomes the median, or is left out when that exists too.
+function dedupeKpi(w, earlier) {
+  if (w.type !== 'kpi') return w;
+  const y = w.fields?.y ?? null;
+  const same = (agg) => earlier.some((e) => e.type === 'kpi' && (e.fields?.y ?? null) === y && [e.aggregation].flat()[0] === agg && (e.grain ?? null) === (w.grain ?? null));
+  const agg = [w.aggregation].flat()[0];
+  if (!same(agg)) return w;
+  if (agg === 'avg' && y && !same('median')) return { ...w, aggregation: 'median', title: `Medyan ${y}` };
+  return null;
 }
 
 // The dashboard configuration (store.dashboard) for a chosen template.
