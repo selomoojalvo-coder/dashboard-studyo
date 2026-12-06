@@ -17,10 +17,24 @@ const router = createRouter(store);
 // Theme
 initTheme(document.getElementById('theme-select'));
 
+// Analysis worker. Cancelling a parse terminates the worker; restart() starts
+// a fresh one so later requests keep working.
+const workerUrl = new URL('../workers/analysis.worker.js', import.meta.url);
+const spawnWorker = () => createWorkerClient(new Worker(workerUrl, { type: 'module' }));
+let worker = spawnWorker();
+const workerHost = {
+  request: (type, payload, options) => worker.request(type, payload, options),
+  restart() {
+    worker.terminate();
+    worker = spawnWorker();
+  },
+};
+
 // Wizard
 mountWizard({
   store,
   router,
+  worker: workerHost,
   stepperEl: document.getElementById('stepper'),
   panelEl: document.getElementById('step-root'),
 });
@@ -40,8 +54,7 @@ window.addEventListener('hashchange', syncFromHash);
 syncFromHash();
 
 // Worker ping/pong
-const worker = createWorkerClient(new Worker(new URL('../workers/analysis.worker.js', import.meta.url), { type: 'module' }));
-worker
+workerHost
   .request('ping', { at: Date.now() })
   .then((reply) => console.info(`${TAG} Worker hazır (ping → pong: ${reply.pong})`))
   .catch((err) => console.error(`${TAG} Worker başlatılamadı:`, err));

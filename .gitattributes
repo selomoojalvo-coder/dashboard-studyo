@@ -1,0 +1,3 @@
+# Test inputs and sample files must keep their exact bytes (encodings, line endings).
+tests/fixtures/** -text
+sample-data/** -text

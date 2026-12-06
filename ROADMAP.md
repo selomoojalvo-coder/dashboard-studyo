@@ -42,18 +42,32 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 3 — Veri yükleme
-- [ ] Sürükle-bırak alanı ve dosya seç düğmesi (klavye ve dokunmatik ile erişilebilir)
-- [ ] CSV, TSV, TXT (ayraç otomatik tanıma), XLSX, XLS (sayfa seçimi), JSON (nesne dizisi; iç içe yapıda düzleştirme önerisi)
-- [ ] `io/encoding.js`: önce UTF-8; `�` görülürse Windows-1254 ile yeniden okuma, kullanılan kodlamanın gösterilmesi
-- [ ] Ayrıştırma worker'da yapılır; ilerleme çubuğu ve iptal düğmesi bulunur
-- [ ] İlk 50 satırın önizlemesi; satır ve kolon sayısı; ham veri store'da donmuş (`raw`)
-- [ ] Hatalar Türkçe ve anlaşılır gösterilir (boş dosya, desteklenmeyen biçim, bozuk JSON, çok büyük dosya)
+## [x] Adım 3 — Veri yükleme
+- [x] Sürükle-bırak alanı, "Dosya seç" ve "Örnek veriyle dene" düğmeleri (klavye ve dokunmatik ile erişilebilir; iPhone'da Dosyalar uygulamasından seçim için `accept` hem uzantı hem MIME tipi içerir)
+- [x] CSV, TSV, TXT (ayraç otomatik tanıma), XLSX, XLS (sayfa seçimi), JSON (nesne dizisi; iç içe yapı düzleştirilir)
+- [x] `io/encoding.js`: önce UTF-8; `�` görülürse Windows-1254 ile yeniden okuma, kullanılan kodlamanın gösterilmesi
+- [x] Ayrıştırma worker'da yapılır; ilerleme çubuğu ve iptal düğmesi bulunur
+- [x] İlk 20 satırın yatay kaydırılabilir önizlemesi (Selomo'nun Adım 3 isteğine göre 50 yerine 20); satır ve kolon sayısı; ham veri store'da donmuş (`raw`)
+- [x] Hatalar Türkçe ve anlaşılır gösterilir (boş dosya, desteklenmeyen biçim, bozuk JSON, çok büyük dosya)
+- [x] Başlık satırı tespiti (rapor başlığı satırları atlanır), elle değiştirme; başlıksız veride "Kolon 1, Kolon 2…"; boş/tekrarlı kolon adları benzersizleştirilir
+- [x] Excel birleştirilmiş hücreleri: aralığın değeri aralıktaki tüm hücrelere yazılır
 
 **Bitti sayılma kriterleri:**
 - `sample-data/` altındaki tüm biçimler ve `tests/fixtures/` altındaki Windows-1254 örneği doğru okunur. Türkçe karakterler (ç ğ ı İ ö ş ü) bozulmaz.
 - 100.000 satırlık sentetik dosya yüklenirken arayüz donmaz.
 - Kodlama tespiti, ayraç tespiti ve JSON düzleştirme için testler geçer.
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Saf mantık `js/io/encoding.js` (kodlama, satır sonu, tırnak duyarlı ayraç tespiti) ve `js/io/loader.js` (biçim, başlık satırı, kolon adları, birleştirilmiş hücreler, JSON, `parseFile`, `createRaw`) içinde. PapaParse ve SheetJS yalnızca gerektiğinde, worker içinde CDN'den yüklenir; Node testlerinde PapaParse yerine `tests/helpers/fake-papa.js`, XLSX için `tests/helpers/xlsx-lite.js` kullanılır.
+- Ayraç seçimi: her aday için satır başına alan sayısının tutarlılığı; ilk satırın (başlık) aynı sayıda alana bölünmesi ek puan alır. Böylece her satırda ondalık virgül olan `;` dosyası virgülle karıştırılmaz.
+- Başlık satırı: tablonun yarısından az dolu satırlar (rapor başlığı, not) atlanır; ilk geniş satır, hücreleri metinse ve altındaki değerlerden farklıysa başlıktır, değilse veri başlıksız kabul edilir. Kullanıcı ilk 20 satırdan birini veya "Başlık yok"u seçebilir.
+- Ham veri `{ source, header, columns, rows, renamed, notes, warnings }` biçiminde, satırlar dizi dizisi olarak `store.raw`'a dondurulmuş yazılır. Excel değerleri ham tipiyle kalır (tarih = seri sayı); çeviri Adım 4'te. Yeni veri yüklenince `profile`, `cleanPlan`, `clean`, `derived`, `dashboard` sıfırlanır ve sonraki adımlar kilitlenir.
+- İptal: okuma sırasında `FileReader.abort()`, ayrıştırma sırasında worker sonlandırılıp yenisi başlatılır.
+- 50 MB / 500.000 satır üstü uyarı verir, engellemez. Yerel denemede 52 MB / 620.000 satırlık CSV ~2,6 sn'de yüklendi; ayrıştırma sırasında ana iş parçacığı serbest, sonunda verinin aktarımı ve dondurulması ~0,8 sn sürüyor (100.000 satırda tahminen ~0,1 sn).
+- Örnek XLSX'e birleştirilmiş hücreler eklendi (başlık satırları yatay, Hedefler'de ay hücreleri dikey). Test girdileri `tools/generate-fixtures.mjs` ile üretilir; `tests/fixtures.test.js` depodakilerle eşleştiğini denetler.
+- `js/locale/text.js` (tr-TR küçük/büyük harf, karşılaştırma) ve `js/locale/numbers.js` (sayı/boyut gösterimi) yükleme için gereken kadarıyla başlatıldı; Adım 4'te genişletilecek.
 
 ---
 

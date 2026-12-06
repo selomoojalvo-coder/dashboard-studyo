@@ -318,7 +318,7 @@ function cellXml(ref, cell) {
   return `<c r="${ref}"${s} t="inlineStr"><is><t xml:space="preserve">${xmlEscape(cell.t)}</t></is></c>`;
 }
 
-function sheetXml(rows, colWidths) {
+function sheetXml(rows, colWidths, merges = []) {
   const cols = colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
   const body = rows
     .map((cells, r) => {
@@ -326,7 +326,8 @@ function sheetXml(rows, colWidths) {
       return `<row r="${r + 1}">${inner}</row>`;
     })
     .join('');
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${cols}</cols><sheetData>${body}</sheetData></worksheet>`;
+  const mergeXml = merges.length ? `<mergeCells count="${merges.length}">${merges.map((ref) => `<mergeCell ref="${ref}"/>`).join('')}</mergeCells>` : '';
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>${cols}</cols><sheetData>${body}</sheetData>${mergeXml}</worksheet>`;
 }
 
 const STYLES_XML = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -341,7 +342,7 @@ function workbookFiles(sheets) {
     ['xl/workbook.xml', `${head}<workbook xmlns="${ns}/spreadsheetml/2006/main" xmlns:r="${ns}/officeDocument/2006/relationships"><workbookPr/><sheets>${sheets.map((s, i) => `<sheet name="${xmlEscape(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
     ['xl/_rels/workbook.xml.rels', `${head}<Relationships xmlns="${ns}/package/2006/relationships">${sheets.map((_, i) => `<Relationship Id="rId${i + 1}" Type="${ns}/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${sheets.length + 1}" Type="${ns}/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
     ['xl/styles.xml', STYLES_XML],
-    ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s.rows, s.widths)]),
+    ...sheets.map((s, i) => [`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s.rows, s.widths, s.merges)]),
   ];
 }
 
@@ -428,19 +429,30 @@ function buildXlsx(order, records) {
     t.revenue += r['Ciro (TL)'];
     totals.set(key, t);
   }
-  const targets = [
-    ['Ay', 'Bölge', 'Hedef (TL)', 'Gerçekleşen Ciro (TL)'].map((t) => ({ t })),
-    ...[...totals.values()].map(({ r, target, revenue }) => [
-      { n: excelSerial({ year: r.year, month: r.month, day: 1 }), s: 'date' },
+  // Sorted by month, then region. Each month cell is merged down over its
+  // regions (as in a typical hand-made report), so only the first row has it.
+  const ordered = [...totals.values()].sort(
+    (a, b) => a.r.year - b.r.year || a.r.month - b.r.month || a.r['Bölge'].localeCompare(b.r['Bölge'], 'tr'),
+  );
+  const targets = [['Ay', 'Bölge', 'Hedef (TL)', 'Gerçekleşen Ciro (TL)'].map((t) => ({ t }))];
+  const targetMerges = [];
+  let groupStart = null;
+  ordered.forEach(({ r, target, revenue }, i) => {
+    const first = i === 0 || ordered[i - 1].r.year !== r.year || ordered[i - 1].r.month !== r.month;
+    if (first) groupStart = targets.length + 1; // 1-based Excel row
+    targets.push([
+      first ? { n: excelSerial({ year: r.year, month: r.month, day: 1 }), s: 'date' } : null,
       { t: r['Bölge'] },
       { n: round2(target), s: 'money' },
       { n: round2(revenue), s: 'money' },
-    ]),
-  ];
+    ]);
+    const last = i === ordered.length - 1 || ordered[i + 1].r.year !== r.year || ordered[i + 1].r.month !== r.month;
+    if (last && targets.length > groupStart) targetMerges.push(`A${groupStart}:A${targets.length}`);
+  });
 
   return zip(workbookFiles([
-    { name: 'Satışlar', rows: sales, widths: [12, 12, 12, 18, 18, 15, 10, 8, 12, 14, 14, 13, 10, 11, 15] },
-    { name: 'Hedefler', rows: targets, widths: [12, 14, 16, 20] },
+    { name: 'Satışlar', rows: sales, widths: [12, 12, 12, 18, 18, 15, 10, 8, 12, 14, 14, 13, 10, 11, 15], merges: ['A1:O1', 'A2:O2'] },
+    { name: 'Hedefler', rows: targets, widths: [12, 14, 16, 20], merges: targetMerges },
   ]));
 }
 

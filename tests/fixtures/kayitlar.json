@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "ad": "Ayşe",
+    "adres": {
+      "il": "İzmir",
+      "ilce": "Konak"
+    },
+    "etiketler": [
+      "vip"
+    ],
+    "tutar": 1250.5
+  },
+  {
+    "id": 2,
+    "ad": "Mehmet",
+    "adres": {
+      "il": "Ankara",
+      "ilce": "Çankaya"
+    },
+    "etiketler": [],
+    "tutar": 980
+  },
+  {
+    "id": 3,
+    "ad": "Işıl",
+    "adres": {
+      "il": "Iğdır"
+    },
+    "tutar": null,
+    "not": "eksik ilçe"
+  }
+]

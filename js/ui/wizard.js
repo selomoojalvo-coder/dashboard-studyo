@@ -1,10 +1,13 @@
 // Wizard shell: stepper, step panel and back/next navigation.
-// Each step is a placeholder ("Yakında") until its roadmap step is built.
+// Step 1 (upload) is the real upload screen; later steps are placeholders
+// ("Yakında") until their roadmap step is built.
+import { el } from './dom.js';
+import { createUploadView } from './upload.js';
 
 const STEP_INFO = {
   upload: {
     title: 'Veri dosyanı yükle',
-    text: 'CSV, TSV, TXT, XLSX, XLS veya JSON dosyanı sürükleyip bırakabilecek ya da seçebileceksin.',
+    text: 'CSV, TSV, TXT, XLSX, XLS veya JSON dosyanı sürükleyip bırak ya da seç.',
   },
   analyze: {
     title: 'Kolonları analiz et',
@@ -24,20 +27,17 @@ const STEP_INFO = {
   },
 };
 
-function el(tag, attrs = {}, children = []) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (key === 'class') node.className = value;
-    else if (key === 'text') node.textContent = value;
-    else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
-    else if (value !== false && value != null) node.setAttribute(key, value === true ? '' : value);
-  }
-  node.append(...children);
-  return node;
-}
+// Steps whose screen is built; the others show the skeleton checkbox.
+const BUILT = new Set(['upload']);
 
-export function mountWizard({ store, router, stepperEl, panelEl }) {
+export function mountWizard({ store, router, worker, stepperEl, panelEl }) {
+  const views = {
+    upload: createUploadView({ store, router, worker }),
+  };
+
   let lastStep = null;
+  let navEl = null;
+  let checkboxEl = null;
 
   function renderStepper() {
     const current = router.current();
@@ -63,27 +63,47 @@ export function mountWizard({ store, router, stepperEl, panelEl }) {
     stepperEl.replaceChildren(...items);
   }
 
-  function renderPanel() {
-    const i = router.current();
+  function buildPanel(i) {
     const step = router.steps[i];
     const info = STEP_INFO[step.id];
-    const done = router.isComplete(i);
-    const isLast = i === router.steps.length - 1;
+    const built = BUILT.has(step.id);
 
     const heading = el('h2', { id: 'step-title', tabindex: '-1' }, [
       `${i + 1}. ${info.title} `,
-      el('span', { class: 'badge', text: 'Yakında' }),
+      built ? null : el('span', { class: 'badge', text: 'Yakında' }),
     ]);
 
-    const checkbox = el('input', {
-      type: 'checkbox',
-      id: 'step-done',
-      checked: done,
-      onchange: (e) => router.setComplete(i, e.target.checked),
-    });
+    const body = [];
+    if (views[step.id]) {
+      body.push(el('p', { text: info.text }), views[step.id].el);
+    } else {
+      checkboxEl = el('input', {
+        type: 'checkbox',
+        id: 'step-done',
+        onchange: (e) => router.setComplete(i, e.target.checked),
+      });
+      body.push(
+        el('p', { text: info.text }),
+        el('p', { class: 'muted', text: 'Bu ekran henüz yapım aşamasında. Sihirbaz akışını denemek için adımı tamamlandı olarak işaretleyebilirsin.' }),
+        el('label', { class: 'check', for: 'step-done' }, [checkboxEl, 'Bu adımı tamamlandı say (iskelet denemesi)']),
+      );
+    }
 
+    navEl = el('nav', { class: 'wizard-nav', 'aria-label': 'Sihirbaz gezinmesi' });
+    panelEl.replaceChildren(el('section', { class: 'step-panel', 'aria-labelledby': 'step-title' }, [heading, ...body, navEl]));
+    return heading;
+  }
+
+  function renderNav(i) {
+    const step = router.steps[i];
+    const done = router.isComplete(i);
+    const isLast = i === router.steps.length - 1;
+    if (checkboxEl && !views[step.id]) checkboxEl.checked = done;
+
+    const focusedId = document.activeElement?.id;
     const nextBtn = el('button', {
       type: 'button',
+      id: 'wizard-next',
       class: 'btn btn-primary',
       disabled: isLast || !done,
       onclick: () => router.next(),
@@ -91,41 +111,29 @@ export function mountWizard({ store, router, stepperEl, panelEl }) {
     });
     const prevBtn = el('button', {
       type: 'button',
+      id: 'wizard-prev',
       class: 'btn',
       disabled: i === 0,
       onclick: () => router.prev(),
       text: '← Geri',
     });
-    const why = el('span', {
-      class: 'why',
-      id: 'next-why',
-      text: isLast ? 'Son adımdasın.' : done ? '' : 'İlerlemek için bu adımı tamamla.',
-    });
+    const waitText = step.id === 'upload' ? 'Devam etmek için bir dosya yükle.' : 'İlerlemek için bu adımı tamamla.';
+    const why = el('span', { class: 'why', id: 'next-why', text: isLast ? 'Son adımdasın.' : done ? '' : waitText });
     if (!done && !isLast) nextBtn.setAttribute('aria-describedby', 'next-why');
-
-    panelEl.replaceChildren(
-      el('section', { class: 'step-panel', 'aria-labelledby': 'step-title' }, [
-        heading,
-        el('p', { text: info.text }),
-        el('p', { class: 'muted', text: 'Bu ekran henüz yapım aşamasında. Sihirbaz akışını denemek için adımı tamamlandı olarak işaretleyebilirsin.' }),
-        el('label', { class: 'check', for: 'step-done' }, [checkbox, 'Bu adımı tamamlandı say (iskelet denemesi)']),
-        el('nav', { class: 'wizard-nav', 'aria-label': 'Sihirbaz gezinmesi' }, [prevBtn, why, nextBtn]),
-      ]),
-    );
-
-    // Move focus to the new step's heading when the step changes (not on first render).
-    if (lastStep !== null && lastStep !== i) heading.focus();
-    lastStep = i;
+    navEl.replaceChildren(prevBtn, why, nextBtn);
+    if (focusedId === 'wizard-next' || focusedId === 'wizard-prev') document.getElementById(focusedId)?.focus();
   }
 
   function render() {
-    // Re-rendering replaces nodes; keep keyboard focus on the same control.
-    const focusedId = document.activeElement?.id;
+    const i = router.current();
     renderStepper();
-    renderPanel();
-    if (focusedId && focusedId !== 'step-title' && document.activeElement === document.body) {
-      document.getElementById(focusedId)?.focus();
+    if (lastStep !== i) {
+      const heading = buildPanel(i);
+      // Move focus to the new step's heading when the step changes (not on first render).
+      if (lastStep !== null) heading.focus();
+      lastStep = i;
     }
+    renderNav(i);
   }
 
   store.subscribe('ui', render);

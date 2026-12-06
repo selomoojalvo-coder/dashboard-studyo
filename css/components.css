@@ -211,3 +211,108 @@ input[type="search"] {
   .step-panel { padding: var(--s4) var(--s3); }
   .wizard-nav .why { display: none; }
 }
+
+/* ---------- Step 1: upload ---------- */
+.btn-link {
+  min-height: var(--touch);
+  padding: 0 var(--s2);
+  border: 0;
+  background: none;
+  color: var(--accentInk);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.dropzone {
+  border: 2px dashed var(--axis);
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  padding: var(--s6) var(--s4);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  transition: border-color .15s, background-color .15s;
+}
+.dropzone.is-drag { border-color: var(--accent); background: var(--hov); }
+.dropzone p { margin: 0; max-width: none; }
+.dz-title { font-size: var(--fs-md); font-weight: var(--fw-strong); color: var(--t1); }
+.dz-or { color: var(--t2); font-size: var(--fs-sm); }
+.dz-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+.dz-formats { color: var(--t2); font-size: var(--fs-sm); }
+/* Touch devices cannot drag files in: lead with the buttons instead */
+@media (pointer: coarse) {
+  .dz-title, .dz-or { display: none; }
+}
+
+.upload-status {
+  margin-top: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.progress-head { display: flex; justify-content: space-between; gap: var(--s3); color: var(--t1); overflow-wrap: anywhere; }
+.progress-head .pct { color: var(--t2); flex: none; }
+.progress-row { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s2); }
+.progress-row progress { flex: 1; height: 10px; accent-color: var(--accent); min-width: 0; }
+.warn-inline { margin: var(--s2) 0 0 !important; color: var(--tagT); font-size: var(--fs-sm); }
+
+.upload-error:empty { display: none; }
+.upload-error { margin-top: var(--s3); }
+.upload-error .note { color: var(--t2); margin: 0; }
+.error-box,
+.warn-box {
+  background: var(--tagBg);
+  border: 1px solid var(--tagBd);
+  color: var(--tagT);
+  border-radius: var(--r-md);
+  padding: 10px 14px;
+  overflow-wrap: anywhere;
+}
+.warn-box ul { margin: 4px 0 0; padding-left: 18px; }
+
+.sheet-card { margin-top: var(--s3); }
+.sheet-card fieldset { border: 0; margin: 0; padding: 0; }
+.sheet-card legend { font-weight: var(--fw-title); color: var(--t1); margin-bottom: var(--s2); }
+.sheet-option input { width: 22px; height: 22px; accent-color: var(--accent); }
+
+.row-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s3); }
+
+.upload-summary { margin-top: var(--s4); display: flex; flex-direction: column; gap: var(--s3); }
+.upload-summary h3 { margin: 0; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--s2) var(--s4);
+  margin: 0;
+}
+.facts > div, .facts dt, .facts dd { margin: 0; }
+.facts dt { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .3px; color: var(--t2); }
+.facts dd { font-weight: 600; color: var(--t1); overflow-wrap: anywhere; margin-bottom: var(--s1); }
+
+.field { display: flex; flex-direction: column; gap: var(--s1); max-width: 640px; }
+.field label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .3px; color: var(--t2); }
+.field select { width: 100%; }
+.field .hint, .upload-summary .hint { margin: 0; color: var(--t2); font-size: var(--fs-sm); }
+
+/* Horizontally scrollable table wrapper */
+.tw { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: var(--r-sm); max-height: 70vh; }
+.preview { border-collapse: collapse; font-size: var(--fs-sm); width: max-content; min-width: 100%; }
+.preview th, .preview td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--grid);
+  text-align: left;
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--t1);
+}
+.preview thead th { background: var(--th); position: sticky; top: 0; z-index: 1; font-weight: 600; }
+.preview td.num { text-align: right; }
+.preview .rownum { color: var(--t2); background: var(--th); text-align: right; position: sticky; left: 0; font-weight: 400; }
+.preview thead .rownum { z-index: 2; }

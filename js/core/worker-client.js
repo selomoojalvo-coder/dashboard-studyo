@@ -26,11 +26,13 @@ export function createWorkerClient(worker) {
   };
 
   return {
-    request(type, payload, { onProgress } = {}) {
+    // transfer: optional list of ArrayBuffers to move (not copy) to the worker.
+    request(type, payload, { onProgress, transfer } = {}) {
       const id = nextId++;
       return new Promise((resolve, reject) => {
         pending.set(id, { resolve, reject, onProgress });
-        worker.postMessage({ id, type, payload });
+        if (transfer?.length) worker.postMessage({ id, type, payload }, transfer);
+        else worker.postMessage({ id, type, payload });
       });
     },
     get pendingCount() {

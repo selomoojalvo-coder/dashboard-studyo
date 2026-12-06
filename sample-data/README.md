@@ -5,7 +5,7 @@ Bu klasördeki her şey kurgusaldır: kişi, müşteri ve tutarlar rastgele üre
 | Dosya | İçerik |
 |-------|--------|
 | `satis_ornek.csv` | Kirli veri. 5.041 satır (5.000 kayıt + 40 mükerrer + 1 boş satır), 18 ay (Haziran 2025 – Kasım 2026). Ayraç `;`, TR sayı biçimi, UTF-8. |
-| `satis_ornek.xlsx` | Aynı kirli veri, iki sayfa: **Satışlar** (üstte 2 satır rapor başlığı, başlık 3. satırda) ve **Hedefler** (ay × bölge toplamları). Sayılar, yüzdeler ve `gg.aa.yyyy` tarihler Excel'in kendi tipinde; diğer tarih biçimleri metin. |
+| `satis_ornek.xlsx` | Aynı kirli veri, iki sayfa: **Satışlar** (üstte 2 satır rapor başlığı, yatay birleştirilmiş; başlık 3. satırda) ve **Hedefler** (ay × bölge toplamları; ay hücreleri bölgeler boyunca dikey birleştirilmiş). Sayılar, yüzdeler ve `gg.aa.yyyy` tarihler Excel'in kendi tipinde; diğer tarih biçimleri metin. |
 | `satis_ornek_temiz.csv` | Aynı 5.000 kaydın temiz hali (karşılaştırma için). |
 | `satis_ornek_kirlilik.json` | Eklenen her sorunun listesi ve satır numaraları (testler için). |
 
