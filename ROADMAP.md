@@ -72,18 +72,33 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 4 — Kolon profili ve veri tipi tespiti
-- [ ] `js/locale/` modülleri: TR/EN sayı, yüzde, para, tarih (Türkçe ay adları, Excel seri tarih), mantıksal, tr-TR metin
-- [ ] `profile/type-detect.js`: kolon bazında tip (metin, sayı, tarih, yüzde, para, mantıksal, kimlik) ve güven skoru
-- [ ] Rol tespiti: boyut, ölçü, tarih, kimlik, yok sayılacak
-- [ ] `profile/stats.js`: boş oranı, benzersiz sayısı, min/max/ortalama/medyan, en sık değerler
-- [ ] Analiz ekranı: kolon kartları; tip ve rol kullanıcı tarafından değiştirilebilir; karışık biçim uyarıları
-- [ ] Gün/ay sırası belirsizse kullanıcıya soru
+## [x] Adım 4 — Kolon profili ve veri tipi tespiti
+- [x] `js/locale/` modülleri: TR/EN sayı, yüzde, para, tarih (Türkçe ay adları, Excel seri tarih), mantıksal, tr-TR metin
+- [x] `profile/type-detect.js`: kolon bazında tip (tam sayı, ondalık, para, yüzde, tarih, tarih-saat, mantıksal, kategori, serbest metin, kimlik/kod, boş) ve güven skoru
+- [x] Rol tespiti: ölçü, boyut, zaman, kimlik, yok sayılacak
+- [x] `profile/stats.js`: boş oranı, benzersiz sayısı, min/maks/ortalama/medyan/standart sapma, en sık 5 değer, tarih aralığı ve sıklığı, mini dağılım
+- [x] Analiz ekranı: genel özet, veri kalitesi skoru (gerekçeli), kolon kartları; tip ve rol kullanıcı tarafından değiştirilebilir; karışık biçim uyarıları
+- [x] Gün/ay sırası belirsizse kullanıcıya soru
 
 **Bitti sayılma kriterleri:**
 - CLAUDE.md §4'teki her örnek biçim için en az bir test vardır ve hepsi geçer (`1.234.567,89`, `1,234,567.89`, `%12,5`, `% 12,5`, `12,5%`, `12.5%`, `₺1.234,50`, `1.234,50 TL`, `06.12.2026`, `6 Aralık 2026`, `Ara 2026`, Excel seri tarih, Evet/Hayır, E/H, İ/ı vb.).
 - Karışık biçimli kolon uyarı üretir. Belirsiz gün/ay sırası sessizce tahmin edilmez.
 - Kullanıcının düzelttiği tip ve rol store'daki `profile` alanına yazılır, ham veri değişmez.
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Akış: `js/profile/profiler.js` örneklemi seçer (≤ 5.000 satırda tümü; üstünde ilk 1.000 + sabit tohumlu (20261206) rastgele 4.000 satır, aynı dosya hep aynı sonucu verir), tipi örneklemde tespit eder, sonra seçilen tipi **tüm satırlarda** doğrular. Uymayan ve diğer biçimde yazılmış (karışık) satırların sayısı, ilk satır numaraları ve örnekleri kartta görünür. Satır numarası "veri satırı" (başlıktan sonraki ilk satır = 1), `satis_ornek_kirlilik.json` ile aynı.
+- Güven skoru: örneklemde tipe uyan değer oranı; belirsizlikler düşürür (yalnızca "1.234" gibi değerler −10, çözülmemiş gün/ay sırası −15, ad + aralıktan tahmin edilen 0–1 oranı en fazla 65, 1/0 kolonu 75, 10'dan az dolu değer −15). Tam veri doğrulaması skoru yalnızca düşürebilir. %70 altı "Kontrol et" olarak işaretlenir. Kullanıcının seçtiği tipte skor gösterilmez ("Senin seçimin").
+- Sayı biçimi: her değer iki kurala göre de okunur (`readNumber` → `{ tr, en }`); kolonun kararı yalnızca bir kurala uyan değerlerin sayısıyla verilir. Yalnızca "1.234" gibi belirsiz değerler varsa nokta binlik sayılır (TR), virgüllüyse EN.
+- Kimlik: başında sıfır (+0,6), adında No/ID/Kod/Telefon… (+0,45), sabit uzunluk (+0,25), %95+ benzersiz tam sayı (+0,3), telefon biçimi (+0,6); 0,5 ve üstü kimliktir. Ad eşleştirmesinde `ı` → `i` yapılır, çünkü "ID" tr-TR'de "ıd" olur. Örnek dosyadaki `Müşteri No` %97 güvenle kimlik çıkar.
+- Kategori / serbest metin: ortalama uzunluk > 60 → metin; ≤ 50 farklı değer veya benzersiz oranı ≤ %20 → kategori; aradaki gri bölge düşük güvenle işaretlenir.
+- Excel: yükleyici (`excelColumnFormats`) hangi kolonların tarih veya yüzde biçimli olduğunu ve 1904 işaretini `raw.source` içine yazar; değerler ham kalır (seri sayı, kesir). Profilde seri sayılar tarihe, yüzde biçimli kesirler yüzde puanına çevrilir. Biçim işareti yoksa yalnızca adı "tarih" içeren ve değerleri 1950–2100 aralığında olan sayı kolonları düşük güvenle tarih önerilir.
+- Veri kalitesi skoru (`profile/quality.js`): 100'den düşülen kalemler: boş hücreler (oran × 60, en fazla 25), tamamen boş kolonlar (3'er), tipe uymayan değerler (oran × 200, en fazla 25), karışık biçim (kolon başına 3), birden fazla para birimi (3), belirsiz tipler (2), mükerrer satırlar (oran × 200, en fazla 10), boş satırlar. "Yok sayılacak" kolonlar boş hücre ve tip hesabına girmez. Örnek CSV: 89/100.
+- Tip/rol değişikliği worker'da yalnızca o kolonu yeniden hesaplar (`profileColumn`); worker son tabloyu önbellekte tutar, önbellek yoksa (ör. iptal sonrası) tablo yeniden gönderilir. Kullanıcı seçimleri `column.override` içinde, `store.profile`'da durur.
+- Mini grafikler satır içi SVG (ECharts Adım 6'da). Her grafikte ekran okuyucu özeti ve "Tablo olarak göster" var.
+- Performans (Node): 100.000 satır × 15 kolon ~1,7 sn (worker'da; arayüz donmaz, ilerleme çubuğu var).
+- Önbellek: `?v=` eki artık yalnızca `index.html`'de değil, `js/` ve `workers/` altındaki **tüm** göreli importlarda ve Worker adresinde var; hepsi aynı sürümü taşır (şimdi `4.0`). Her adımda `node tools/bump-version.mjs <sürüm>` çalıştırılır; `tests/version.test.js` tutarlılığı denetler.
 
 ---
 

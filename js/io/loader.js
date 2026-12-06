@@ -8,10 +8,10 @@
 //   makeUniqueNames  empty -> "Kolon N", duplicates -> "Ad (2)"
 //   buildTable       matrix + header choice -> { columns, rows, ... }
 //   createRaw        the object written (frozen) to store.raw
-import { LIBS, moduleExport } from '../core/cdn.js';
-import { decodeBytes, detectDelimiter, detectLineEnding, normalizeLineEndings } from './encoding.js';
-import { foldTR } from '../locale/text.js';
-import { formatBytes, formatCount } from '../locale/numbers.js';
+import { LIBS, moduleExport } from '../core/cdn.js?v=4.0';
+import { decodeBytes, detectDelimiter, detectLineEnding, normalizeLineEndings } from './encoding.js?v=4.0';
+import { foldTR } from '../locale/text.js?v=4.0';
+import { formatBytes, formatCount } from '../locale/numbers.js?v=4.0';
 
 // ---------- CDN libraries ----------
 
@@ -458,6 +458,55 @@ export function parseJsonText(text) {
   return { matrix: [columns, ...rows], headerLocked: true, notes };
 }
 
+// ---------- Excel cell formats ----------
+
+// True for an Excel number format that shows a date or time (dd.mm.yyyy,
+// m/d/yy, [h]:mm …). Quoted text and [Red]-style brackets are ignored.
+export function isDateFormatCode(code) {
+  if (typeof code !== 'string' || !code || code === 'General') return false;
+  const s = code.replace(/"[^"]*"/g, '').replace(/\\./g, '').replace(/\[(?!h\]|m\]|s\])[^\]]*\]/gi, '');
+  if (s.includes('%')) return false;
+  return /[dy]/i.test(s) || /h/i.test(s) || /\[(h|m|s)\]/i.test(s);
+}
+
+function decodeColumn(address) {
+  const m = /^([A-Z]+)\d+$/.exec(address);
+  if (!m) return -1;
+  let c = 0;
+  for (const ch of m[1]) c = c * 26 + (ch.charCodeAt(0) - 64);
+  return c - 1;
+}
+
+// Which columns (relative to the sheet range) hold date- or percent-formatted
+// numbers. A column counts when at least half of its numeric cells have the
+// format. The values themselves stay as Excel stores them (serials, fractions).
+export function excelColumnFormats(ws, range = { s: { c: 0 } }, isDate = null) {
+  const numeric = new Map();
+  const dates = new Map();
+  const percents = new Map();
+  const bump = (map, c) => map.set(c, (map.get(c) ?? 0) + 1);
+  for (const address of Object.keys(ws)) {
+    if (address.startsWith('!')) continue;
+    const cell = ws[address];
+    if (!cell || cell.t !== 'n') continue;
+    const c = decodeColumn(address) - (range.s?.c ?? 0);
+    if (c < 0) continue;
+    bump(numeric, c);
+    const z = typeof cell.z === 'string' ? cell.z : '';
+    if (!z) continue;
+    let date = false;
+    try {
+      date = isDate ? Boolean(isDate(z)) : isDateFormatCode(z);
+    } catch {
+      date = isDateFormatCode(z);
+    }
+    if (date) bump(dates, c);
+    else if (z.includes('%')) bump(percents, c);
+  }
+  const pick = (map) => [...map.entries()].filter(([c, n]) => n >= numeric.get(c) / 2).map(([c]) => c).sort((a, b) => a - b);
+  return { dateColumns: pick(dates), percentColumns: pick(percents) };
+}
+
 // ---------- Main entry ----------
 
 const UNIT_SEPARATOR = '\u001f'; // "no delimiter": a character that never occurs in normal text
@@ -525,7 +574,7 @@ export async function parseFile(payload, ctx = {}) {
 
     let wb;
     try {
-      wb = XLSX.read(bytes, { type: 'array', sheets: [sheetName], cellText: false, cellNF: false, cellHTML: false, cellDates: false });
+      wb = XLSX.read(bytes, { type: 'array', sheets: [sheetName], cellText: false, cellNF: true, cellHTML: false, cellDates: false });
     } catch {
       throw new LoadError('Excel sayfası okunamadı. Dosya bozuk veya parola korumalı olabilir.', 'excel');
     }
@@ -539,9 +588,10 @@ export async function parseFile(payload, ctx = {}) {
       e: { r: m.e.r - range.s.r, c: m.e.c - range.s.c },
     }));
     const date1904 = Boolean(wb.Workbook?.WBProps?.date1904);
+    const excelFormats = excelColumnFormats(ws, range, XLSX.SSF?.is_date);
     notes.push('Excel tarihleri bu adımda seri sayı olarak görünebilir (ör. 45809); Analiz adımında tarihe çevrilir.');
     progress(0.9);
-    return finish({ matrix, merges, source: { ...source, sheetName, sheets: names, date1904 }, notes });
+    return finish({ matrix, merges, source: { ...source, sheetName, sheets: names, date1904, excelFormats }, notes });
   }
 
   // Text formats (CSV/TSV/TXT/JSON) share the decoding step.
