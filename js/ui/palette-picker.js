@@ -2,12 +2,12 @@
 // derived palette with a contrast check, and the link to the dashboard
 // configuration (store.dashboard.palette). Any change repaints every chart.
 
-import { PALETTES, resolvePalette, checkBaseColor, isHex, contrastRatio } from '../charts/palettes.js?v=11.0';
-import { setPaletteConfig } from '../charts/registry.js?v=11.0';
-import { themeColors } from '../charts/common.js?v=11.0';
-import { currentTheme } from './theme.js?v=11.0';
-import { formatNumber } from '../locale/numbers.js?v=11.0';
-import { el } from './dom.js?v=11.0';
+import { PALETTES, resolvePalette, checkBaseColor, isHex, contrastRatio } from '../charts/palettes.js?v=11.1';
+import { setPaletteConfig } from '../charts/registry.js?v=11.1';
+import { themeColors } from '../charts/common.js?v=11.1';
+import { currentTheme } from './theme.js?v=11.1';
+import { formatNumber } from '../locale/numbers.js?v=11.1';
+import { el } from './dom.js?v=11.1';
 
 const KEY = 'dashboard-studyo.palette';
 export const SCHEMA_VERSION = 1;

@@ -8,15 +8,15 @@
 // ctx (from the dashboard): analyze(widget) -> Promise<result>,
 //   changeWidget(next), focusRows({ id, label, rows }), focusId.
 // Without ctx.analyze (editor preview) the analysis runs here on the table.
-import { LIBS } from '../core/cdn.js?v=11.0';
-import { configFromWidget, analysisChoices, runAnalysis } from '../analysis/engine.js?v=11.0';
-import { resultText, resultRows, SEVERITY_LABELS } from '../analysis/narrative.js?v=11.0';
-import { GRAIN_WORDS } from '../analysis/series.js?v=11.0';
-import { valuesToCSV } from '../io/exporter.js?v=11.0';
-import { formatCount, formatValue } from '../locale/numbers.js?v=11.0';
-import { el } from '../ui/dom.js?v=11.0';
-import { downloadBlob } from '../ui/download.js?v=11.0';
-import { baseOption, axisStyle, colorOf } from './common.js?v=11.0';
+import { LIBS } from '../core/cdn.js?v=11.1';
+import { configFromWidget, analysisChoices, runAnalysis } from '../analysis/engine.js?v=11.1';
+import { resultText, resultRows, SEVERITY_LABELS } from '../analysis/narrative.js?v=11.1';
+import { GRAIN_WORDS } from '../analysis/series.js?v=11.1';
+import { valuesToCSV } from '../io/exporter.js?v=11.1';
+import { formatCount, formatValue } from '../locale/numbers.js?v=11.1';
+import { el } from '../ui/dom.js?v=11.1';
+import { downloadBlob } from '../ui/download.js?v=11.1';
+import { baseOption, axisStyle, colorOf } from './common.js?v=11.1';
 
 export const kind = 'html';
 

@@ -2,10 +2,10 @@
 // bar. A time column on x: the first period, the change from each period to the
 // next, then the last period. Increases and decreases carry ▲/▼ and +/−
 // besides their colour.
-import { waterfallSteps } from './aggregate.js?v=11.0';
-import { describeWaterfall } from './describe.js?v=11.0';
-import { baseOption, axisStyle, categoryLabels, gridFor, colorOf, fmtFull, fmtShort, pivotModel, tipRow, escapeHtml } from './common.js?v=11.0';
-import { formatSignedValue, formatShort } from '../locale/numbers.js?v=11.0';
+import { waterfallSteps } from './aggregate.js?v=11.1';
+import { describeWaterfall } from './describe.js?v=11.1';
+import { baseOption, axisStyle, categoryLabels, gridFor, colorOf, fmtFull, fmtShort, pivotModel, tipRow, escapeHtml } from './common.js?v=11.1';
+import { formatSignedValue, formatShort } from '../locale/numbers.js?v=11.1';
 
 export const kind = 'echarts';
 

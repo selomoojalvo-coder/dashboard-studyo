@@ -10,14 +10,14 @@
 // (CSV, PNG, "Tablo olarak göster"), a text summary for screen readers, an
 // empty state, resizing with its container, tap-to-open tooltips.
 
-import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=11.0';
-import { aggregationLabel } from './aggregate.js?v=11.0';
-import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=11.0';
-import { valuesToCSV } from '../io/exporter.js?v=11.0';
-import { lowerTR, slugTR } from '../locale/text.js?v=11.0';
-import { formatValue } from '../locale/numbers.js?v=11.0';
-import { el } from '../ui/dom.js?v=11.0';
-import { downloadBlob } from '../ui/download.js?v=11.0';
+import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=11.1';
+import { aggregationLabel } from './aggregate.js?v=11.1';
+import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=11.1';
+import { valuesToCSV } from '../io/exporter.js?v=11.1';
+import { lowerTR, slugTR } from '../locale/text.js?v=11.1';
+import { formatValue } from '../locale/numbers.js?v=11.1';
+import { el } from '../ui/dom.js?v=11.1';
+import { downloadBlob } from '../ui/download.js?v=11.1';
 
 let menuSeq = 0;
 

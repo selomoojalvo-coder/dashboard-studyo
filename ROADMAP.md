@@ -309,7 +309,7 @@ _(Tamamlandı: 2026-12-06)_
 - [x] Kod temizliği: konsol hatası/uyarısı yok, kullanılmayan kod ve galeri kalıntıları kaldırıldı, CDN sürümleri sabit
 
 **Bitti sayılma kriterleri:**
-- Kontrol listesindeki tüm maddeler işaretlidir ve tüm testler geçer. ✓ (277 test)
+- Kontrol listesindeki tüm maddeler işaretlidir ve tüm testler geçer. ✓ (278 test)
 - Canlı link iPhone Safari'de ve masaüstü Chrome/Edge/Firefox'ta çalışır. ✓ Chromium (masaüstü, iPhone 375/430 px öykünmesi) ve canlı link; gerçek iPhone/iPad'de Selomo'nun son denemesi bekleniyor, Firefox ve Safari motoru (WebKit) bu ortamda denenemedi.
 - Konsolda hata yoktur. Ağ trafiğinde kullanıcı verisi yoktur. ✓
 
@@ -332,6 +332,7 @@ _(Tamamlandı: 2026-12-06)_
 - **iPhone / Safari:** 375 ve 430 px'te (dokunmatik, `pointer: coarse` öykünmesi) 11 ekran ve panel denetlendi: yatay taşma yok, tüm dokunma alanları ≥ 44 px, form yazıları ≥ 16 px. Düzeltmeler: sağdaki filtrenin açılır paneli ekran dışına taşıyordu (açılınca sola kaydırılır); tablo sıralama başlıkları dokunmatikte 44 px; `.tw` yüksekliği `dvh`. Dosya seçme görünmez ama erişilebilir `<input type=file>` ile, indirme Blob + `a[download]` ile (Safari 13+); widget ve içgörü panelindeki ayrı indirme kopyaları kaldırılıp `ui/download.js`'e bağlandı (Safari için URL 10 sn tutulur).
 - **Erişilebilirlik:** akış yalnızca klavyeyle tamamlandı (Dosya seç → İleri → Uygula → şablon → widget menüsü), geçilen her odak noktasında görünür gösterge var. axe-core 4 adımda ve dashboard'da 6 temada ihlalsiz; tek bulgu adım düğmelerinin erişilebilir adının görünen metni içermemesiydi (`aria-label` yerine görünmez metin parçaları).
 - **Hata durumları:** `io/loader.js` → `checkSignature()`: içeriği Excel olmayan .xlsx/.xls ("dosyanın içeriği Excel biçiminde değil"), ikili veri içeren CSV/TXT ("metin yerine ikili veri var"), uzantısı .csv olan Excel dosyası ("Uzantısını .xlsx yapıp tekrar yükle"). Önceden rastgele baytlar 16–20 satırlık anlamsız tablo olarak yükleniyordu. Boş dosya, yalnız başlık ve bozuk JSON mesajları zaten vardı. Tek kolonlu, yalnız metin ve 1 satırlık dosyalar yüklenir; sayısal ölçü yoksa şablon adımında "dashboard yalnızca kayıt sayılarını gösterebilir" notu ve tipi düzeltme yolu yazar.
+- **Canlı denemede bulunan hata (Excel tarihleri):** Gerçek SheetJS 0.20.3 (`cdn.sheetjs.com`), `cellDates: false` olsa da `sheet_to_json(raw: true)` ile tarih biçimli hücreleri `Date` nesnesi olarak veriyor; tarih kolonu "Sun Jun 01 2025 00:00:00 GMT+0300" metni gibi görünüp serbest metin sayılıyordu, Excel örneğinde Trend şablonu kapanıyordu. Yerel denemeler npm'deki eski paketle yapıldığı için görünmemişti. `io/loader.js` → `excelSerialFromDate()` bu hücreleri yerel saatle Excel seri sayısına geri çevirir (1900 sisteminin 29 Şubat hatası ve 1904 dahil); sonrası diğer Excel tarihleriyle aynı yoldan gider. Canlıda yeniden denendi.
 - **Kod temizliği:** zamanlama ve "yüklendi" bilgi mesajları yalnızca `?debug` ile yazılır (`js/core/debug.js`); kullanılmayan `getPaletteConfig` ve galeri CSS'i kaldırıldı. Konsolda hata ve uyarı yok (5 dosya × tüm şablonlar, hata dosyaları, mobil ve klavye akışı).
-- Testler: 277 (6 yeni: toplanamaz ölçü tespiti, anket şablonu ortalamaları, seri kolonlu kayıt sayımı, kısa dönem kuralları ve satır doldurma, dosya imzası ve hata mesajları).
-- Sürüm eki `?v=11.0`; altbilgi "Sürüm 1.0" ve README bağlantısı.
+- Testler: 278 (7 yeni: toplanamaz ölçü tespiti, anket şablonu ortalamaları, seri kolonlu kayıt sayımı, kısa dönem kuralları ve satır doldurma, dosya imzası ve hata mesajları, Excel Date hücreleri).
+- Sürüm eki `?v=11.1`; altbilgi "Sürüm 1.0" ve README bağlantısı.

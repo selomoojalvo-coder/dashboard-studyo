@@ -7,11 +7,11 @@
 // deviation %, z (or IQR distance), severity, and the rows behind it so the
 // detail table can be filtered. Pure module: no DOM, no store.
 
-import { robustScores, quartiles, isNum } from './stats.js?v=11.0';
-import { usableSlice, GRAIN_WORDS } from './series.js?v=11.0';
-import { insufficient } from './trend.js?v=11.0';
-import { columnIndex, isCalcColumn, timeOf, bucketLabel, BLANK_LABEL } from '../charts/aggregate.js?v=11.0';
-import { categoryKey } from '../templates/filters.js?v=11.0';
+import { robustScores, quartiles, isNum } from './stats.js?v=11.1';
+import { usableSlice, GRAIN_WORDS } from './series.js?v=11.1';
+import { insufficient } from './trend.js?v=11.1';
+import { columnIndex, isCalcColumn, timeOf, bucketLabel, BLANK_LABEL } from '../charts/aggregate.js?v=11.1';
+import { categoryKey } from '../templates/filters.js?v=11.1';
 
 export const Z_THRESHOLD = 3.5; // Iglewicz & Hoaglin; approved 2026-12-06
 export const MIN_DEV_PCT = 5; // a deviation under 5 % of the expected value is not reported

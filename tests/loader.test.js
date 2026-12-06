@@ -265,3 +265,14 @@ test('parseFile: empty, header-only, broken JSON give Turkish messages; one colu
     assert.equal(raw.rows.length, rows);
   }
 });
+
+test('excelSerialFromDate: SheetJS Date cells become Excel serials again (1900 and 1904 systems)', async () => {
+  const { excelSerialFromDate } = await import('../js/io/loader.js');
+  assert.equal(excelSerialFromDate(new Date(2026, 11, 6)), 46362);
+  assert.equal(excelSerialFromDate(new Date(2025, 5, 1)), 45809);
+  assert.equal(excelSerialFromDate(new Date(2025, 5, 1, 12, 0, 0)), 45809.5);
+  assert.equal(excelSerialFromDate(new Date(1900, 0, 1)), 1);
+  assert.equal(excelSerialFromDate(new Date(1900, 2, 1)), 61);
+  assert.equal(excelSerialFromDate(new Date(2026, 11, 6), true), 46362 - 1462);
+  assert.equal(excelSerialFromDate('x'), null);
+});

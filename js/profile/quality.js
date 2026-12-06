@@ -1,8 +1,8 @@
 // Profile summary ("14 kolon: 5 ölçü, …") and the data quality score (0–100)
 // with its reasons. Pure module.
 
-import { ROLES, LOW_CONFIDENCE } from './type-detect.js?v=11.0';
-import { formatCount } from '../locale/numbers.js?v=11.0';
+import { ROLES, LOW_CONFIDENCE } from './type-detect.js?v=11.1';
+import { formatCount } from '../locale/numbers.js?v=11.1';
 
 export function summarizeRoles(columns) {
   const counts = Object.fromEntries(ROLES.map((r) => [r.id, 0]));

@@ -3,16 +3,16 @@
 // here it can be renamed, downloaded as JSON or a JSON file loaded. The list
 // opens, renames and deletes saved dashboards. Files and entries hold rules
 // only, never data.
-import { el } from './dom.js?v=11.0';
-import { openSheet } from './sheet.js?v=11.0';
-import { downloadText, pickFile } from './download.js?v=11.0';
-import { saved, saveNow, currentConfig, dashboardName, isLive, autosaveStatus, onAutosave } from './autosave.js?v=11.0';
-import { configToJSON, parseConfig, expectedColumns } from '../io/config.js?v=11.0';
-import { newId } from '../io/saved.js?v=11.0';
-import { exportFileName } from '../io/exporter.js?v=11.0';
-import { templateById } from '../templates/definitions.js?v=11.0';
-import { openDataFlow } from './data-flow.js?v=11.0';
-import { formatCount } from '../locale/numbers.js?v=11.0';
+import { el } from './dom.js?v=11.1';
+import { openSheet } from './sheet.js?v=11.1';
+import { downloadText, pickFile } from './download.js?v=11.1';
+import { saved, saveNow, currentConfig, dashboardName, isLive, autosaveStatus, onAutosave } from './autosave.js?v=11.1';
+import { configToJSON, parseConfig, expectedColumns } from '../io/config.js?v=11.1';
+import { newId } from '../io/saved.js?v=11.1';
+import { exportFileName } from '../io/exporter.js?v=11.1';
+import { templateById } from '../templates/definitions.js?v=11.1';
+import { openDataFlow } from './data-flow.js?v=11.1';
+import { formatCount } from '../locale/numbers.js?v=11.1';
 
 const timeFmt = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const when = (iso) => {

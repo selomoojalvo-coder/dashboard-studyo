@@ -8,10 +8,10 @@
 //   makeUniqueNames  empty -> "Kolon N", duplicates -> "Ad (2)"
 //   buildTable       matrix + header choice -> { columns, rows, ... }
 //   createRaw        the object written (frozen) to store.raw
-import { LIBS, moduleExport } from '../core/cdn.js?v=11.0';
-import { decodeBytes, detectDelimiter, detectLineEnding, normalizeLineEndings } from './encoding.js?v=11.0';
-import { foldTR } from '../locale/text.js?v=11.0';
-import { formatBytes, formatCount } from '../locale/numbers.js?v=11.0';
+import { LIBS, moduleExport } from '../core/cdn.js?v=11.1';
+import { decodeBytes, detectDelimiter, detectLineEnding, normalizeLineEndings } from './encoding.js?v=11.1';
+import { foldTR } from '../locale/text.js?v=11.1';
+import { formatBytes, formatCount } from '../locale/numbers.js?v=11.1';
 
 // ---------- CDN libraries ----------
 
@@ -540,6 +540,21 @@ async function parseDelimitedText(text, delimiter, Papa, progress) {
 // ctx: { progress(0..1), getPapa(), getXLSX() }
 // Returns { kind: 'sheets', ... } when an Excel file has several sheets and none
 // was chosen, otherwise { kind: 'table', matrix, merges, detection, source, notes }.
+// ---------- Excel dates ----------
+
+// Excel serial day number of a Date that SheetJS made from a date cell.
+// SheetJS 0.20 can return date cells as Date objects (local midnight) even
+// with cellDates: false; turned back into serials they take the same path as
+// every other Excel date (1900 system with its leap-year bug, or 1904).
+export function excelSerialFromDate(d, date1904 = false) {
+  if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
+  const utc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds());
+  let serial = (utc - Date.UTC(1899, 11, 30)) / 86400000;
+  if (serial < 61) serial -= 1; // before 1 March 1900: Excel's phantom 29 February 1900
+  if (date1904) serial -= 1462;
+  return Math.round(serial * 86400) / 86400;
+}
+
 // ---------- File signatures ----------
 
 const startsWith = (bytes, sig) => sig.every((b, i) => bytes[i] === b);
@@ -628,6 +643,9 @@ export async function parseFile(payload, ctx = {}) {
       e: { r: m.e.r - range.s.r, c: m.e.c - range.s.c },
     }));
     const date1904 = Boolean(wb.Workbook?.WBProps?.date1904);
+    for (const row of matrix) {
+      for (let c = 0; c < row.length; c++) if (row[c] instanceof Date) row[c] = excelSerialFromDate(row[c], date1904);
+    }
     const excelFormats = excelColumnFormats(ws, range, XLSX.SSF?.is_date);
     notes.push('Excel tarihleri bu adımda seri sayı olarak görünebilir (ör. 45809); Analiz adımında tarihe çevrilir.');
     progress(0.9);

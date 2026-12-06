@@ -1,7 +1,7 @@
 // Statistics for the analyses: mean, median, MAD, quartiles, least-squares
 // line, moving average and the robust z-score. Pure module: no DOM, no store.
 
-import { quantileSorted } from '../profile/stats.js?v=11.0';
+import { quantileSorted } from '../profile/stats.js?v=11.1';
 
 export const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
 

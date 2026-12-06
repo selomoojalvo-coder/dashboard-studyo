@@ -1,8 +1,8 @@
 // Bar chart: vertical or horizontal; grouped, stacked or 100% stacked.
 //   widget.options.horizontal: true -> categories on the vertical axis
 //   widget.options.stack: 'group' (default) | 'stack' | 'percent'
-import { percentStack } from './aggregate.js?v=11.0';
-import { baseOption, axisStyle, categoryLabels, gridFor, axisTooltip, colorOf, fmtFull, fmtShort, pivotModel, pivotData, pivotSummary } from './common.js?v=11.0';
+import { percentStack } from './aggregate.js?v=11.1';
+import { baseOption, axisStyle, categoryLabels, gridFor, axisTooltip, colorOf, fmtFull, fmtShort, pivotModel, pivotData, pivotSummary } from './common.js?v=11.1';
 
 export const kind = 'echarts';
 

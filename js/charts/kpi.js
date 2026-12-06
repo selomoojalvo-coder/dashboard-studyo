@@ -2,11 +2,11 @@
 // red), sparkline of every period and, with a target, a progress bar.
 //   widget.fields: { y, x (time column, optional), target (column, optional) }
 //   widget.target: a fixed target; widget.options.invert: lower is better
-import { kpi } from './aggregate.js?v=11.0';
-import { describeKpi } from './describe.js?v=11.0';
-import { fmtFull, fmtShort, formatFor } from './common.js?v=11.0';
-import { formatSignedPercent, formatValue } from '../locale/numbers.js?v=11.0';
-import { el } from '../ui/dom.js?v=11.0';
+import { kpi } from './aggregate.js?v=11.1';
+import { describeKpi } from './describe.js?v=11.1';
+import { fmtFull, fmtShort, formatFor } from './common.js?v=11.1';
+import { formatSignedPercent, formatValue } from '../locale/numbers.js?v=11.1';
+import { el } from '../ui/dom.js?v=11.1';
 
 export const kind = 'html';
 

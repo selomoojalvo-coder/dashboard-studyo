@@ -14,30 +14,30 @@
 // replace, with column matching), CSV export, save / saved dashboards (rules
 // only, auto-saved in the browser) and the offline snapshot. Widgets that
 // read a column the data no longer has are marked.
-import { el } from './dom.js?v=11.0';
-import { createWidget } from '../charts/widget.js?v=11.0';
-import { createFilterBar } from './filter-bar.js?v=11.0';
-import { mountPalettePicker } from './palette-picker.js?v=11.0';
-import { loadSortable } from './dnd.js?v=11.0';
-import { openWidgetWizard, openWidgetSettings } from './widget-editor.js?v=11.0';
-import { openDerivedPanel } from './derived-panel.js?v=11.0';
-import { templateById } from '../templates/definitions.js?v=11.0';
-import { evaluateTemplate, dataKeyOf, describeFields } from '../templates/mapper.js?v=11.0';
-import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=11.0';
-import { addWidget, duplicateWidget, removeWidget, moveWidget, reorderWidgets, updateWidget, setDerived, dropColumn, historyState, restoreState } from '../templates/edits.js?v=11.0';
-import { applyDerived } from '../derive/apply.js?v=11.0';
-import { createHistory } from '../core/history.js?v=11.0';
-import { formatCount } from '../locale/numbers.js?v=11.0';
-import { workerHost } from '../core/worker-host.js?v=11.0';
-import { configFromWidget, TABLE_MISSING } from '../analysis/engine.js?v=11.0';
-import { widgetColumns } from '../io/remap.js?v=11.0';
-import { openDataFlow } from './data-flow.js?v=11.0';
-import { openExportSheet } from './export-sheet.js?v=11.0';
-import { openSaveSheet, openSavedList } from './saved-sheets.js?v=11.0';
-import { openSnapshotSheet } from './snapshot.js?v=11.0';
-import { currentConfig, dashboardName, saved, onAutosave } from './autosave.js?v=11.0';
-import { THEMES, currentTheme, setTheme } from './theme.js?v=11.0';
-import { debugLog } from '../core/debug.js?v=11.0';
+import { el } from './dom.js?v=11.1';
+import { createWidget } from '../charts/widget.js?v=11.1';
+import { createFilterBar } from './filter-bar.js?v=11.1';
+import { mountPalettePicker } from './palette-picker.js?v=11.1';
+import { loadSortable } from './dnd.js?v=11.1';
+import { openWidgetWizard, openWidgetSettings } from './widget-editor.js?v=11.1';
+import { openDerivedPanel } from './derived-panel.js?v=11.1';
+import { templateById } from '../templates/definitions.js?v=11.1';
+import { evaluateTemplate, dataKeyOf, describeFields } from '../templates/mapper.js?v=11.1';
+import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=11.1';
+import { addWidget, duplicateWidget, removeWidget, moveWidget, reorderWidgets, updateWidget, setDerived, dropColumn, historyState, restoreState } from '../templates/edits.js?v=11.1';
+import { applyDerived } from '../derive/apply.js?v=11.1';
+import { createHistory } from '../core/history.js?v=11.1';
+import { formatCount } from '../locale/numbers.js?v=11.1';
+import { workerHost } from '../core/worker-host.js?v=11.1';
+import { configFromWidget, TABLE_MISSING } from '../analysis/engine.js?v=11.1';
+import { widgetColumns } from '../io/remap.js?v=11.1';
+import { openDataFlow } from './data-flow.js?v=11.1';
+import { openExportSheet } from './export-sheet.js?v=11.1';
+import { openSaveSheet, openSavedList } from './saved-sheets.js?v=11.1';
+import { openSnapshotSheet } from './snapshot.js?v=11.1';
+import { currentConfig, dashboardName, saved, onAutosave } from './autosave.js?v=11.1';
+import { THEMES, currentTheme, setTheme } from './theme.js?v=11.1';
+import { debugLog } from '../core/debug.js?v=11.1';
 
 const TAG = '[Dashboard Stüdyosu]';
 

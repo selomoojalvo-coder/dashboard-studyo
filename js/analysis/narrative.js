@@ -4,8 +4,8 @@
 // lists the numbers its sentence shows (value + text) so they can be checked.
 // Pure module: no DOM, no store.
 
-import { formatValue, formatSignedPercent, formatSignedValue, formatPercent, formatCount, formatNumber } from '../locale/numbers.js?v=11.0';
-import { bucketLabel } from '../charts/aggregate.js?v=11.0';
+import { formatValue, formatSignedPercent, formatSignedValue, formatPercent, formatCount, formatNumber } from '../locale/numbers.js?v=11.1';
+import { bucketLabel } from '../charts/aggregate.js?v=11.1';
 
 // Grain words with their case endings (no suffix is ever put after a number or a label).
 const CASES = {

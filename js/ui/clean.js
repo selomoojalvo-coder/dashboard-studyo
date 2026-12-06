@@ -3,14 +3,14 @@
 // preview, then produces clean data in the worker from raw + the approved plan.
 // Raw data never changes. After the first run, every change to the choices
 // produces the clean data again. The log can be downloaded as CSV.
-import { el } from './dom.js?v=11.0';
-import { workerHost } from '../core/worker-host.js?v=11.0';
-import { SEVERITIES, RULES, RULE_ORDER, createPlan, updateChoice, setAllEnabled, hasProblems, problemCounts } from '../clean/issues.js?v=11.0';
-import { cleanReportRows } from '../clean/cleaner.js?v=11.0';
-import { displayValue } from '../clean/normalize.js?v=11.0';
-import { valuesToCSV } from '../io/exporter.js?v=11.0';
-import { formatCount } from '../locale/numbers.js?v=11.0';
-import { typeFamily } from '../profile/type-detect.js?v=11.0';
+import { el } from './dom.js?v=11.1';
+import { workerHost } from '../core/worker-host.js?v=11.1';
+import { SEVERITIES, RULES, RULE_ORDER, createPlan, updateChoice, setAllEnabled, hasProblems, problemCounts } from '../clean/issues.js?v=11.1';
+import { cleanReportRows } from '../clean/cleaner.js?v=11.1';
+import { displayValue } from '../clean/normalize.js?v=11.1';
+import { valuesToCSV } from '../io/exporter.js?v=11.1';
+import { formatCount } from '../locale/numbers.js?v=11.1';
+import { typeFamily } from '../profile/type-detect.js?v=11.1';
 
 const STEP = 2; // wizard index of this step
 const APPLY_DELAY = 350;
