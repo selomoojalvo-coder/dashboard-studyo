@@ -6,7 +6,7 @@
 // decides (detectDateOrder). If no value in the column settles it, the order
 // is 'unknown' and the user is asked; nothing is guessed silently.
 
-import { foldTR, LOCALE } from './text.js?v=4.0';
+import { foldTR, LOCALE } from './text.js?v=5.0';
 
 export const DAY_MS = 86_400_000;
 

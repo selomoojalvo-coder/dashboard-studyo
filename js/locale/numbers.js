@@ -8,7 +8,7 @@
 // counts values that are valid only as TR, only as EN, or both, so a lone
 // ambiguous "1.234" is read the way the rest of its column is written.
 
-import { LOCALE } from './text.js?v=4.0';
+import { LOCALE } from './text.js?v=5.0';
 
 // ---------- Display ----------
 

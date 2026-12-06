@@ -7,9 +7,9 @@
 // coerceValue() reads one value with a chosen type and format; profiler.js
 // uses it to check the chosen type on every row.
 
-import { readNumber, detectNumberStyle, valueInStyle, readingStyle, formatCount } from '../locale/numbers.js?v=4.0';
-import { readDateParts, detectDateOrder, partsToTime, excelSerialToTime, isPlausibleSerial } from '../locale/dates.js?v=4.0';
-import { foldTR, parseBoolean, isBooleanWord, isBlankValue, isNullToken } from '../locale/text.js?v=4.0';
+import { readNumber, detectNumberStyle, valueInStyle, readingStyle, formatCount } from '../locale/numbers.js?v=5.0';
+import { readDateParts, detectDateOrder, partsToTime, excelSerialToTime, isPlausibleSerial } from '../locale/dates.js?v=5.0';
+import { foldTR, parseBoolean, isBooleanWord, isBlankValue, isNullToken } from '../locale/text.js?v=5.0';
 
 // ---------- Vocabulary ----------
 
@@ -446,7 +446,7 @@ export function detectColumnType(name, values, ctx = {}) {
   return result(category ? 'category' : 'text', small(confidence - textPenalty));
 }
 
-const DATE_FORM_LABELS = {
+export const DATE_FORM_LABELS = {
   iso: 'yyyy-aa-gg',
   'numeric.': 'gg.aa.yyyy',
   'numeric/': 'gg/aa/yyyy',

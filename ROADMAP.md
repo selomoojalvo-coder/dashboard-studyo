@@ -102,18 +102,36 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 5 — Temizlik önerileri ve kullanıcı onayı
-- [ ] `clean/issues.js`: boş değer, yinelenen satır, boşluk/kırpma, tutarsız yazım (tr-TR karşılaştırma), tipe uymayan değer, aykırı değer, karışık biçim
-- [ ] Her sorun için öneri: ne yapılacak, kaç satırı etkiliyor, örnek önce/sonra
-- [ ] Öneri listesi: tek tek veya toplu onay/ret
-- [ ] `clean/cleaner.js`: `raw` + onaylı `cleanPlan` → `clean` (worker'da)
-- [ ] Temizlik raporu: uygulanan işlemler ve etkilenen satır sayıları
+## [x] Adım 5 — Temizlik önerileri ve kullanıcı onayı
+- [x] `clean/issues.js`: boş değer, yinelenen satır, boşluk/kırpma, görünmez karakter, boş satır/kolon, tutarsız yazım (tr-TR karşılaştırma), metin olarak saklanmış değer, tutarsız tarih biçimi, tipine uymayan değer, aykırı değer (IQR), karışık biçim, birden fazla para birimi (bilgi)
+- [x] Her sorun için öneri: ne yapılacak, kaç satırı etkiliyor, 3 örnek önce/sonra
+- [x] Öneri listesi: önem sırasına göre gruplu; tek tek onay, "Tümünü onayla", "Hiçbirini uygulama"
+- [x] `clean/cleaner.js`: `raw` + onaylı `cleanPlan` → `clean` (worker'da)
+- [x] Temizlik günlüğü ve "Temizlik raporunu indir (CSV)"; seçimler değişince temiz veri yeniden üretilir; sorun yoksa "Veri temiz görünüyor" ve adımı atlama
 
 **Bitti sayılma kriterleri:**
 - Ham veri hiçbir koşulda değişmez (testle doğrulanır).
 - Aynı ham veri ve aynı plan her zaman aynı temiz veriyi üretir.
 - Onaylanmayan öneri uygulanmaz.
 - Her sorun türü için tespit ve uygulama testleri geçer.
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Dosyalar: `js/clean/normalize.js` (hücre düzeyi: görünmez karakter, boşluk, yazım anahtarı, tipli okuma), `issues.js` (tespit + plan), `cleaner.js` (uygulama, rapor satırları, worker işleyicileri), `js/ui/clean.js` (ekran), `js/io/exporter.js` (BOM'lu CSV yazıcı; Adım 10'da genişletilecek). Testler `tests/clean.test.js` (28 test).
+- Kurallar sabit sırayla uygulanır: görünmez karakter ve boşluk → boş satır/kolon → yazım → tip dönüşümü, tipine uymayan, karışık biçim → mükerrer → aykırı → eksik değer. Rastgelelik yok.
+- Varsayılanlar: güvenli düzeltmeler onaylı; eksik değer "Bırak", aykırı değer "Yalnızca işaretle", tipine uymayan "Boş yap", karışık biçim "Kendi biçimine göre oku". "Tümünü onayla" seçenekleri değiştirmez (eksik değer yine "Bırak" kalır). Bilgi notları (birden fazla para birimi) onaylanamaz, çevrim yapılmaz.
+- Yazım grupları: kırpılmış değer tr-TR küçük harfe çevrilir ve `ı` → `i` yapılır (yalnızca tr-TR küçük harf ISTANBUL'u "ıstanbul" yapar, İstanbul'la gruplamaz). Esas yazım en sık görülen; kullanıcı gruptaki başka bir yazımı seçebilir veya kendisi yazabilir. Yalnızca "Kategori" tipli kolonlarda bakılır.
+- Mükerrer satırlar okunmuş değerlerle karşılaştırılır (boşluk farkı ve tarih/sayı yazım biçimi yok sayılır); istenirse yalnızca seçili kolonlara göre (worker'da yeniden sayılır). İlk kayıt kalır.
+- Yer tutucular (`-`, `n/a`, `null`…) Adım 4'te boş sayılıyordu; temizlikte "tipine uymayan" kuralına girer, varsayılan olarak boşaltılır. "yok" sayı kolonunda tipe uymayan değerdir.
+- Aykırı değer: IQR, Q1 − 1,5×IQR / Q3 + 1,5×IQR; en az 8 dolu değer ve IQR > 0 gerekir; kimlik ve yok sayılan kolonlarda bakılmaz. Sınırlar tespit anındaki tüm satırlardan hesaplanır ve kartta "Nasıl hesaplandı?" altında görünür. İşaretler `clean.flags.outliers` içinde, değerler değişmez.
+- Eksik değer: önce "satırı çıkar" stratejileri, sonra doldurmalar; ortalama/medyan kalan satırlardan hesaplanır, tam sayı kolonunda yuvarlanır, kullanılan değer günlükte yazar. Tamamen boş satırlar eksik değer sayımına girmez.
+- Temiz veri: `{ columns, rows, rowMap, flags, log, summary }`. Sayı/yüzde/para gerçek sayı, tarih ISO metni (`2026-12-06`, tarih-saat `2026-12-06T09:30:00`), mantıksal `true/false`, eksik `null`; kimlik kolonları metin kalır. `rowMap` temiz satırın ham satır numarasını tutar.
+- Akış: ilk seferde "Temizliği uygula" gerekir; sonra her seçim değişikliği temiz veriyi ~0,35 sn sonra yeniden üretir. Analiz adımında tip/rol değişirse temiz veri silinir, adım tamamlanmamış olur; Temizlik'e dönünce öneriler yeniden hesaplanır (aynı kimlikli önerilerde seçimler korunur) ve temizlik kendiliğinden yeniden uygulanır.
+- Worker profilde gönderilen tabloyu saklar (`shared.cache`); temizlik istekleri tabloyu yeniden göndermez. Worker yeniden başlatıldıysa (`NO_TABLE`) tablo istekle birlikte gönderilir.
+- Örnek veri: `satis_ornek.csv` varsayılan planla temizlenince `satis_ornek_temiz.csv` ile 14 kolonun tamamında hücre hücre aynı (5.041 → 5.000 satır; 40 mükerrer + 1 boş satır, Açıklama kolonu kaldırıldı; aykırı değerler ve 2.079 boş hücre yerinde). Tespit ~0,35 sn, temizlik ~0,1 sn (Node, 5.041 satır).
+- Rapor CSV'si: UTF-8 BOM, `;` ayraçlı; satır başına kural, kolon, durum (Uygulandı / Bırakıldı / İşaretlendi / Uygulanmadı), seçilen işlem, bulunan, değişen satır ve hücre, not.
+- Sürüm eki `?v=5.0`.
 
 ---
 

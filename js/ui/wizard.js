@@ -1,9 +1,10 @@
 // Wizard shell: stepper, step panel and back/next navigation.
-// Step 1 (upload) is the real upload screen; later steps are placeholders
+// Upload, analysis and cleaning are built; later steps are placeholders
 // ("Yakında") until their roadmap step is built.
-import { el } from './dom.js?v=4.0';
-import { createUploadView } from './upload.js?v=4.0';
-import { createAnalyzeView } from './analyze.js?v=4.0';
+import { el } from './dom.js?v=5.0';
+import { createUploadView } from './upload.js?v=5.0';
+import { createAnalyzeView } from './analyze.js?v=5.0';
+import { createCleanView } from './clean.js?v=5.0';
 
 const STEP_INFO = {
   upload: {
@@ -16,7 +17,7 @@ const STEP_INFO = {
   },
   clean: {
     title: 'Veriyi temizle',
-    text: 'Bulunan sorunlar ve öneriler listelenecek. Onayladıkların temiz veriye uygulanacak; ham veri hiç değişmeyecek.',
+    text: 'Bulunan sorunlar önem sırasına göre listelenir. Onayladığın öneriler temiz veriye uygulanır; ham veri hiç değişmez. Seçimlerini istediğin zaman değiştirebilirsin, temiz veri yeniden üretilir.',
   },
   template: {
     title: 'Şablon seç',
@@ -29,12 +30,13 @@ const STEP_INFO = {
 };
 
 // Steps whose screen is built; the others show the skeleton checkbox.
-const BUILT = new Set(['upload', 'analyze']);
+const BUILT = new Set(['upload', 'analyze', 'clean']);
 
 export function mountWizard({ store, router, worker, stepperEl, panelEl }) {
   const views = {
     upload: createUploadView({ store, router, worker }),
     analyze: createAnalyzeView({ store, router }),
+    clean: createCleanView({ store, router }),
   };
 
   let lastStep = null;
@@ -120,7 +122,7 @@ export function mountWizard({ store, router, worker, stepperEl, panelEl }) {
       onclick: () => router.prev(),
       text: '← Geri',
     });
-    const waitText = step.id === 'upload' ? 'Devam etmek için bir dosya yükle.' : step.id === 'analyze' ? 'Analiz bitince ilerleyebilirsin.' : 'İlerlemek için bu adımı tamamla.';
+    const waitText = step.id === 'upload' ? 'Devam etmek için bir dosya yükle.' : step.id === 'analyze' ? 'Analiz bitince ilerleyebilirsin.' : step.id === 'clean' ? 'İlerlemek için temizliği uygula (veri temizse adımı atla).' : 'İlerlemek için bu adımı tamamla.';
     const why = el('span', { class: 'why', id: 'next-why', text: isLast ? 'Son adımdasın.' : done ? '' : waitText });
     if (!done && !isLast) nextBtn.setAttribute('aria-describedby', 'next-why');
     navEl.replaceChildren(prevBtn, why, nextBtn);

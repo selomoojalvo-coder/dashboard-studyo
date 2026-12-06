@@ -1,13 +1,13 @@
 // Entry point: starts the store, router, worker and UI.
-import { createStore } from './core/store.js?v=4.0';
-import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=4.0';
-import { workerHost } from './core/worker-host.js?v=4.0';
-import { LIBS } from './core/cdn.js?v=4.0';
-import { loadPapaParse, loadSheetJS } from './io/loader.js?v=4.0';
-import { loadECharts } from './charts/registry.js?v=4.0';
-import { loadSortable } from './ui/dnd.js?v=4.0';
-import { initTheme } from './ui/theme.js?v=4.0';
-import { mountWizard } from './ui/wizard.js?v=4.0';
+import { createStore } from './core/store.js?v=5.0';
+import { createRouter, STEPS, indexFromSlug } from './core/router.js?v=5.0';
+import { workerHost } from './core/worker-host.js?v=5.0';
+import { LIBS } from './core/cdn.js?v=5.0';
+import { loadPapaParse, loadSheetJS } from './io/loader.js?v=5.0';
+import { loadECharts } from './charts/registry.js?v=5.0';
+import { loadSortable } from './ui/dnd.js?v=5.0';
+import { initTheme } from './ui/theme.js?v=5.0';
+import { mountWizard } from './ui/wizard.js?v=5.0';
 
 const TAG = '[Dashboard Stüdyosu]';
 

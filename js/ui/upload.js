@@ -2,10 +2,10 @@
 // sheet choice, progress with cancel, load summary, header-row choice and a
 // preview of the first 20 rows. Parsing runs in the worker; this module only
 // reads the file, talks to the worker and renders.
-import { el } from './dom.js?v=4.0';
-import { ACCEPT, LARGE_FILE_BYTES, LoadError, PREVIEW_ROWS, HEADER_SCAN_ROWS, SUPPORTED_TEXT, createRaw, detectFormat, extensionOf, isBlank } from '../io/loader.js?v=4.0';
-import { formatBytes, formatCount } from '../locale/numbers.js?v=4.0';
-import { workerHost } from '../core/worker-host.js?v=4.0';
+import { el } from './dom.js?v=5.0';
+import { ACCEPT, LARGE_FILE_BYTES, LoadError, PREVIEW_ROWS, HEADER_SCAN_ROWS, SUPPORTED_TEXT, createRaw, detectFormat, extensionOf, isBlank } from '../io/loader.js?v=5.0';
+import { formatBytes, formatCount } from '../locale/numbers.js?v=5.0';
+import { workerHost } from '../core/worker-host.js?v=5.0';
 
 const SAMPLES = {
   csv: { url: './sample-data/satis_ornek.csv', name: 'satis_ornek.csv', type: 'text/csv' },

@@ -2,10 +2,10 @@
 // chosen type on every row, statistics and duplicate rows. Pure module; runs
 // in the worker (see createProfileHandlers) and in Node tests.
 
-import { detectColumnType, suggestRole, coerceValue, typeFamily, isType, isRole, LOW_CONFIDENCE } from './type-detect.js?v=4.0';
-import { numericSummary, histogram, topValues, lengthSummary, dateSummary } from './stats.js?v=4.0';
-import { formatCount } from '../locale/numbers.js?v=4.0';
-import { isBlankValue } from '../locale/text.js?v=4.0';
+import { detectColumnType, suggestRole, coerceValue, typeFamily, isType, isRole, LOW_CONFIDENCE } from './type-detect.js?v=5.0';
+import { numericSummary, histogram, topValues, lengthSummary, dateSummary } from './stats.js?v=5.0';
+import { formatCount } from '../locale/numbers.js?v=5.0';
+import { isBlankValue } from '../locale/text.js?v=5.0';
 
 export const PROFILE_SCHEMA = 1;
 export const SAMPLE_HEAD = 1000;
@@ -261,21 +261,19 @@ export function profileTable(table, { overrides = {}, progress = () => {} } = {}
 
 // The worker keeps the last table so a single column can be recomputed
 // without sending all rows again. key identifies the table (raw data).
-export function createProfileHandlers() {
-  let cache = null; // { key, table, sample }
+// shared.cache is also read by the cleaning handlers (clean/cleaner.js).
+export function createProfileHandlers(shared = {}) {
   return {
     profile(payload, { progress } = {}) {
       const { key, columns, rows, source, overrides } = payload ?? {};
       if (!Array.isArray(columns) || !Array.isArray(rows)) throw new Error('profile: columns and rows are required');
-      cache = { key, table: { columns, rows, source }, sample: sampleIndices(rows.length) };
-      return profileTable(cache.table, { overrides, progress });
+      shared.cache = { key, table: { columns, rows, source }, sample: sampleIndices(rows.length) };
+      return profileTable(shared.cache.table, { overrides, progress });
     },
     profileColumn(payload) {
       const { key, index, override } = payload ?? {};
-      if (!cache || cache.key !== key) {
-        const err = new Error('NO_TABLE');
-        throw err;
-      }
+      const cache = shared.cache;
+      if (!cache || cache.key !== key) throw new Error('NO_TABLE');
       const { table, sample } = cache;
       if (!(index >= 0 && index < table.columns.length)) throw new Error(`profileColumn: no column ${index}`);
       return profileColumn({
