@@ -303,13 +303,14 @@ _(Tamamlandı: 2026-12-06)_
 - [x] Erişilebilirlik: yalnızca klavyeyle tam akış; odak görünürlüğü; kontrast denetimi (6 tema); grafik metin özetleri; ekran okuyucu etiketleri
 - [x] Gizlilik denetimi: ağ sekmesinde veri içeren istek yok; yalnızca CDN kütüphane istekleri
 - [x] README (Türkçe): ne işe yarar, canlı link, gizlilik notu, desteklenen biçimler, kullanım, yerel çalıştırma, performans, bilinen sınırlar
-- [x] Sürüm etiketi (`v1.0.0`) ve canlı linkin son kontrolü
+- [x] Canlı linkin son kontrolü (2026-12-06, `?v=11.1`: index.html, tüm modüller ve 4 kütüphane 200; Excel ve CSV örneğiyle 5 şablon; konsol boş; istekler yalnızca github.io, jsdelivr ve sheetjs)
+- [ ] Sürüm etiketi `v1.0.0`: bu oturum etiket gönderemiyor (GitHub erişimi yalnızca dal push'una izin veriyor). Selomo GitHub'da Releases → "Draft a new release" ile `v1.0.0` etiketini `main` üzerinde oluşturur.
 - [x] Uçtan uca: satış CSV ve XLSX, tarihsiz anket ve saatlik sensör verisiyle 5 adım; hiçbir şablonda kırık widget yok
 - [x] Hata durumları: bozuk, boş, tek kolonlu, yalnız metin, 1 satırlık dosya; hepsinde anlaşılır Türkçe mesaj
 - [x] Kod temizliği: konsol hatası/uyarısı yok, kullanılmayan kod ve galeri kalıntıları kaldırıldı, CDN sürümleri sabit
 
 **Bitti sayılma kriterleri:**
-- Kontrol listesindeki tüm maddeler işaretlidir ve tüm testler geçer. ✓ (278 test)
+- Kontrol listesindeki tüm maddeler işaretlidir ve tüm testler geçer. ✓ (278 test; yalnızca `v1.0.0` etiketi Selomo'da)
 - Canlı link iPhone Safari'de ve masaüstü Chrome/Edge/Firefox'ta çalışır. ✓ Chromium (masaüstü, iPhone 375/430 px öykünmesi) ve canlı link; gerçek iPhone/iPad'de Selomo'nun son denemesi bekleniyor, Firefox ve Safari motoru (WebKit) bu ortamda denenemedi.
 - Konsolda hata yoktur. Ağ trafiğinde kullanıcı verisi yoktur. ✓
 
