@@ -6,20 +6,26 @@
 // up / down, settings, duplicate, delete); "Widget ekle" opens the wizard;
 // "Hesaplanan kolonlar" the derived column panel; undo / redo keep the last
 // 20 edits (filters are not part of the history).
-import { el } from './dom.js?v=8.0';
-import { createWidget } from '../charts/widget.js?v=8.0';
-import { createFilterBar } from './filter-bar.js?v=8.0';
-import { mountPalettePicker } from './palette-picker.js?v=8.0';
-import { loadSortable } from './dnd.js?v=8.0';
-import { openWidgetWizard, openWidgetSettings } from './widget-editor.js?v=8.0';
-import { openDerivedPanel } from './derived-panel.js?v=8.0';
-import { templateById } from '../templates/definitions.js?v=8.0';
-import { evaluateTemplate, dataKeyOf, describeFields } from '../templates/mapper.js?v=8.0';
-import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=8.0';
-import { addWidget, duplicateWidget, removeWidget, moveWidget, reorderWidgets, updateWidget, setDerived, dropColumn, historyState, restoreState } from '../templates/edits.js?v=8.0';
-import { applyDerived } from '../derive/apply.js?v=8.0';
-import { createHistory } from '../core/history.js?v=8.0';
-import { formatCount } from '../locale/numbers.js?v=8.0';
+// Step 9: the insight panel's analyses run in the worker on the filtered
+// data (the dashboard table is sent once per data change, then only the
+// filters). Anomalies are pinned on matching time charts; "Tabloda göster"
+// filters only the table widgets (a temporary chip, not saved).
+import { el } from './dom.js?v=9.0';
+import { createWidget } from '../charts/widget.js?v=9.0';
+import { createFilterBar } from './filter-bar.js?v=9.0';
+import { mountPalettePicker } from './palette-picker.js?v=9.0';
+import { loadSortable } from './dnd.js?v=9.0';
+import { openWidgetWizard, openWidgetSettings } from './widget-editor.js?v=9.0';
+import { openDerivedPanel } from './derived-panel.js?v=9.0';
+import { templateById } from '../templates/definitions.js?v=9.0';
+import { evaluateTemplate, dataKeyOf, describeFields } from '../templates/mapper.js?v=9.0';
+import { filterForDashboard, toggleCross, dateExtent, filterableColumns } from '../templates/filters.js?v=9.0';
+import { addWidget, duplicateWidget, removeWidget, moveWidget, reorderWidgets, updateWidget, setDerived, dropColumn, historyState, restoreState } from '../templates/edits.js?v=9.0';
+import { applyDerived } from '../derive/apply.js?v=9.0';
+import { createHistory } from '../core/history.js?v=9.0';
+import { formatCount } from '../locale/numbers.js?v=9.0';
+import { workerHost } from '../core/worker-host.js?v=9.0';
+import { configFromWidget, TABLE_MISSING } from '../analysis/engine.js?v=9.0';
 
 const TAG = '[Dashboard Stüdyosu]';
 
@@ -52,10 +58,157 @@ export function createDashboardView({ store, router }) {
     if (workCache.clean !== clean || workCache.derived !== derived) {
       const { table, results } = applyDerived(clean, derived);
       workCache = { clean, derived, table, results };
+      // Row indices of a table focus belong to the old table.
+      focus = null;
+      marks = null;
       for (const r of results) if (!r.ok) console.warn(`${TAG} Hesaplanan kolon atlandı: ${r.name}: ${r.error}`);
     }
     return workCache.table;
   }
+  // ---------- Analyses (step 9) ----------
+
+  let focus = null; // { id, label, set: Set(rows), count }
+  let focusTables = new WeakMap(); // filtered table -> focused table
+  let marks = null; // anomaly marks of the first insight panel
+  let lastResult = null;
+  let focusEl = null;
+  let focusRowsCtrl = null;
+  let tableSent = null; // { clean, derived, key, promise }
+  let tableSeq = 0;
+  const pendingAnalyses = new Map(); // widget id -> { timer, resolve }
+
+  // Sends the dashboard table (clean data + calculated column definitions)
+  // to the worker when it changed; the worker builds the same working table.
+  function ensureTable() {
+    const clean = store.get('clean');
+    const derived = getDashboard()?.derived ?? [];
+    if (!tableSent || tableSent.clean !== clean || tableSent.derived !== derived) {
+      const key = `a${++tableSeq}`;
+      const s = clean.summary ?? null;
+      const quality = s ? { rawRows: s.rawRows, cleanRows: s.cleanRows, removedRows: s.removedRows, changedRows: s.changedRows ?? 0, changedCells: s.changedCells ?? 0, convertedCells: s.convertedCells ?? 0, flaggedCells: s.flaggedCells ?? 0 } : null;
+      const sent = { clean, derived, key };
+      sent.promise = workerHost.request('analysisTable', { key, clean: { columns: clean.columns, rows: clean.rows }, derived, quality })
+        .catch((err) => {
+          if (tableSent === sent) tableSent = null;
+          throw err;
+        });
+      tableSent = sent;
+    }
+    return tableSent;
+  }
+
+  async function runRemote(w) {
+    const d = getDashboard();
+    const config = configFromWidget(working(), w);
+    const payload = { filters: d.filters, timeColumn: d.slots?.time ?? null, config };
+    for (let attempt = 0; ; attempt++) {
+      const t = ensureTable();
+      try {
+        await t.promise;
+        const t0 = performance.now();
+        const res = await workerHost.request('analyze', { key: t.key, ...payload });
+        console.info(`${TAG} Analiz (worker): ${res.rows} satır · ${(performance.now() - t0).toFixed(0)} ms`);
+        return res;
+      } catch (err) {
+        // The worker restarted (or got another table): send the table again once.
+        if (attempt === 0 && (err.message === TABLE_MISSING || err.message === 'Worker terminated')) {
+          tableSent = null;
+          continue;
+        }
+        throw err;
+      }
+    }
+  }
+
+  // ctx.analyze for insight panels: debounced (150 ms) per widget; a newer
+  // call settles the older one with null (the panel ignores it).
+  function analyze(w) {
+    return new Promise((resolve, reject) => {
+      const prev = pendingAnalyses.get(w.id);
+      if (prev) {
+        clearTimeout(prev.timer);
+        prev.resolve(null);
+      }
+      const timer = setTimeout(() => {
+        pendingAnalyses.delete(w.id);
+        runRemote(w).then((res) => {
+          onAnalysis(w, res);
+          resolve(res);
+        }, reject);
+      }, 150);
+      pendingAnalyses.set(w.id, { timer, resolve });
+    });
+  }
+
+  function onAnalysis(w, res) {
+    const first = getDashboard()?.widgets.find((x) => x.type === 'insights');
+    if (!first || first.id !== w.id) return;
+    lastResult = res;
+    const next = res.marks?.points?.length ? res.marks : null;
+    if (JSON.stringify(next) === JSON.stringify(marks)) return;
+    marks = next;
+    if (builtFor) applyFilters({ redraw: false });
+  }
+
+  const findInsight = (id) => lastResult?.anomaly.find((x) => x.id === id) ?? null;
+
+  // "Tabloda göster": only the table widgets show these rows.
+  function setFocus(f) {
+    if (!f || !f.rows?.length) focus = null;
+    else {
+      const rows = working().rows;
+      focus = { id: f.id, label: f.label, set: new Set(f.rows.map((i) => rows[i]).filter(Boolean)), count: f.rows.length };
+    }
+    focusTables = new WeakMap();
+    applyFilters({ redraw: false });
+    if (focus) {
+      announce(`Yalnızca tablolar süzüldü: ${focus.label}, ${formatCount(focus.count)} satır.`);
+      const firstTable = [...cards.values()].find((x) => x.w.type === 'table');
+      (firstTable?.ctrl.el ?? focusEl)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    } else announce('Tablo süzmesi kaldırıldı.');
+  }
+
+  const onAnomaly = (id) => {
+    const x = findInsight(id);
+    if (x?.rows?.length) setFocus({ id: x.id, label: x.data?.category ? `${x.data.label} · ${x.data.category}` : x.data?.label ?? 'Anomali', rows: x.rows });
+  };
+
+  function focusedTable(base) {
+    if (!focusTables.has(base)) focusTables.set(base, { ...base, rows: base.rows.filter((r) => focus.set.has(r)) });
+    return focusTables.get(base);
+  }
+
+  function renderFocus(tables) {
+    if (!focusEl) return;
+    focusRowsCtrl?.destroy();
+    focusRowsCtrl = null;
+    if (!focus) {
+      focusEl.hidden = true;
+      focusEl.replaceChildren();
+      return;
+    }
+    const shown = focusedTable(tables.all).rows.length;
+    const hasTable = getDashboard().widgets.some((w) => w.type === 'table');
+    focusEl.hidden = false;
+    focusEl.replaceChildren(
+      el('div', { class: 'chips', role: 'list', 'aria-label': 'Tablo süzmesi' }, [
+        el('span', { role: 'listitem', class: 'chip chip-focus' }, [
+          el('button', { type: 'button', class: 'chip-btn', id: 'dash-focus-chip', 'aria-label': `Anomali süzmesini kaldır: ${focus.label}`, onclick: () => setFocus(null) }, [
+            el('span', { class: 'chip-kind', text: 'Anomali' }),
+            el('span', { class: 'chip-text', text: `${focus.label} · ${formatCount(shown)} satır` }),
+            el('span', { class: 'chip-x', 'aria-hidden': 'true', text: '✕' }),
+          ]),
+        ]),
+        el('span', { class: 'muted', text: hasTable ? 'Yalnızca tablolar süzülüyor; diğer grafikler değişmez.' : 'Dashboard’da tablo yok; satırlar aşağıda.' }),
+      ]),
+    );
+    if (!hasTable) {
+      const host = el('div', { class: 'wgrid' });
+      focusEl.append(host);
+      focusRowsCtrl = createWidget(host, { id: 'focus-rows', type: 'table', title: `İlgili satırlar: ${focus.label}`, fields: {}, size: 'full', options: { pageSize: 10 } }, focusedTable(tables.all), {});
+    }
+  }
+
   const filterColsCache = new WeakMap();
   function filterColumnsOf(table) {
     if (!filterColsCache.has(table)) filterColsCache.set(table, filterableColumns(describeFields(table)));
@@ -65,6 +218,11 @@ export function createDashboardView({ store, router }) {
   function teardown() {
     for (const x of cards.values()) x.ctrl.destroy();
     cards.clear();
+    for (const p of pendingAnalyses.values()) { clearTimeout(p.timer); p.resolve(null); }
+    pendingAnalyses.clear();
+    focusRowsCtrl?.destroy();
+    focusRowsCtrl = null;
+    focus = null;
     filterMemo = null;
     sortable?.destroy();
     sortable = null;
@@ -251,8 +409,24 @@ export function createDashboardView({ store, router }) {
 
   // Filters every widget's table and redraws. Measured: the target is
   // < 200 ms for 10.000 rows (filtering + preparing every widget).
-  const tableFor = (tables, id) => (tables.source === id ? tables.noCross : tables.all);
-  const optsFor = (tables, id, d) => ({ onSelect: editing ? null : onSelect, selection: tables.source === id ? d.filters.cross.value : null });
+  const tableFor = (tables, w) => {
+    const base = tables.source === w.id ? tables.noCross : tables.all;
+    return focus && w.type === 'table' ? focusedTable(base) : base;
+  };
+  const changeWidget = (id) => (next) => commit(updateWidget(getDashboard(), id, next), `“${titleOf(next)}” ayarları değiştirildi`);
+  const optsFor = (tables, w, d) => {
+    const o = { onSelect: editing ? null : onSelect, selection: tables.source === w.id ? d.filters.cross.value : null };
+    if (w.type === 'insights') {
+      o.analyze = analyze;
+      o.changeWidget = changeWidget(w.id);
+      o.focusRows = setFocus;
+      o.focusId = focus?.id ?? null;
+    } else {
+      o.anomalies = marks;
+      o.onAnomaly = editing ? null : onAnomaly;
+    }
+    return o;
+  };
 
   // Brings the cards in line with d.widgets: new ones are created, removed
   // ones destroyed, changed ones updated, and the DOM order follows the list.
@@ -267,21 +441,24 @@ export function createDashboardView({ store, router }) {
     d.widgets.forEach((w, i) => {
       let entry = cards.get(w.id);
       if (!entry) {
-        const ctrl = createWidget(gridEl, w, tableFor(tables, w.id), optsFor(tables, w.id, d));
+        const opts = optsFor(tables, w, d);
+        const ctrl = createWidget(gridEl, w, tableFor(tables, w), opts);
         ctrl.el.dataset.wid = w.id;
-        entry = { w, ctrl, tools: toolsFor(w) };
+        entry = { w, ctrl, tools: toolsFor(w), opts };
         ctrl.el.prepend(entry.tools);
         cards.set(w.id, entry);
       } else {
-        const tbl = tableFor(tables, w.id);
-        const opts = optsFor(tables, w.id, d);
-        if (redraw || entry.w !== w || entry.tbl !== tbl || entry.sel !== opts.selection || entry.editing !== editing) {
+        const tbl = tableFor(tables, w);
+        const opts = optsFor(tables, w, d);
+        const prev = entry.opts ?? {};
+        if (redraw || entry.w !== w || entry.tbl !== tbl || entry.sel !== opts.selection || entry.editing !== editing || prev.anomalies !== opts.anomalies || prev.focusId !== opts.focusId) {
           entry.w = w;
           entry.ctrl.update(w, tbl, opts);
         }
+        entry.opts = opts;
       }
-      entry.tbl = tableFor(tables, w.id);
-      entry.sel = optsFor(tables, w.id, d).selection;
+      entry.tbl = tableFor(tables, w);
+      entry.sel = entry.opts.selection;
       entry.editing = editing;
       labelTools(entry, i, d.widgets.length);
       // appendChild moves an existing node: the DOM follows the list order.
@@ -311,6 +488,7 @@ export function createDashboardView({ store, router }) {
     lastTables = tables;
     const t1 = performance.now();
     reconcile(d, tables, redraw);
+    renderFocus(tables);
     const t2 = performance.now();
     const shown = tables.all.rows.length;
     statusEl.textContent = shown === clean.rows.length ? `${formatCount(shown)} satırın tamamı gösteriliyor.` : `${formatCount(shown)} / ${formatCount(clean.rows.length)} satır gösteriliyor.`;
@@ -381,6 +559,7 @@ export function createDashboardView({ store, router }) {
     bar = createFilterBar({ onChange: setFilters });
     statusEl = el('p', { class: 'dash-status', role: 'status', 'aria-live': 'polite' });
     liveEl = el('p', { class: 'visually-hidden', role: 'status', 'aria-live': 'assertive' });
+    focusEl = el('div', { class: 'dash-focus', hidden: true });
     gridEl = el('div', { class: `wgrid dash-grid${editing ? ' editing' : ''}` });
     countEl = el('p', { class: 'hint' });
     editBtn = el('button', { type: 'button', class: 'btn', id: 'dash-edit', 'aria-pressed': 'false', text: 'Düzenle', onclick: () => setEditing(!editing) });
@@ -407,6 +586,7 @@ export function createDashboardView({ store, router }) {
       liveEl,
       bar.el,
       statusEl,
+      focusEl,
       fit?.dropped.length
         ? el('details', { class: 'tpl-notes-box' }, [
           el('summary', { text: `${formatCount(fit.dropped.length)} widget verinde karşılığı olmadığı için gösterilmiyor` }),

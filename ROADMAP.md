@@ -232,18 +232,37 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 9 — Yönetici özeti, trend ve anomali analizi
-- [ ] `analysis/summary.js`: ana KPI'lar, dönem karşılaştırması, en büyük katkı yapanlar
-- [ ] `analysis/trend.js`: dönemsel değişim, eğim, hareketli ortalama, mevsimsellik ipucu (yeterli veri varsa)
-- [ ] `analysis/anomaly.js`: z-skor / IQR tabanlı aykırı dönem ve kategori tespiti
-- [ ] `analysis/narrative.js`: hesaplanmış gerçeklerden Türkçe cümle üretimi; her cümlede hesap yöntemi görünür
-- [ ] Yönetici Özeti, Trend ve Anomali panelleri
+## [x] Adım 9 — Yönetici özeti, trend ve anomali analizi
+- [x] `analysis/summary.js`: ana ölçü toplamı ve son tam döneme göre değişim, en güçlü ve en zayıf 3 kategori (paylarıyla), yoğunlaşma (Pareto: ilk %20'nin payı), hedef gerçekleşmesi ve hedefin altında kalan kırılımlar, veri kalitesi notu
+- [x] `analysis/trend.js`: otomatik dönem (gün/hafta/ay/çeyrek, kullanıcı değiştirebilir), en küçük kareler eğimi ve R², ilk-son dönem değişimi, 3 dönemlik hareketli ortalama, önceki döneme ve geçen yılın aynı dönemine göre büyüme, mevsimsellik ipucu, en hızlı büyüyen ve küçülen kategoriler
+- [x] `analysis/anomaly.js`: zaman serisinde komşu medyanına göre robust z (MAD), kategoride kendi geçmişine göre aynı test, değerlerde IQR; her anomali için dönem/kategori, beklenen, gerçekleşen, sapma %, önem ve ilgili satırlar
+- [x] `analysis/narrative.js`: hesaplanmış gerçeklerden Türkçe cümle; her cümlenin altında "Nasıl hesaplandı?" (yöntem, formül, girdiler)
+- [x] Sekmeli içgörü paneli (Özet / Trend / Anomali), "Yorumları kopyala", "İçgörüleri CSV indir"; analizler worker'da ve aktif filtrelerle yeniden hesaplanır
 
 **Bitti sayılma kriterleri:**
 - Her cümle bir hesap nesnesine bağlıdır. Hesabı olmayan cümle üretilmez (testle).
 - Veri yetersizse (ör. tek dönem) ilgili analiz "yeterli veri yok" der, tahmin yürütmez.
 - Sayılar tr-TR biçimiyle yazılır.
 - Trend, anomali ve anlatı testleri bilinen sentetik verilerde beklenen sonucu verir.
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Selomo kararları: (1) Bir anomaliye "Tabloda göster" ile dokunulunca **yalnızca tablo widget'ları** süzülür, "Anomali: Haz 2026 · 276 satır ✕" çipi çıkar; süzme geçicidir, yapılandırmaya kaydedilmez. Dashboard'da tablo yoksa ilgili satırlar çipin altında gösterilir. (2) Anomali eşiği |z| ≥ 3,5.
+- Modüller: `stats.js` (regresyon, medyan, MAD, çeyrekler, robust z), `series.js` (dönem serisi: boş dönemler toplamlarda 0, eksik ilk/son dönem tespiti, kategori serileri), `summary.js`, `trend.js`, `anomaly.js`, `narrative.js`, `engine.js` (hepsini çalıştırır; worker işleyicileri). Hepsi saf, Node'da test edilir.
+- Worker: `analysisTable` (temiz veri + hesaplanan kolon tanımları; veri değişince bir kez gönderilir, worker aynı çalışma tablosunu kurar) ve `analyze` (yalnızca filtreler ve ayarlar). Panel 150 ms bekleyip ister; eski sonuç atılır. Örnek veride analiz 30–50 ms.
+- Yeterli veri kuralları: trend ≥ 6 dönem, zaman serisi anomalisi ≥ 7 dönem, geçen yılla karşılaştırma için önceki yılın aynı dönemi (ayda 13), mevsimsellik iki tam döngü (ayda 24, çeyrekte 8, günlük veride 28 gün), Pareto ≥ 5 farklı değer. Örnek veride "Mevsimsellik için en az 24 ay gerekir, veride 18 var." yazar.
+- Dönem kuralı: ≤ 31 gün gün, ≤ 183 gün hafta, ≤ 4 yıl ay, üstü çeyrek. Eksik son/ilk dönem (veri dönem bitmeden kesilmiş) trend ve anomali hesaplarına katılmaz ve bu yazılır; aylık kaydedilen veri eksik sayılmaz (tarihler arası tipik aralığa bakılır).
+- R² sınıfları: ≥ 0,7 güçlü, 0,4–0,7 orta, 0,1–0,4 zayıf, altı "belirgin trend yok".
+- Önem (planla farkı): zaman/kategori anomalisinde önem |z| (≥ 6 yüksek, 4,5–6 orta) ile sapma % (≥ %50 yüksek, %25–50 orta) sınıflarından yüksek olanıdır; yalnızca z'ye bakınca +%116'lık Haziran sıçraması "düşük" görünüyordu. IQR'da plandaki "3 × IQR yüksek" örnek veride Ciro'da 121 satırı yüksek yapıyordu (ciro doğal olarak çarpık); bu yüzden 1,5 × IQR dışı sayılır, 3 × IQR ötesi listelenir ve önem uzaklıkla verilir (≥ 10 IQR yüksek, 6–10 orta, 3–6 düşük). Ana ölçüde en uç 5 satır, diğer ölçülerde yalnızca yüksek önemli en uç 3 satır listelenir. Örnek veride ≥ 10 IQR tam olarak yerleştirilmiş 10 aykırı satırdır.
+- Oran (yüzde tipli) ölçüler toplanmaz, ortalaması alınır. Pareto kolonu: kırılım ≥ 10 değerliyse o, değilse kimlik kolonu (örnekte Müşteri No), o da yoksa en çok değerli boyut.
+- Veri kalitesi notu temizlik özetinden gelir. `clean.summary`'ye `changedRows`, `changedCells` (içerik düzeltmeleri: yazım, boşluk vb.) ve `convertedCells` (TR sayı / tarih biçimi dönüşümleri) eklendi; biçim dönüşümleri "değişen satır" sayılmaz (yoksa 5.000 satırın tamamı değişmiş görünüyordu). Örnekte 41 satır çıkarıldı, 1.010 satırda 1.112 hücre düzeltildi.
+- Anomaliler, aynı zaman kolonunu, dönemi ve ölçüyü gösteren çizgi/bar/kombo grafiklerde ▲/▼ iğnesiyle işaretlenir (kategori anomalisi, seri kolonu aynı kırılım olan grafikte o serinin üstünde; yığılmış serilerde işaret konmaz). İğneye dokunmak da tabloyu süzer.
+- Şablonlar: Trend, Kategori ve Operasyonel şablonlarına tam genişlikte içgörü paneli eklendi; Yönetici Özeti ve Satış şablonlarında panel tam genişliğe alındı (Yönetici Özeti'nde ilk 10 tablosu, Satış'ta huni de tam genişlik).
+- Doğrulama: `node tools/verify-insights.mjs` örnek veride panelin gösterdiği 37 yorumdaki 171 sayıyı temiz CSV'den düz döngülerle bağımsız hesaplanan değerlerle karşılaştırır; hepsi tuttu.
+- Tarayıcıda denendi (Playwright, CDN yerel kopyalara yönlendirildi): 5 şablon masaüstü, iPad ve iPhone 13'te; sekmeler, "Nasıl hesaplandı?", Tabloda göster / çipi kaldır, tarih filtresiyle yeniden hesaplama (981 / 5.000 satır, haftalık döneme geçiş), trend grafiğindeki iğneler; konsol hatası yok (SheetJS CDN'i kapalı ortamdan kaynaklanan uyarı hariç).
+- Testler: 250 (`tests/analysis.test.js`: eğimli, düz ve gürültülü seriler, yerleştirilmiş sıçrama/düşüş, gürültüde yanlış alarm yok, kategori ve IQR anomalileri, yetersiz veri, eksik son dönem, Türkçe metin, hesapsız cümle reddi, worker işleyicileri, örnek verideki yerleştirilmiş anomaliler).
+- Sürüm eki `?v=9.0`.
 
 ---
 

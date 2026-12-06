@@ -333,6 +333,8 @@ test('every example widget prepares, summarises and exports in Node (no DOM)', a
     assert.ok(typeof text === 'string' && text.length > 10, `${w.id}: summary`);
     if (!model.empty) {
       const d = mod.data(model, w);
+      // The insight panel has its own copy / CSV export and no data table.
+      if (w.type === 'insights') { assert.equal(d, null); continue; }
       assert.ok(d.header.length && d.rows.length, `${w.id}: data`);
       assert.ok(d.rows.every((r) => r.length === d.header.length), `${w.id}: row width`);
     }

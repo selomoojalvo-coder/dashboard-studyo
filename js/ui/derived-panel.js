@@ -1,13 +1,13 @@
 // "Hesaplanan kolonlar" panel (step 8): suggestions with reasons (pick and
 // add), the added columns (edit, delete with a warning about the widgets that
 // use them) and the custom formula editor with error positions and a preview.
-import { el } from './dom.js?v=8.0';
-import { openSheet } from './sheet.js?v=8.0';
-import { suggestDerived, GROUPS } from '../derive/suggest.js?v=8.0';
-import { applyDerived, previewDerived, definitionError, usagesOf, dependents, nextDerivedId, parseEdges, KINDS, datePartSpec } from '../derive/apply.js?v=8.0';
-import { validate, caretLine, FUNCTIONS } from '../derive/expression.js?v=8.0';
-import { WINDOW_OPS, total } from '../charts/aggregate.js?v=8.0';
-import { formatValue, formatCount, formatNumber } from '../locale/numbers.js?v=8.0';
+import { el } from './dom.js?v=9.0';
+import { openSheet } from './sheet.js?v=9.0';
+import { suggestDerived, GROUPS } from '../derive/suggest.js?v=9.0';
+import { applyDerived, previewDerived, definitionError, usagesOf, dependents, nextDerivedId, parseEdges, KINDS, datePartSpec } from '../derive/apply.js?v=9.0';
+import { validate, caretLine, FUNCTIONS } from '../derive/expression.js?v=9.0';
+import { WINDOW_OPS, total } from '../charts/aggregate.js?v=9.0';
+import { formatValue, formatCount, formatNumber } from '../locale/numbers.js?v=9.0';
 
 let seq = 0;
 const uid = (p) => `${p}-${++seq}`;

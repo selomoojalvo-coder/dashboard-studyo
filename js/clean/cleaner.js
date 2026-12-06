@@ -6,11 +6,11 @@
 //   5 duplicates   6 outliers   7 missing values
 // Pure module: runs in the worker (createCleanHandlers) and in Node tests.
 
-import { typeFamily } from '../profile/type-detect.js?v=8.0';
-import { sampleIndices } from '../profile/profiler.js?v=8.0';
-import { formatCount } from '../locale/numbers.js?v=8.0';
-import { hasInvisible, stripInvisible, fixSpaces, tidy, spellingKey, isBlankCell, readCell, displayValue } from './normalize.js?v=8.0';
-import { RULES, SEVERITIES, OPTION_LABELS, UNKNOWN_TEXT, detectIssues, findDuplicates, withDuplicates } from './issues.js?v=8.0';
+import { typeFamily } from '../profile/type-detect.js?v=9.0';
+import { sampleIndices } from '../profile/profiler.js?v=9.0';
+import { formatCount } from '../locale/numbers.js?v=9.0';
+import { hasInvisible, stripInvisible, fixSpaces, tidy, spellingKey, isBlankCell, readCell, displayValue } from './normalize.js?v=9.0';
+import { RULES, SEVERITIES, OPTION_LABELS, UNKNOWN_TEXT, detectIssues, findDuplicates, withDuplicates } from './issues.js?v=9.0';
 
 const round2 = (x) => Math.round(x * 100) / 100;
 
@@ -316,6 +316,27 @@ export function cleanTable(table, profile, plan, { progress = () => {} } = {}) {
     };
   });
 
+  // Rows of the clean table with at least one corrected cell. Not counted:
+  // rules that only keep or flag values, rules that drop rows or columns, and
+  // format conversions (TR number text or a date written another way turned
+  // into a number / ISO date; counted apart as convertedCells).
+  const survivors = new Set(records.map((r) => r.raw));
+  const changedRows = new Set();
+  let changedCells = 0;
+  let convertedCells = 0;
+  const NOT_CONTENT = new Set(['duplicates', 'blankRows', 'blankColumns']);
+  for (const e of entries) {
+    if (!e.applied || e.kept || NOT_CONTENT.has(e.rule)) continue;
+    const l = log.get(e.id);
+    if (!l) continue;
+    if (e.rule === 'convert' || e.rule === 'dateFormat') {
+      convertedCells += l.cells;
+      continue;
+    }
+    changedCells += l.cells;
+    for (const raw of l.rows) if (survivors.has(raw)) changedRows.add(raw);
+  }
+
   progress(1);
   return {
     schema: report.schema,
@@ -331,6 +352,9 @@ export function cleanTable(table, profile, plan, { progress = () => {} } = {}) {
       cleanColumns: columns.length,
       removedRows: rows.length - records.length,
       flaggedCells: outliers.reduce((s, o) => s + o.rows.length, 0),
+      changedRows: changedRows.size,
+      changedCells,
+      convertedCells,
     },
   };
 }

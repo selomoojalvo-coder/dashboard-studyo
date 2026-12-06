@@ -715,9 +715,67 @@ details > summary:focus-visible { outline: var(--focus) solid var(--accent); out
 
 /* Cross filter */
 .widget.selectable .chart { cursor: pointer; }
-.ins-calc { display: block; font-size: 11px; color: var(--t2); margin-top: 1px; }
-.wt-insights .ins { border: 0; padding: 0; background: none; }
-.wt-insights { background: var(--insBg); border-color: var(--insBd); }
+
+/* ---------- Insight panel (step 9) ---------- */
+.ins-wrap { display: grid; gap: 10px; }
+.ins-controls { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.ins-ctl { flex: 1 1 160px; min-width: 0; }
+.ins-ctl select { max-width: none; }
+.ins-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.ins-tab {
+  min-height: var(--touch); padding: 0 14px; margin-bottom: -1px;
+  background: none; border: 0; border-bottom: 3px solid transparent;
+  font: inherit; font-weight: 600; color: var(--t2); cursor: pointer; white-space: nowrap;
+}
+.ins-tab[aria-selected="true"] { color: var(--accentInk); border-bottom-color: var(--accent); }
+.ins-tab:focus-visible, .ins-panel:focus-visible, .ins-how summary:focus-visible { outline: var(--focus) solid var(--accent); outline-offset: 2px; }
+.ins-count { font-variant-numeric: tabular-nums; }
+.ins-status { margin: 0; font-size: var(--fs-sm); color: var(--t2); }
+.ins-panel { display: grid; gap: 10px; }
+.ins-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ins-item {
+  background: var(--insBg); border: 1px solid var(--insBd); border-radius: var(--r-sm);
+  padding: 8px 12px;
+}
+.ins-item.is-note { background: var(--surface); border-style: dashed; border-color: var(--line); color: var(--t2); }
+.ins-item.is-focused { box-shadow: inset 0 0 0 2px var(--accent); }
+.ins-text { margin: 0; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.ins-foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 12px; margin-top: 4px; }
+.ins-how { flex: 1 1 220px; font-size: var(--fs-sm); color: var(--t2); }
+.ins-how summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; color: var(--accentInk); }
+.ins-how-body { padding: 4px 0 2px; max-width: 680px; }
+.ins-how-body p { margin: 2px 0; }
+.ins-formula code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; white-space: normal; word-break: break-word; color: var(--t1); }
+.ins-k { color: var(--t2); }
+.ins-inputs { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 1px 10px; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.ins-inputs dt { color: var(--t2); }
+.ins-inputs dd { margin: 0; color: var(--t1); text-align: right; }
+.ins-focus { margin-left: auto; }
+.btn.ins-focus[aria-pressed="true"] { background: var(--accentInk); border-color: var(--accentInk); color: var(--accentT); }
+.btn-small { min-height: 34px; padding: 0 10px; font-size: var(--fs-sm); }
+.sev {
+  display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: var(--r-pill);
+  font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; vertical-align: 1px;
+  border: 1px solid currentColor;
+}
+.sev-high { color: var(--dn); }
+.sev-medium { color: var(--accentInk); }
+.sev-low { color: var(--t2); }
+.ins-group h4 { margin: 4px 0 6px; font-size: 12px; font-weight: 650; color: var(--t2); text-transform: uppercase; letter-spacing: .04em; }
+.ins-overview { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ins-chart { height: 200px; }
+.ins-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.dash-focus .chips { margin: 4px 0 8px; }
+.dash-focus .muted { font-size: var(--fs-sm); color: var(--t2); }
+.chip-focus .chip-btn { background: var(--insBg); border-color: var(--accent); color: var(--t1); }
+@media (pointer: coarse) {
+  .btn-small, .ins-how summary { min-height: var(--touch); }
+}
+@media (max-width: 700px) {
+  .ins-ctl { flex-basis: 100%; }
+  .ins-focus { margin-left: 0; }
+  .ins-actions .btn { flex: 1; }
+}
 .rowsel {
   background: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--accentInk);
   text-align: left; cursor: pointer; min-height: 32px; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;

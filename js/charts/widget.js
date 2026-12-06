@@ -10,13 +10,13 @@
 // (CSV, PNG, "Tablo olarak göster"), a text summary for screen readers, an
 // empty state, resizing with its container, tap-to-open tooltips.
 
-import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=8.0';
-import { aggregationLabel } from './aggregate.js?v=8.0';
-import { selectionKey, isSelectable, applySelection } from './common.js?v=8.0';
-import { toCSV } from '../io/exporter.js?v=8.0';
-import { lowerTR } from '../locale/text.js?v=8.0';
-import { formatValue } from '../locale/numbers.js?v=8.0';
-import { el } from '../ui/dom.js?v=8.0';
+import { chartType, chartContext, loadECharts, registerLive, unregisterLive } from './registry.js?v=9.0';
+import { aggregationLabel } from './aggregate.js?v=9.0';
+import { selectionKey, isSelectable, applySelection, applyAnomalyMarks } from './common.js?v=9.0';
+import { toCSV } from '../io/exporter.js?v=9.0';
+import { lowerTR } from '../locale/text.js?v=9.0';
+import { formatValue } from '../locale/numbers.js?v=9.0';
+import { el } from '../ui/dom.js?v=9.0';
 
 let menuSeq = 0;
 
@@ -72,7 +72,10 @@ const formatFull = (v, f) => formatValue(v, { ...f, short: false });
 // container: element the card is appended to. table: { columns, rows }.
 // opts: { onSelect({ column, value, source }) — a tap on a category (cross filter),
 //         selection — the category this widget picked (others are dimmed),
-//         mini — small preview card without menu or data table }
+//         mini — small preview card without menu or data table,
+//         anomalies — anomaly marks from the insight panel ({ time, grain, measure, breakdown, points }),
+//         onAnomaly(id) — a tap on an anomaly mark,
+//         analyze, changeWidget, focusRows, focusId — insight panel hooks (see insights.js) }
 // Returns { el, refresh(), update(widget, table, opts), destroy() }.
 export function createWidget(container, widget, table, opts = {}) {
   let w = widget;
@@ -174,6 +177,10 @@ export function createWidget(container, widget, table, opts = {}) {
 
   // A tap on a category filters the other widgets (cross filter).
   function onChartClick(params) {
+    if (params?.componentType === 'markPoint' && params.data?.anomalyId) {
+      o.onAnomaly?.(params.data.anomalyId);
+      return;
+    }
     if (!o.onSelect) return;
     const key = selectionKey(tbl, w, params);
     if (key !== null) o.onSelect({ column: w.fields.x, value: key, source: w.id });
@@ -224,6 +231,7 @@ export function createWidget(container, widget, table, opts = {}) {
     if (o.onSelect && isSelectable(tbl, w)) ctx.select = (value) => o.onSelect({ column: w.fields.x, value, source: w.id });
     ctx.selection = o.selection ?? null;
     if (o.mini) ctx.mini = true;
+    for (const k of ['analyze', 'changeWidget', 'focusRows', 'focusId']) if (o[k] !== undefined) ctx[k] = o[k];
     if (type.module.kind === 'html') {
       disposeChart();
       type.module.render(body, model, ctx, w);
@@ -249,6 +257,7 @@ export function createWidget(container, widget, table, opts = {}) {
       option = { ...option, animation: false, legend: { show: false }, graphic: [], series: [option.series].flat().map((x) => (x.type === 'pie' ? { ...x, label: { show: false }, labelLine: { show: false } } : x)) };
     }
     if (ctx.selection !== null) option = applySelection(option, ctx.selection);
+    if (o.anomalies && model.pivot) option = applyAnomalyMarks(option, model.pivot, w, o.anomalies, ctx);
     chart.setOption(option, { notMerge: true });
   }
 

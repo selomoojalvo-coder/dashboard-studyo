@@ -33,10 +33,10 @@ export const TEMPLATES = Object.freeze([
       { id: 'ex-donut', type: 'donut', title: '{primary} kırılımı', dropLabel: 'Kategori kırılımı', fields: { x: '$primary', y: '$measure' }, aggregation: 'sum', size: 'T', preview: true },
       {
         id: 'ex-top', type: 'table', title: '{x} sıralaması (ilk 10)', dropLabel: 'İlk 10 tablosu',
-        fields: { x: '$rep|$secondary|$primary', y: ['$measure', '$measure2?', '$target?'] }, aggregation: 'sum', sort: 'value-desc', size: 'W',
+        fields: { x: '$rep|$secondary|$primary', y: ['$measure', '$measure2?', '$target?'] }, aggregation: 'sum', sort: 'value-desc', size: 'full',
         options: { pageSize: 10, conditional: [{ column: '$measure?', type: 'bar' }] },
       },
-      { id: 'ex-ins', type: 'insights', title: 'İçgörüler', fields: { x: '$time?', y: '$measure', series: '$primary?', target: '$target?' }, aggregation: 'sum', size: 'T' },
+      { id: 'ex-ins', type: 'insights', title: 'İçgörüler', fields: { x: '$time?', y: '$measure', series: '$primary?', target: '$target?' }, aggregation: 'sum', size: 'full' },
     ],
   },
   {
@@ -59,8 +59,8 @@ export const TEMPLATES = Object.freeze([
       },
       { id: 'sa-region', type: 'bar', title: '{x} sıralaması', dropLabel: 'Bölge sıralaması', fields: { x: '$region|$primary', y: '$measure' }, aggregation: 'sum', sort: 'value-desc', topN: 10, size: 'M', options: { horizontal: true }, preview: true },
       { id: 'sa-rep', type: 'bar', title: '{rep} sıralaması', dropLabel: 'Temsilci sıralaması', fields: { x: '$rep', y: '$measure' }, aggregation: 'sum', sort: 'value-desc', topN: 10, size: 'M', options: { horizontal: true } },
-      { id: 'sa-funnel', type: 'funnel', title: '{stage} hunisi (kayıt sayısı)', dropLabel: 'Huni', fields: { x: '$stage' }, aggregation: 'count', size: 'M', options: { order: '$stageOrder?' } },
-      { id: 'sa-ins', type: 'insights', title: 'İçgörüler', fields: { x: '$time?', y: '$measure', series: '$region|$primary?', target: '$target' }, aggregation: 'sum', size: 'M' },
+      { id: 'sa-funnel', type: 'funnel', title: '{stage} hunisi (kayıt sayısı)', dropLabel: 'Huni', fields: { x: '$stage' }, aggregation: 'count', size: 'full', options: { order: '$stageOrder?' } },
+      { id: 'sa-ins', type: 'insights', title: 'İçgörüler', fields: { x: '$time?', y: '$measure', series: '$region|$primary?', target: '$target' }, aggregation: 'sum', size: 'full' },
     ],
   },
   {
@@ -80,6 +80,7 @@ export const TEMPLATES = Object.freeze([
       { id: 'tr-yoy', type: 'bar', title: 'Yıllara göre aylık {measure}', fields: { x: '$time', y: '$measure' }, aggregation: 'sum', compare: 'year', size: 'M' },
       { id: 'tr-quarter', type: 'bar', title: 'Çeyreklik {measure}', fields: { x: '$time', y: '$measure' }, aggregation: 'sum', grain: 'quarter', size: 'M' },
       { id: 'tr-heat', type: 'heatmap', title: 'Ay × {primary}: {measure}', dropLabel: 'Isı haritası', fields: { x: '$time', y: '$measure', series: '$primary' }, aggregation: 'sum', grain: 'month', size: 'M' },
+      { id: 'tr-ins', type: 'insights', title: 'İçgörüler', fields: { x: '$time', y: '$measure', series: '$primary?', target: '$target?' }, aggregation: 'sum', size: 'full' },
     ],
   },
   {
@@ -97,6 +98,7 @@ export const TEMPLATES = Object.freeze([
       { id: 'ca-tree', type: 'treemap', title: '{primary} ağaç haritası', fields: { x: '$primary', y: '$measure', series: '$secondary?' }, aggregation: 'sum', size: 'M' },
       { id: 'ca-pie', type: 'pie', title: '{x} payı', fields: { x: '$secondary|$primary', y: '$measure' }, aggregation: 'sum', size: 'M' },
       { id: 'ca-pct', type: 'bar', title: '{primary} içinde {secondary} payı (%100)', dropLabel: '%100 yığılmış bar', fields: { x: '$primary', y: '$measure', series: '$secondary' }, aggregation: 'sum', seriesTopN: 6, size: 'full', options: { stack: 'percent', horizontal: true } },
+      { id: 'ca-ins', type: 'insights', title: 'İçgörüler', fields: { x: '$time?', y: '$measure', series: '$primary', target: '$target?' }, aggregation: 'sum', size: 'full' },
     ],
   },
   {
@@ -119,6 +121,7 @@ export const TEMPLATES = Object.freeze([
         hint: 'Filtrelenmiş satırların tamamı. {measure} veri çubuklu; {ratio} kolonunda {ratioRule}.',
         options: { pageSize: 25, conditional: [{ column: '$measure?', type: 'bar' }, { column: '$ratio?', type: 'threshold', below: '$ratioBelow?', atLeast: '$ratioAtLeast?' }] },
       },
+      { id: 'op-ins', type: 'insights', title: 'İçgörüler', fields: { x: '$time?', y: '$measure', series: '$primary?', target: '$target?' }, aggregation: 'sum', size: 'full' },
     ],
   },
 ]);

@@ -1,11 +1,11 @@
 // Wizard shell: stepper, step panel and back/next navigation.
 // Every step has its screen since step 7 (customisation comes in step 8).
-import { el } from './dom.js?v=8.0';
-import { createUploadView } from './upload.js?v=8.0';
-import { createAnalyzeView } from './analyze.js?v=8.0';
-import { createCleanView } from './clean.js?v=8.0';
-import { createTemplateView } from './templates.js?v=8.0';
-import { createDashboardView } from './dashboard.js?v=8.0';
+import { el } from './dom.js?v=9.0';
+import { createUploadView } from './upload.js?v=9.0';
+import { createAnalyzeView } from './analyze.js?v=9.0';
+import { createCleanView } from './clean.js?v=9.0';
+import { createTemplateView } from './templates.js?v=9.0';
+import { createDashboardView } from './dashboard.js?v=9.0';
 
 const STEP_INFO = {
   upload: {

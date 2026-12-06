@@ -14,6 +14,7 @@ import { pivot } from '../js/charts/aggregate.js';
 import { chartType } from '../js/charts/registry.js';
 import { selectionKey, applySelection } from '../js/charts/common.js';
 import { loadCleanSample } from './helpers/sample-clean.js';
+import { runAnalysis } from '../js/analysis/engine.js';
 
 const C = (name, type, role, currency = null) => ({ name, type, role, currency });
 
@@ -346,14 +347,13 @@ test('gauge ratio and the insight panel are computed from sums', async () => {
   const g = chartType('gauge').module.prepare(t, { type: 'gauge', fields: { y: 'Ciro', target: 'Hedef' }, options: { ratio: true } });
   assert.equal(g.value, 125, '150 / 120 × 100, not the mean of row ratios');
   assert.equal(g.target, 100);
+  // The insight panel (step 9) reads its settings from the widget; the
+  // analysis itself is tested in analysis.test.js.
   const ins = chartType('insights').module.prepare(t, { type: 'insights', fields: { x: 'Tarih', y: 'Ciro', series: 'Bölge', target: 'Hedef' } });
-  const byId = Object.fromEntries(ins.facts.map((f) => [f.id, f]));
-  assert.match(byId.total.text, /3 satırda toplam Ciro/);
-  assert.match(byId.target.text, /Hedefin %125’i gerçekleşti ▲/);
-  assert.match(byId.top.text, /^A, %60 payla en büyük Bölge/);
-  assert.match(byId.change.text, /^Son dönem \(Ağu 2026\) önceki döneme \(Oca 2026\) göre ▲ \+%50\. Son dönem tam değil/);
-  assert.match(byId.best.text, /En yüksek dönem: Ağu 2026/);
-  assert.ok(ins.facts.every((f) => f.calc), 'every fact carries its calculation');
+  assert.deepEqual(ins.config, { measure: 'Ciro', time: 'Tarih', breakdown: 'Bölge', target: 'Hedef', grain: 'auto', aggregation: 'sum' });
+  const r = runAnalysis(t, ins.config);
+  const target = r.summary.find((x) => x.id === 'summary-target');
+  assert.match(target.text, /^Hedef gerçekleşmesi %125 ▲/, '150 / 120 × 100 over the sums');
   assert.equal(chartType('insights').module.prepare({ ...t, rows: [] }, { fields: { y: 'Ciro' } }).empty, true, 'no data, no claims');
 });
 

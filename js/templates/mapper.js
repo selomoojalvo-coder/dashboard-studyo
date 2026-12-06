@@ -5,7 +5,7 @@
 // measure. mapSlots() fills every slot from the clean table's column roles and
 // statistics and keeps the reason of each choice so the UI can show it.
 
-import { lowerTR, compareTR } from '../locale/text.js?v=8.0';
+import { lowerTR, compareTR } from '../locale/text.js?v=9.0';
 
 export const DASHBOARD_SCHEMA = 1;
 

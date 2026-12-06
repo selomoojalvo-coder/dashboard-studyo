@@ -1,9 +1,9 @@
 // Shared helpers for chart type modules: formats, theme colours and ECharts
 // option pieces. DOM layer (reads CSS variables); no ECharts import.
 
-import { formatValue } from '../locale/numbers.js?v=8.0';
-import { requireColumn, pivot, isTimeColumn, OTHER_LABEL } from './aggregate.js?v=8.0';
-import { describePivot } from './describe.js?v=8.0';
+import { formatValue } from '../locale/numbers.js?v=9.0';
+import { requireColumn, pivot, isTimeColumn, OTHER_LABEL } from './aggregate.js?v=9.0';
+import { describePivot } from './describe.js?v=9.0';
 
 // ---------- Formats ----------
 
@@ -166,4 +166,48 @@ export function applySelection(option, key, dim = 0.28) {
     return s;
   });
   return { ...option, series };
+}
+
+// ---------- Anomaly marks (step 9) ----------
+
+// Pins on the periods the insight panel found anomalous. A chart gets them
+// when it shows the analysed measure over the same time column and grain:
+// overall anomalies on the measure series, category anomalies on the series
+// of that category (when the chart's series column is the analysed breakdown).
+// Stacked series are left alone (the pin would not sit on the drawn value).
+// marks: { time, grain, measure, breakdown, points: [{ id, label, category, direction }] }
+export function applyAnomalyMarks(option, pv, widget, marks, ctx) {
+  if (!marks?.points?.length || pv?.x?.kind !== 'time' || pv.x.compare) return option;
+  const f = widget.fields ?? {};
+  if (f.x !== marks.time || pv.x.grain !== marks.grain) return option;
+  const ys = [f.y].flat().filter(Boolean);
+  const bySeriesCol = Boolean(f.series) && f.series === marks.breakdown && ys[0] === marks.measure;
+  if (!bySeriesCol && (f.series || !ys.includes(marks.measure))) return option;
+  const labels = pv.categories.map((c) => c.label);
+  const yAxis = [option.yAxis].flat()[0];
+  const horizontal = yAxis?.type === 'category';
+  const series = [option.series].flat().map((s) => {
+    if (!s || s.stack) return s;
+    const ps = pv.series.find((p) => p.name === s.name);
+    if (!ps) return s;
+    const pts = marks.points.filter((p) => (bySeriesCol ? p.category === ps.name : p.category === null && ps.measure === marks.measure));
+    const data = pts.map((p) => {
+      const i = labels.indexOf(p.label);
+      const v = i >= 0 ? ps.values[i] : null;
+      if (v === null || v === undefined) return null;
+      return { coord: horizontal ? [v, i] : [i, v], value: p.direction === 'up' ? '▲' : '▼', name: `Anomali: ${p.label}`, anomalyId: p.id };
+    }).filter(Boolean);
+    if (!data.length) return s;
+    return {
+      ...s,
+      markPoint: {
+        symbol: 'pin',
+        symbolSize: 30,
+        label: { formatter: (p) => p.data.value, color: '#fff', fontSize: 10 },
+        itemStyle: { color: ctx.theme.dn },
+        data,
+      },
+    };
+  });
+  return { ...option, series: Array.isArray(option.series) ? series : series[0] };
 }
