@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('../css/tokens.css', import.meta.url), 'utf8');
-const THEMES = ['light', 'navy', 'graphite', 'petrol', 'dark'];
+const THEMES = ['light', 'navy', 'graphite', 'petrol', 'dark', 'oled'];
 
 function themeVars(id) {
   const block = css.match(new RegExp(`\\[data-theme="${id}"\\]\\s*\\{([^}]*)\\}`));

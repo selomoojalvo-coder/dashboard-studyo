@@ -1,4 +1,5 @@
-// Theme switcher: 4 light themes + 1 dark theme; the choice persists in localStorage.
+// Theme switcher: 4 light themes, dark and OLED black; the choice persists in
+// localStorage. A 'themechange' event on document lets charts repaint.
 
 export const THEMES = Object.freeze([
   { id: 'light', label: 'Mavi' },
@@ -6,6 +7,7 @@ export const THEMES = Object.freeze([
   { id: 'graphite', label: 'Grafit' },
   { id: 'petrol', label: 'Petrol' },
   { id: 'dark', label: 'Koyu' },
+  { id: 'oled', label: 'OLED siyahı' },
 ]);
 
 const KEY = 'dashboard-studyo.theme';
@@ -28,8 +30,22 @@ function save(id) {
 
 export function applyTheme(id) {
   const theme = THEMES.find((t) => t.id === id) ?? THEMES[0];
+  const changed = document.documentElement.dataset.theme !== theme.id;
   document.documentElement.dataset.theme = theme.id;
+  if (changed) document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: theme.id } }));
   return theme.id;
+}
+
+export const currentTheme = () => document.documentElement.dataset.theme || 'light';
+
+// Changes the theme from code (e.g. a loaded dashboard configuration) and
+// keeps the header select in step.
+export function setTheme(id) {
+  const applied = applyTheme(id);
+  save(applied);
+  const select = document.getElementById('theme-select');
+  if (select && select.value !== applied) select.value = applied;
+  return applied;
 }
 
 export function initTheme(select) {

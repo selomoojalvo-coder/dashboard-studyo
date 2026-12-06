@@ -8,7 +8,7 @@
 // counts values that are valid only as TR, only as EN, or both, so a lone
 // ambiguous "1.234" is read the way the rest of its column is written.
 
-import { LOCALE } from './text.js?v=5.0';
+import { LOCALE } from './text.js?v=6.0';
 
 // ---------- Display ----------
 
@@ -80,6 +80,58 @@ export function formatCompact(value) {
     if (abs >= size) return `${oneDecimal.format(value / size)} ${word}`;
   }
   return formatNumber(value);
+}
+
+// ---------- Widget values (step 6) ----------
+
+// Short units used on axes and KPI cards: bin, mn (milyon), mr (milyar).
+const SHORT_UNITS = [
+  [1e9, 'mr'],
+  [1e6, 'mn'],
+  [1e3, 'bin'],
+];
+
+// 1234567 -> "1,2 mn"; values under 10.000 stay whole ("9.876").
+export function formatShort(value) {
+  if (!Number.isFinite(value)) return '–';
+  const abs = Math.abs(value);
+  for (const [size, word] of SHORT_UNITS) {
+    if (abs >= size && abs >= 1e4) return `${nf({ maximumFractionDigits: abs / size >= 100 ? 0 : 1 }).format(value / size)} ${word}`;
+  }
+  return formatNumber(value);
+}
+
+// Kinds a widget can show: 'number', 'currency', 'percent' (percent points:
+// 12.5 means %12,5). currency is an ISO code (default TRY).
+//   short: true -> abbreviated (axes, KPI); false -> full value (tooltip, table)
+export function formatValue(value, { format = 'number', currency = 'TRY', short = false, maxDigits } = {}) {
+  if (value === null || value === undefined || !Number.isFinite(value)) return '–';
+  if (format === 'percent') return formatPercent(value, { maxDigits: maxDigits ?? (Math.abs(value) >= 100 ? 0 : 1) });
+  if (format === 'currency') {
+    const code = currency || 'TRY';
+    if (short && Math.abs(value) >= 1e4) {
+      const symbol = nf({ style: 'currency', currency: code }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? code;
+      return `${formatShort(value)} ${symbol}`;
+    }
+    // Short form below 10.000: no kuruş from 100 up, none for whole numbers ("₺0", "₺378").
+    if (short) return nf({ style: 'currency', currency: code, maximumFractionDigits: Math.abs(value) >= 100 || Number.isInteger(value) ? 0 : 2 }).format(value);
+    return formatCurrency(value, code);
+  }
+  return short ? formatShort(value) : formatNumber(value, maxDigits === undefined ? undefined : { maxDigits });
+}
+
+// Signed change: 12.34 -> "+%12,3", -5 -> "−%5" (true minus sign, readable by screen readers).
+export function formatSignedPercent(points, { maxDigits = 1 } = {}) {
+  if (!Number.isFinite(points)) return '–';
+  const body = formatPercent(Math.abs(points), { maxDigits });
+  return `${points > 0 ? '+' : points < 0 ? '−' : '±'}${body}`;
+}
+
+// Signed value in a widget format: "+1,2 mn ₺", "−340".
+export function formatSignedValue(value, options = {}) {
+  if (!Number.isFinite(value)) return '–';
+  const body = formatValue(Math.abs(value), options);
+  return `${value > 0 ? '+' : value < 0 ? '−' : '±'}${body}`;
 }
 
 // ---------- Recognition ----------

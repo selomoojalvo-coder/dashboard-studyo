@@ -135,18 +135,36 @@ _(Tamamlandı: 2026-12-06)_
 
 ---
 
-## [ ] Adım 6 — Grafik bileşenleri ve renk paletleri
-- [ ] `charts/registry.js`: grafik türü kaydı, ortak seçenekler, tema/palet köprüsü
-- [ ] Grafik türleri (her biri ayrı dosya): KPI kartı (değişim oku + sparkline), çizgi/alan (trend), sütun/bar (kategori kırılımı), yığılmış bar, hedef/gerçekleşme, huni, pasta/halka, dağılım, sıralanabilir tablo
-- [ ] Tema başına paletler (cat / ramp / pc), CLAUDE.md §6'ya göre; koyu tema paletleri
-- [ ] Her grafik için metin özeti ve "tablo olarak göster"
-- [ ] Dokunarak açılan ipuçları; hover'a bağımlı işlev yok
+## [x] Adım 6 — Grafik bileşenleri ve renk paletleri
+- [x] Widget sözleşmesi: `{ id, type, title, fields: { x, y, series, size }, aggregation, sort, topN, format, size, options }`; widget veriyi kendisi toplar ve tr-TR gösterir (`js/charts/widget.js`)
+- [x] `charts/registry.js`: grafik türü kaydı, ECharts yükleyici, tema/palet köprüsü; ortak parçalar `charts/common.js`
+- [x] Saf toplama (`charts/aggregate.js`): toplam, ortalama, adet, benzersiz adet, min, maks, medyan; sıralama, topN + "Diğer", zaman kovaları (gün/hafta/ay/çeyrek/yıl), hareketli ortalama, %100 yığma, şelale adımları, dağılım noktaları, KPI, tablo satırları/arama/sıralama/sayfalama
+- [x] Grafik türleri (her biri ayrı dosya): bar (dikey, yatay, gruplu, yığılmış, %100), çizgi ve alan (çoklu seri, hareketli ortalama, LTTB), combo (iki eksen), pasta ve halka (ortada toplam, 7'den fazla dilimde 6 + Diğer), huni, gösterge, treemap, ısı haritası, dağılım, şelale, KPI kartı (değişim oku, sparkline, hedef çubuğu), tablo (sıralama, arama, sayfalama, veri çubuğu, eşik renkleri)
+- [x] Her grafikte: Türkçe ipucu (dokununca da açılır), boş veri durumu, `ResizeObserver` ile yeniden boyutlanma, metin özeti (ekran okuyucu + "Tablo olarak göster"), ⋯ menüsünde "Verisini CSV indir" ve "PNG indir"
+- [x] Paletler (`charts/palettes.js`): Tema paleti + 6 hazır palet (Okabe-Ito dahil), ana renkten türetilen palet ve kontrast denetimi, ardışık ve ıraksak skala
+- [x] Temalar: 4 açık + Koyu + OLED siyahı; palet/tema değişimi tüm grafiklere anında yansır ve `store.dashboard`'a yazılır
+- [x] `?gallery=1` geçici galerisi: tüm türler sentetik veriyle (`js/ui/gallery.js`, `gallery-data.js`)
 
 **Bitti sayılma kriterleri:**
-- Bir galeri sayfasında tüm grafik türleri 5 temada doğru görünür.
+- Bir galeri sayfasında tüm grafik türleri 6 temada doğru görünür.
 - Metin kontrastı her temada AA'dır.
-- Grafik metin özeti üreten saf fonksiyonların testleri geçer.
+- Toplama, "Diğer" gruplaması, sayı/para/yüzde biçimi, palet ve metin özeti testleri geçer.
 - iPhone genişliğinde (375 px) grafikler taşmaz.
+
+_(Tamamlandı: 2026-12-06)_
+
+**Notlar:**
+- Katman: `aggregate.js`, `palettes.js`, `describe.js` saftır (Node testinde çalışır). Grafik modüllerinin `prepare` / `summary` / `data` fonksiyonları da DOM'a dokunmaz; galerideki her widget Node'da hazırlanıp özetleniyor (`tests/charts.test.js`, 25 test). ECharts yalnızca `registry.js` üzerinden, ilk grafik çizilirken yüklenir.
+- Toplama: boş değerler adet dışında hesaba girmez; değeri olmayan grupta toplam `null` (0 değil). Boş kategori "(Boş)" grubunda durur. Tarihsiz satırlar zaman ekseninde gösterilemez, metin özetindeki dönem sayısı buna göre. "Diğer" grubu ham değerleri birleştirerek hesaplanır, bu yüzden ortalama/medyan "Diğer" için de doğrudur; tablo toplam satırı da tüm satırlardan yeniden toplanır (ortalamaların ortalaması değil).
+- Zaman ekseni kendiliğinden kovalanır: ≤ 45 gün gün, ≤ 200 gün hafta, ≤ 3 yıl ay, ≤ 10 yıl çeyrek, üstü yıl; widget'ta `grain` ile değiştirilebilir. Haftalar pazartesi başlar. Etiketler "Oca 2026", "Ç1 2026".
+- KPI: zaman kolonu varsa değer son dönemdir, önceki dönemle karşılaştırılır; son dönem ayın tamamını içermeyebilir (kartta "Dönem: …" yazar). Değişim satırında ▲/▼ ve +/− işareti bulunur; `options.invert` düşük değerin iyi olduğu ölçüler içindir.
+- Biçim: widget'ın `format` alanı yoksa kolon tipinden gelir (para/yüzde); adet ve benzersiz adet her zaman sayıdır. Eksenlerde kısaltma (bin, mn, mr), ipucunda ve tabloda tam değer. Yüzde değerleri yüzde puanıdır (12,5 = %12,5).
+- Palet: türetilen palette temel renk ilk sıradadır, diğerleri OKLCH çemberinde eşit açıklık ve doygunlukta dağıtılır; koyu temalarda açık tonlar seçilir. Her palet seçeneğinde "x/8 renk zemine karşı ≥ 3:1" yazar (ör. Pastel açık temada 0/8; bu bilgi kullanıcıya açıkça gösteriliyor, palet engellenmiyor). Seçim ayrıca `localStorage`'da hatırlanır; JSON kaydetme Adım 10'da.
+- Erişilebilirlik: grafik kutusu `role="img"` ve metin özetiyle etiketli; menü klavyeyle açılır (ok tuşları, Esc). Tablo başlıkları düğmedir ve `aria-sort` taşır; eşik renklerinde ▲/▼ ve ekran okuyucu için açıklama bulunur.
+- CSV: UTF-8 BOM, `;` ayraç, ondalık virgül, 6 ondalığa yuvarlanmış tam değerler. PNG: ECharts'ın 2× çıktısı, kart zemin rengiyle.
+- Dar ekran: 375 px'te yatay taşma yok. Bir tablo hücresindeki görünmez açıklama `.tw` dışına taşıyordu; `.tw`'ye `position: relative` eklendi.
+- Galeri verisi kurgusaldır (sabit tohum, 4.200 satır, 2025-06 – 2026-11). Galeri Adım 7'de gerçek dashboard gelince kaldırılabilir.
+- Sürüm eki `?v=6.0`.
 
 ---
 

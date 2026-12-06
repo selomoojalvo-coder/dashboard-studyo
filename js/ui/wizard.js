@@ -1,10 +1,10 @@
 // Wizard shell: stepper, step panel and back/next navigation.
 // Upload, analysis and cleaning are built; later steps are placeholders
 // ("Yakında") until their roadmap step is built.
-import { el } from './dom.js?v=5.0';
-import { createUploadView } from './upload.js?v=5.0';
-import { createAnalyzeView } from './analyze.js?v=5.0';
-import { createCleanView } from './clean.js?v=5.0';
+import { el } from './dom.js?v=6.0';
+import { createUploadView } from './upload.js?v=6.0';
+import { createAnalyzeView } from './analyze.js?v=6.0';
+import { createCleanView } from './clean.js?v=6.0';
 
 const STEP_INFO = {
   upload: {

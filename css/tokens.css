@@ -106,3 +106,15 @@
   --tagBg: #3a1d1d; --tagT: #ffc9c4; --tagBd: #6b2f2f; --tipBg: #000; --tipT: #f0efec;
   color-scheme: dark;
 }
+
+/* OLED siyahı: true black page for OLED screens (pixels off), near-black cards.
+   AA contrast on --bg and --surface; tests/tokens.test.js checks it. */
+[data-theme="oled"] {
+  --bg: #000000; --surface: #0a0a0a; --raise: #141414; --line: #262626; --grid: #1c1c1c; --axis: #3d3d3d;
+  --t1: #f2f2f2; --t2: #b5b5b5; --t3: #7d7d7d;
+  --th: #141414; --tot: #111111; --hdr: #000000; --hdrT: #ffffff; --hdrM: #9cc4f5;
+  --title: #7fb6ff; --accent: #4da3ff; --accentInk: #6cb2ff; --accentT: #000000; --hov: #0f1d2e; --track: #1a1a1a;
+  --insBg: #0b1726; --insBd: #24466e; --up: #4ade80; --dn: #ff8a80;
+  --tagBg: #2a1414; --tagT: #ffc9c4; --tagBd: #5c2626; --tipBg: #1f1f1f; --tipT: #f2f2f2;
+  color-scheme: dark;
+}

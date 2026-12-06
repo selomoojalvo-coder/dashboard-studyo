@@ -175,7 +175,7 @@ Kaynak: Selomo'nun önceki satış dashboard demosu, `selomoojalvo-coder/pipelin
 - Tüm sayılarda `font-variant-numeric: tabular-nums` kullanılır.
 
 ### Renk değişkenleri (temalar)
-Demoda 4 açık tema var. Hepsi aynı değişken adlarını kullanır. Stüdyoya bunlara ek olarak bir **koyu tema** eklenir. Koyu temanın kontrastı AA olmalı, `color-scheme: dark` ayarlanır.
+Demoda 4 açık tema var. Hepsi aynı değişken adlarını kullanır. Stüdyoya bunlara ek olarak bir **koyu tema** ve bir **OLED siyahı** tema (`#000` sayfa zemini) eklenir (Adım 6). Koyu temaların kontrastı AA olmalı, `color-scheme: dark` ayarlanır.
 
 | Değişken | Mavi (light) | Lacivert (navy) | Grafit (graphite) | Petrol (petrol) |
 |----------|--------------|-----------------|-------------------|-----------------|
@@ -200,7 +200,10 @@ Her temada üç palet bulunur: `cat` (8 renk, kategorik), `ramp` (5 ton, sıral�
 - Lacivert: cat `#2f5fa7 #c9902a #7a5cc4 #6f9a2e #b0477c #e0a526 #5b8fd1 #c2410c`, ramp `#7f9fd0 → #1d3766`
 - Grafit: cat `#e8711c #3f7fb8 #c99a12 #9a6fd0 #6b9e3a #5c7cfa #d1495b #3d8fd1`, ramp `#f2a66a → #6e3008`
 - Petrol: cat `#008aa6 #d08a2e #3f6fb5 #c79a1e #8a63b8 #5f9a3c #9a6fd0 #2e9e6e`
-Paletler `css/tokens.css` (CSS) ve `js/charts/registry.js` (ECharts teması) içinde tek kaynaktan üretilir.
+Arayüz renkleri `css/tokens.css` içindedir. Grafik paletlerinin tek kaynağı `js/charts/palettes.js`'tir (Adım 6, Selomo'nun isteğiyle genişletildi):
+- Palet seçimi temadan bağımsızdır. Varsayılan **Tema paleti** yukarıdaki tema renkleridir (koyu ve OLED için açık tonlu karşılıkları). Ayrıca 6 hazır palet vardır: Okabe-Ito (renk körü dostu), Kurumsal, Canlı, Pastel, Toprak, Okyanus. "Kendi rengim" seçilen ana renkten OKLCH ile 8 renk türetir ve zemine karşı kontrastı ölçer (grafik öğesi 3:1, metin 4,5:1); yetersizse okunabilir ton önerilir.
+- Ardışık skala (ısı haritası) ve ıraksak skala (negatif/pozitif, mor–turuncu) paletten ve temadan üretilir. "Diğer" her zaman nötr gridir.
+- Seçim `store.dashboard.palette` (`{ id, base }`) ve `store.dashboard.theme` içine yazılır; değişiklik tüm grafiklere anında yansır.
 
 ### Yerleşim ve bileşenler
 - **Üst bant (`header`):** `--hdr` zemin, beyaz başlık, yanında soluk meta satırı (veri kaynağı, dönem).
